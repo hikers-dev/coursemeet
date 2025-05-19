@@ -1,10 +1,14 @@
-import {View, Text} from 'react-native';
+import styled from 'styled-components';
+import MapView from '../../components/Map/MapView';
 
 export default function Map() {
     return (
-        <View>
-            <Text>Map</Text>
-        </View>
+        <Container>
+            <MapView />
+        </Container>
     );
 }
-    
+
+const Container = styled.View`
+    flex: 1;
+`;
