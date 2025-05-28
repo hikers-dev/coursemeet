@@ -38,9 +38,9 @@ public class AuthService {
         UserEntity user = userRepository.findByEmail(dto.getEmail())
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
-        user.setName(dto.getRealName());
+        user.setName(dto.getName());
         user.setPhoneNumber(dto.getPhoneNumber());
-        user.setBirth(dto.getBirthDate());
+        user.setBirth(dto.getBirth());
         user.setHeight(dto.getHeight());
         user.setWeight(dto.getWeight());
         user.setGender(dto.getGender());

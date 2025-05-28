@@ -1,4 +1,4 @@
-package com.oru.cosmit.auth.controller;
+package com.oru.cosmit.auth;
 
 import com.oru.cosmit.auth.dto.*;
 import com.oru.cosmit.auth.service.AuthService;
@@ -6,7 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/auth")
+@RequestMapping("/api/auth")
 public class AuthController {
 
     private final AuthService authService;
