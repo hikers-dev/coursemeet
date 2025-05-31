@@ -25,7 +25,7 @@ export default function Map() {
 
         {/* BottomUI */}
         {/* <CoursesBottomSheet /> */}
-        {/* <ModSelectModal /> */}
+        <ModSelectModal />
       </Container>
     </MapProvider>
   );

@@ -62,7 +62,7 @@ const Tabs = createBottomTabNavigator({
       fontFamily: 'Pretendard-Regular',
     },
     tabBarStyle: {
-      // height: 54,
+      
     },
     headerShown: false,
   },
