@@ -24,7 +24,7 @@ export default function Map() {
         {/* <CourseInfoSlider /> */}
 
         {/* BottomUI */}
-        {/* <CoursesBottomSheet /> */}
+        <CoursesBottomSheet />
         <ModSelectModal />
       </Container>
     </MapProvider>
