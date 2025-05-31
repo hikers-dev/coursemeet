@@ -31,4 +31,5 @@ export default function MapInHome({
 
 const Container = styled.View`
   position: absolute;
+  z-index: -1;
 `;
