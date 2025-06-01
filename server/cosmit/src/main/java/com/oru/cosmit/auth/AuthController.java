@@ -28,4 +28,21 @@ public class AuthController {
         AuthResponseDto response = authService.completeSignup(dto);
         return ResponseEntity.ok(response);
     }
+
+    // 회원 탈퇴 api
+    @DeleteMapping("/withdraw")
+    public ResponseEntity<String> withdrawUser(@RequestHeader("Authorization") String authorizationHeader) {
+        String token = authorizationHeader.replace("Bearer ", "");
+        authService.withdrawUser(token);
+        return ResponseEntity.ok("회원 탈퇴가 완료되었습니다.");
+    }
+
+    // 로그인 jwt 재발급 api
+    @PostMapping("/kakao/login")
+    public ResponseEntity<AuthResponseDto> kakaoLogin(@RequestBody KakaoLoginRequestDto dto) {
+        AuthResponseDto response = authService.login(dto);
+        return ResponseEntity.ok(response);
+    }
+
+
 }
