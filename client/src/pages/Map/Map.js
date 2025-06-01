@@ -20,8 +20,8 @@ export default function Map() {
 
         <BottomView>
           {/* MapUI */}
-          {/* <DimensionToggleButton /> */}
-          {/* <CurLocationButton /> */}
+          <DimensionToggleButton />
+          <CurLocationButton />
           <CourseInfoSlider />
         </BottomView>
 

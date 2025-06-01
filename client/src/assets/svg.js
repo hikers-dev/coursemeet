@@ -232,6 +232,41 @@ const Icons = {
       />
     </Svg>
   ),
+
+  GPSIcon: props => (
+    <Svg
+      width={props.size || 24}
+      height={props.size || 24}
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      {...props}>
+      <Rect
+        width={props.size || 24}
+        height={props.size || 24}
+        rx={12}
+        fill="#fff"
+        fillOpacity={0.9}
+      />
+      <Path
+        d="M20.334 11.991a8.325 8.325 0 0 1-5.143 7.696 8.34 8.34 0 0 1-9.083-1.804A8.327 8.327 0 0 1 12 3.665a8.32 8.32 0 0 1 7.704 5.137 8.3 8.3 0 0 1 .63 3.19z"
+        stroke={props.color || '#4A4A4A'}
+        strokeWidth={2}
+        strokeLinecap="square"
+      />
+      <Path
+        d="M16 11.993a3.996 3.996 0 0 1-4.78 3.922 4 4 0 0 1-3.143-3.141A3.996 3.996 0 0 1 12 7.996a3.99 3.99 0 0 1 4 3.996z"
+        stroke={props.color || '#4A4A4A'}
+        strokeWidth={2}
+        strokeLinecap="square"
+      />
+      <Path
+        stroke={props.color || '#4A4A4A'}
+        strokeWidth={2}
+        d="M12.083 1v1.833M1 11.917h1.833m18.334 0H23m-10.917 9.25V23"
+      />
+    </Svg>
+  ),
 };
 
 export default Icons;
