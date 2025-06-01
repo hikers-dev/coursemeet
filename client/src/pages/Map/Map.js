@@ -18,10 +18,12 @@ export default function Map() {
 
         <SearchBar />
 
-        {/* MapUI */}
-        {/* <DimensionToggleButton /> */}
-        {/* <CurLocationButton /> */}
-        {/* <CourseInfoSlider /> */}
+        <BottomView>
+          {/* MapUI */}
+          {/* <DimensionToggleButton /> */}
+          {/* <CurLocationButton /> */}
+          <CourseInfoSlider />
+        </BottomView>
 
         {/* BottomUI */}
         <CoursesBottomSheet />
@@ -33,4 +35,9 @@ export default function Map() {
 
 const Container = styled.View`
   flex: 1;
+`;
+
+const BottomView = styled.View`
+  flex: 1;
+  justify-content: flex-end;
 `;
