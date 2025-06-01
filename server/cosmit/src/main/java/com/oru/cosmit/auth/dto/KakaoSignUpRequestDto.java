@@ -12,7 +12,6 @@ public class KakaoSignUpRequestDto {
     private String email;
     private String name;
 
-    private String realName;
     private String phoneNumber;
     private LocalDate birth;
     private Integer age; // Entity에는 없지만 향후 확장 가능

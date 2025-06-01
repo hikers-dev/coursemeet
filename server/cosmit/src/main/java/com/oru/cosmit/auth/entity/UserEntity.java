@@ -51,5 +51,9 @@ public class UserEntity {
     @Enumerated(EnumType.STRING)
     private Role role;
 
+    @Column(name = "is_deleted")
+    private Boolean isDeleted = false;
+
+
     // Getter & Setter 생략 (Lombok 쓰신다면 @Getter @Setter 추가 가능)
 }
