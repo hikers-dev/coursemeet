@@ -2,6 +2,7 @@
 HIKERS의 지역 기반 운동코스 공유 플랫폼 ‘코스밋’
 
 
+
 ## Commit message 규칙
 
 기본적으로 commit message 는 제목, 본문, 꼬리말로 구성합니다. <br>
@@ -39,3 +40,4 @@ git commit -m "fix: Safari에서 모달을 띄웠을 때 스크롤 이슈 수정
 모바일 사파리에서 Carousel 모달을 띄웠을 때, <br>
 모달 밖의 상하 스크롤이 움직이는 이슈 수정. <br><br>
 resolves: #1137
+
