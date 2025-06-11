@@ -14,7 +14,7 @@ import GlobalColor from '../../GlobalColor';
 export default function DimensionToggleButton() {
   const isOn = useSharedValue(false);
 
-  const activeAnimColor = useAnimatedStyle(() => {
+  const toggleColor2D = useAnimatedStyle(() => {
     const colorValue = interpolateColor(
       isOn.value,
       [false, true],
@@ -28,7 +28,7 @@ export default function DimensionToggleButton() {
     };
   });
 
-  const inactiveAnimColor = useAnimatedStyle(() => {
+  const toggleColor3D = useAnimatedStyle(() => {
     const colorValue = interpolateColor(
       isOn.value,
       [false, true],
@@ -55,8 +55,8 @@ export default function DimensionToggleButton() {
 
   return (
     <Container onPress={() => (isOn.value = !isOn.value)}>
-      <ButtonText style={activeAnimColor}>2D</ButtonText>
-      <ButtonText style={inactiveAnimColor}>3D</ButtonText>
+      <ButtonText style={toggleColor2D}>2D</ButtonText>
+      <ButtonText style={toggleColor3D}>3D</ButtonText>
       <ActiveMode style={animatedTransform} />
     </Container>
   );

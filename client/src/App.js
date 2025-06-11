@@ -10,7 +10,7 @@ export default function App() {
   // 아마 jwt? 토큰으로 로그인 상태 api로 확인 후 로그인 여부 결정.
   // 토큰은 로컬 스토리지에 저장하면 되나
   // api문서대로라면 사용자 email로 로그인 여부 확인 가능
-  const [isLogined, setIsLogined] = useState(false);
+  const [isLogined, setIsLogined] = useState(true);
 
   return (
     <GestureHandlerRootView>
