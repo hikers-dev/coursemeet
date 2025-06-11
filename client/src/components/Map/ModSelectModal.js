@@ -1,3 +1,5 @@
+import {useCallback, useEffect} from 'react';
+import {BackHandler, Pressable} from 'react-native';
 import styled from 'styled-components/native';
 import {
   BottomSheetModal,
@@ -8,11 +10,34 @@ import {
 import {useMapContext} from '../../contexts/MapContext';
 import GlobalColor from '../../GlobalColor';
 import {Text7Bold} from '../../components/FontText';
-import {Pressable} from 'react-native';
+import {useFocusEffect} from '@react-navigation/native';
+
+// TODO: 모달이 Navigation보다 앞으로 오게 (덮이게)
+// TODO: 배경 회색 자연스레 바뀌게
 
 export default function ModSelectModal() {
   const {getMode, setModeIdx, tempModeIdx, setTempModeIdx, modeSelectRef} =
     useMapContext();
+
+  // 뒤로가기 버튼으로 모달 닫기
+  useFocusEffect(
+    // 해당화면 == 지도 화면 전체를 말함. 모달이 열리지 않은 상태도 포함
+    useCallback(() => {
+      const backAction = () => {
+        modeSelectRef.current?.dismiss();
+        // return true;
+      };
+
+      const backHandler = BackHandler.addEventListener(
+        'hardwareBackPress',
+        backAction,
+      );
+
+      return () => {
+        backHandler.remove();
+      };
+    }, []),
+  );
 
   return (
     <BottomSheetModalProvider>
@@ -25,7 +50,14 @@ export default function ModSelectModal() {
         enablePanDownToClose={false}
         backdropComponent={props => (
           <Pressable
-            style={{flex: 1}}
+            style={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              backgroundColor: 'rgba(0, 0, 0, 0.4)',
+            }}
             onPress={() => modeSelectRef.current?.dismiss()}
           />
         )}
