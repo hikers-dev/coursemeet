@@ -22,7 +22,7 @@ export default function SignUp() {
     // 로그인확인부터 해야되나?
 
     // 홈으로 이동 혹은 회원가입 진행.
-    // navigation.navigate(SignUpScreen.CONTRACT);
+    navigation.navigate(SignUpScreen.CONTRACT);
   };
 
   const naverLogin = () => {
