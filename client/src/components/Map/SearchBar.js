@@ -1,10 +1,10 @@
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import styled from 'styled-components/native';
 
-import GlobalColor from '../../GlobalColor';
-import Icons from '../../assets/svg';
-import {Text4Regular, Text6SemiBold} from '../FontText';
 import {useMapContext} from '../../contexts/MapContext';
+import GlobalColor from '../../GlobalColor';
+import {Text4Regular} from '../FontText';
+import Icons from '../../assets/svg';
 
 // TODO: ALL 아이콘 높이가 달라서 형태가 바뀌는거 수정
 
@@ -13,7 +13,7 @@ export default function SearchBar() {
   const {modeSelectRef, getMode, modeIdx} = useMapContext();
 
   return (
-    <Container style={{marginTop: insets.top}}>
+    <Container style={{marginTop: insets.top + 10}}>
       <Mode
         onPress={() => {
           modeSelectRef.current?.present();
@@ -21,14 +21,18 @@ export default function SearchBar() {
         {getMode(modeIdx, true).icon}
         {Icons.ArrowIcon({rotate: 0})}
       </Mode>
-      <Input onPress={() => {}}>
+      {/* <Input
+        onPress={() => {}}>
         <InnerText>장소 검색하기</InnerText>
-      </Input>
+      </Input> */}
     </Container>
   );
 }
 
 const Container = styled.View`
+  /* 임시 포지션 */
+  position: absolute;
+
   flex-direction: row;
   align-items: center;
   padding: 5px 16px;
@@ -46,20 +50,17 @@ const Mode = styled.Pressable`
   align-items: center;
   padding-right: 4px;
 
+  /* 임시 주석
   border-right-width: 2px;
   border-right-color: ${GlobalColor.GrayScale[20]};
+  */
 `;
 
 const Input = styled.Pressable`
+  flex: 1;
   padding-left: 12px;
-  align-items: center;
 `;
 const InnerText = styled(Text4Regular)`
   font-size: 16px;
   color: ${GlobalColor.GrayScale[60]};
-`;
-
-const ALLText = styled(Text6SemiBold)`
-  font-size: 18px;
-  color: ${GlobalColor.Main[70]};
 `;
