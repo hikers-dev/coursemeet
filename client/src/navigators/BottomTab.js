@@ -1,16 +1,17 @@
 import {useEffect} from 'react';
+import {BackHandler} from 'react-native';
 import {createStaticNavigation} from '@react-navigation/native';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
+
+import {BOTTOM_TAB_HEIGHT} from '../constants/Constants';
+import GlobalColor from '../GlobalColor';
+import Icons from '../assets/svg';
 
 import HomeNavigator from './HomeNavigator';
 import MapNavigator from './MapNavigator';
 import Exercising from '../pages/Exercising/Exercising';
 import Chart from '../pages/Chart/Chart';
 import Profile from '../pages/Profile/Profile';
-
-import Icons from '../assets/svg';
-import GlobalColor from '../GlobalColor';
-import {BackHandler} from 'react-native';
 
 const Tabs = createBottomTabNavigator({
   screens: {
@@ -62,7 +63,7 @@ const Tabs = createBottomTabNavigator({
       fontStyle: 'normal',
       fontFamily: 'Pretendard-Regular',
     },
-    tabBarStyle: {},
+    tabBarStyle: {height: BOTTOM_TAB_HEIGHT},
     headerShown: false,
   },
   initialRouteName: 'HomeNavigator',

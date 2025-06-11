@@ -1,11 +1,13 @@
 import {useRef} from 'react';
 import {View} from 'react-native';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import styled from 'styled-components/native';
 import BottomSheet, {
   BottomSheetFlashList,
   BottomSheetView,
 } from '@gorhom/bottom-sheet';
 
+import {BOTTOM_TAB_HEIGHT, WINDOW_HEIGHT} from '../../constants/Constants';
 import GlobalColor from '../../GlobalColor';
 import {Text7Bold} from '../FontText';
 import Icons from '../../assets/svg';
@@ -15,6 +17,7 @@ import CourseCard from './CourseCard';
 // TODO: 코스 데이터 API 연동
 
 export default function CoursesBottomSheet() {
+  const insets = useSafeAreaInsets();
   const bottomSheetRef = useRef(null);
   // 임시 데이터
   const COURSES_DATA = [
@@ -106,7 +109,15 @@ export default function CoursesBottomSheet() {
       handleIndicatorStyle={{
         backgroundColor: GlobalColor.GrayScale[50],
       }}
-      snapPoints={['20%', '80%']}
+      snapPoints={[
+        '20%',
+        // 왜 이렇게 되는지 모르겠음 그냥 이게 알맞게 됨
+        WINDOW_HEIGHT -
+          BOTTOM_TAB_HEIGHT -
+          insets.top -
+          // insets.bottom -
+          insets.top,
+      ]}
       enableDynamicSizing={false}
       enableOverDrag={false}>
       <Header>
