@@ -8,6 +8,9 @@ const HomeNavigator = createNativeStackNavigator({
   screens: {
     [HomeScreen.HOME]: {
       screen: Home,
+      // options: {
+      //   gestureEnabled: false,
+      // },
     },
   },
   screenOptions: {

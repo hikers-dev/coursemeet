@@ -9,6 +9,8 @@ import Animated, {
 
 import GlobalColor from '../../GlobalColor';
 
+// TODO: 2D, 3D 모드 구현
+
 export default function DimensionToggleButton() {
   const isOn = useSharedValue(false);
 

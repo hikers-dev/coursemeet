@@ -3,6 +3,8 @@ import {Pressable} from 'react-native';
 import GlobalColor from '../../GlobalColor';
 import Icons from '../../assets/svg';
 
+// TODO: 현재 위치로 이동
+
 export default function CurLocationButton() {
   return (
     <Pressable
@@ -18,7 +20,7 @@ export default function CurLocationButton() {
         borderColor: GlobalColor.GrayScale[40],
       }}
       onPress={() => {
-        console.log('현재 위치로 이동');
+        console.log('[CurLocationButton] 현재 위치로 이동');
       }}>
       <Icons.GPSIcon />
     </Pressable>
