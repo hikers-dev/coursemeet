@@ -12,6 +12,68 @@ import Svg, {
 import GlobalColor from '../GlobalColor';
 
 const Icons = {
+  KakaoIcon: props => (
+    <Svg
+      width={20}
+      height={20}
+      viewBox="0 0 20 20"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      {...props}>
+      <Path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M9.77 1C5.131 1 1 4.335 1 8.449c0 2.558 1.598 4.814 4.032 6.155l-1.024 3.908c-.09.346.288.62.578.42l4.49-3.094c.378.038.763.06.693.06 5.56 0 9.231-3.336 9.231-7.45C19 4.336 15.329 1 9.77 1"
+        fill="#011327"
+      />
+    </Svg>
+  ),
+
+  NaverIcon: props => (
+    <Svg
+      width={20}
+      height={20}
+      viewBox="0 0 20 20"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      {...props}>
+      <Path
+        d="m12.826 10.554-5.875-8.47H2.083v15.833h5.104V9.446l5.862 8.47h4.868V2.085h-5.09z"
+        fill="#fff"
+      />
+    </Svg>
+  ),
+
+  CheckCircleIcon: props => (
+    <Svg
+      width={props.size || 24}
+      height={props.size || 24}
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      {...props}>
+      <Path
+        d="M12 1c6.075 0 11 4.925 11 11s-4.925 11-11 11S1 18.075 1 12 5.925 1 12 1m5.49 6.732a.75.75 0 0 0-1.058.079l-5.473 6.344-3.428-3.428a.75.75 0 1 0-1.061 1.06l4 4a.75.75 0 0 0 1.099-.04l6-6.957a.75.75 0 0 0-.078-1.058"
+        fill={props.color || '#CCC'}
+      />
+    </Svg>
+  ),
+
+  XIcon: props => (
+    <Svg
+      width={props.size || 20}
+      height={props.size || 21}
+      viewBox="0 0 20 21"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      {...props}>
+      <Path
+        d="M10 1.333a9.167 9.167 0 1 1 0 18.333 9.167 9.167 0 0 1 0-18.333m4.609 4.558a.626.626 0 0 0-.884 0L9.999 9.615 6.275 5.891a.626.626 0 0 0-.884.883L9.115 10.5l-3.724 3.726a.626.626 0 0 0 .884.883l3.724-3.725 3.726 3.725a.625.625 0 0 0 .884-.883L10.883 10.5l3.726-3.725a.625.625 0 0 0 0-.883"
+        fill={props.color || '#CCC'}
+      />
+    </Svg>
+  ),
+
   TabHomeIcon: props => (
     <Svg
       xmlns="http://www.w3.org/2000/svg"
@@ -170,7 +232,7 @@ const Icons = {
       {...props}>
       <Path
         d="M20.25 8.25 12 15.75l-8.25-7.5"
-        stroke="#5AC563"
+        stroke={props.color || '#5AC563'}
         strokeWidth={2}
         strokeLinecap="round"
       />
