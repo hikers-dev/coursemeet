@@ -1,4 +1,4 @@
-import * as React from 'react';
+import {useEffect} from 'react';
 import {createStaticNavigation} from '@react-navigation/native';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 
@@ -10,6 +10,7 @@ import Profile from '../pages/Profile/Profile';
 
 import Icons from '../assets/svg';
 import GlobalColor from '../GlobalColor';
+import {BackHandler} from 'react-native';
 
 const Tabs = createBottomTabNavigator({
   screens: {
@@ -61,9 +62,7 @@ const Tabs = createBottomTabNavigator({
       fontStyle: 'normal',
       fontFamily: 'Pretendard-Regular',
     },
-    tabBarStyle: {
-      
-    },
+    tabBarStyle: {},
     headerShown: false,
   },
   initialRouteName: 'HomeNavigator',
@@ -71,5 +70,22 @@ const Tabs = createBottomTabNavigator({
 
 const Navigation = createStaticNavigation(Tabs);
 export default function BottomTab() {
+  // 뒤로가기 버튼 막기
+  useEffect(() => {
+    const backAction = () => {
+      console.log('[BottomTab] 뒤로가기 버튼 막음 테스트');
+      return true;
+    };
+
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      backAction,
+    );
+
+    return () => {
+      backHandler.remove();
+    };
+  }, []);
+
   return <Navigation />;
 }
