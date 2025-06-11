@@ -11,7 +11,7 @@ import TOS from '../pages/SignUp/Contract/TOS';
 import PrivacyPolicy from '../pages/SignUp/Contract/PrivacyPolicy';
 import LocationService from '../pages/SignUp/Contract/LocationService';
 import Marketing from '../pages/SignUp/Contract/Marketing';
-// import Permissions from '../pages/SignUp/Permissions';
+import Permissions from '../pages/SignUp/Permissions';
 // import Nickname from '../pages/SignUp/Nickname';
 
 const SignUpNavigator = createNativeStackNavigator({
@@ -34,9 +34,9 @@ const SignUpNavigator = createNativeStackNavigator({
     [SignUpScreen.CONTRACT_MARKETING]: {
       screen: Marketing,
     },
-    // [SignUpScreen.PERMISSIONS]: {
-    //   screen: Permissions,
-    // },
+    [SignUpScreen.PERMISSIONS]: {
+      screen: Permissions,
+    },
     // [SignUpScreen.NICKNAME]: {
     //   screen: Nickname,
     // },
