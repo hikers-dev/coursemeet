@@ -2,10 +2,12 @@ import {Pressable} from 'react-native';
 
 import GlobalColor from '../../GlobalColor';
 import Icons from '../../assets/svg';
+import {useMapContext} from '../../contexts/MapContext';
 
-// TODO: 현재 위치로 이동
-
+/** 맵 화면이 현재 위치로 이동합니다 */
 export default function CurLocationButton() {
+  const {cameraRef, userLocation} = useMapContext();
+
   return (
     <Pressable
       style={{
@@ -20,7 +22,12 @@ export default function CurLocationButton() {
         borderColor: GlobalColor.GrayScale[40],
       }}
       onPress={() => {
-        console.log('[CurLocationButton] 현재 위치로 이동');
+        console.log('[CurLocationButton] 현재 위치로 이동', userLocation);
+        cameraRef.current?.setCamera({
+          centerCoordinate: userLocation,
+          zoomLevel: 10,
+          animationDuration: 2000,
+        });
       }}>
       <Icons.GPSIcon />
     </Pressable>

@@ -52,6 +52,8 @@ export function MapProvider({children}) {
         ),
       },
     ][idx];
+  const cameraRef = useRef(null);
+  const [userLocation, setUserLocation] = useState([0, 0]);
 
   return (
     <MapContext.Provider
@@ -62,6 +64,9 @@ export function MapProvider({children}) {
         tempModeIdx,
         setTempModeIdx,
         getMode,
+        cameraRef,
+        userLocation,
+        setUserLocation,
       }}>
       {children}
     </MapContext.Provider>
