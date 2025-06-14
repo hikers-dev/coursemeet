@@ -7,6 +7,7 @@ import styled from 'styled-components/native';
 import {Text6SemiBold, Text7Bold} from '../../components/FontText';
 import {SignUpScreen} from '../../constants/ScreenNames';
 import GlobalColor from '../../GlobalColor';
+import {requestLocationPermission} from '../../utils/Permissions';
 
 // FIXME: Color hex값 직접입력한거 수정 가능성 있음
 
@@ -33,7 +34,12 @@ export default function Permissions() {
   );
 
   // 다음 버튼 핸들러
-  const handleContinue = () => {
+  const handleContinue = async () => {
+    // 권한 요청
+    const locationPermission = await requestLocationPermission();
+    if (!locationPermission) return;
+
+    // 다음 화면으로 이동
     navigation.navigate(SignUpScreen.NICKNAME);
   };
 
