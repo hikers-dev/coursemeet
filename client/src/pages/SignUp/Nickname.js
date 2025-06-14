@@ -10,7 +10,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
-import {Text5Medium, Text7Bold} from '../../components/FontText';
+import {Text4Regular, Text5Medium, Text7Bold} from '../../components/FontText';
 import GlobalColor from '../../GlobalColor';
 import Icons from '../../assets/svg';
 
@@ -44,6 +44,7 @@ export default function Nickname() {
   const handleContinue = () => {
     // TODO: nickname 중복 체크
     console.log(`Nickname: [${nickName}] Duplicated 체크하기`);
+    setIsDuplicated(true);
     // TODO: db api post하기
     // TODO: 홈으로 이동
   };
@@ -87,7 +88,10 @@ export default function Nickname() {
             placeholderTextColor={GlobalColor.GrayScale[45]}
             maxLength={10}
             value={nickName}
-            onChangeText={text => setNickName(text.replace(' ', ''))}
+            onChangeText={text => {
+              setNickName(text.replace(' ', ''));
+              setIsDuplicated(false);
+            }}
             onFocus={() => (isFocus.value = true)}
             onBlur={() => (isFocus.value = false)}
           />
@@ -97,10 +101,23 @@ export default function Nickname() {
             </Pressable>
           )}
         </InputContainer>
+        {isDuplicated && (
+          <DuplicatedText>
+            중복된 닉네임이에요. 다시 입력해 주세요.
+          </DuplicatedText>
+        )}
       </ContentContainer>
 
       <Bottom style={{paddingBottom: insets.bottom}}>
-        <ContinueButton onPress={handleContinue}>
+        <ContinueButton
+          onPress={handleContinue}
+          style={{
+            backgroundColor:
+              nickName && !isDuplicated
+                ? GlobalColor.Main.main
+                : GlobalColor.GrayScale[50],
+          }}
+          disabled={!nickName || isDuplicated}>
           <ButtonText>계속하기</ButtonText>
         </ContinueButton>
       </Bottom>
@@ -117,11 +134,11 @@ const ContentContainer = styled.View`
   flex: 1;
   padding: 20px;
   justify-content: center;
-  gap: 50px;
 `;
 
 const TitleContainer = styled.View`
   gap: 12px;
+  margin-bottom: 50px;
 `;
 const TitleText = styled(Text7Bold)`
   font-size: 23px;
@@ -138,6 +155,7 @@ const InputContainer = styled(Animated.View)`
   padding: 0 8px;
   border-bottom-width: 2px;
   background-color: white;
+  margin-bottom: 12px;
 `;
 const InputNickname = styled.TextInput`
   flex: 1;
@@ -145,6 +163,11 @@ const InputNickname = styled.TextInput`
   font-family: 'Pretendard-Medium';
   font-size: 19px;
   font-weight: 500;
+`;
+
+const DuplicatedText = styled(Text4Regular)`
+  font-size: 12px;
+  color: ${GlobalColor.red};
 `;
 
 const Bottom = styled.View`
