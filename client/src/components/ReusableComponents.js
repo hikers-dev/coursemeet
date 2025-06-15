@@ -3,6 +3,12 @@ import {View} from 'react-native';
 import GlobalColor from '../GlobalColor';
 import Icons from '../assets/svg';
 
+/**
+ * 코스 타입에 따른 배지 생성
+ *
+ * @param {'산책' | '런닝' | '등산'} type 코스 타입
+ * @returns {JSX.Element} 배지
+ */
 export const getModeBadge = type => {
   const ICON_SIZE = 13;
   const ICON_COLOR = GlobalColor.white;
