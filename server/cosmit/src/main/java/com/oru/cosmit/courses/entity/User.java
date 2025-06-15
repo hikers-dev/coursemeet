@@ -54,6 +54,7 @@ public class User {
     @OneToMany(mappedBy = "user")
     private List<CourseComment> comments;
 
+    //오타 수정 필요
     @Column(name = "agreed_location_a")
     private String agreedLocationA;
 }
