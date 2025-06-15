@@ -6,7 +6,7 @@ import Icons from '../assets/svg';
 /**
  * 코스 타입에 따른 배지 생성
  *
- * @param {'산책' | '런닝' | '등산'} type 코스 타입
+ * @param {'walking' | 'running' | 'hiking'} type 코스 타입
  * @returns {ViewComponent} 배지
  */
 export const getModeBadge = type => {
@@ -14,9 +14,9 @@ export const getModeBadge = type => {
   const ICON_COLOR = GlobalColor.white;
   const BADGE_SIZE = 18;
   const badgeColor = {
-    산책: '#A9BCD0',
-    런닝: '#E07A5F',
-    등산: '#6A994E',
+    walking: '#A9BCD0',
+    running: '#E07A5F',
+    hiking: '#6A994E',
   };
 
   const badgeCreator = (type, icon) => {
@@ -36,17 +36,17 @@ export const getModeBadge = type => {
   };
 
   switch (type) {
-    case '산책':
+    case 'walking':
       return badgeCreator(
         type,
         <Icons.MapWalkingIcon size={ICON_SIZE} color={ICON_COLOR} />,
       );
-    case '런닝':
+    case 'running':
       return badgeCreator(
         type,
         <Icons.MapRunningIcon size={ICON_SIZE} color={ICON_COLOR} />,
       );
-    case '등산':
+    case 'hiking':
       return badgeCreator(
         type,
         <Icons.MapClimbingIcon size={ICON_SIZE} color={ICON_COLOR} />,
