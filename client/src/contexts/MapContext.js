@@ -9,8 +9,10 @@ const MapContext = createContext();
 
 export function MapProvider({children}) {
   const modeSelectRef = useRef(null);
-  const [modeIdx, setModeIdx] = useState(0);
-  const [tempModeIdx, setTempModeIdx] = useState(0);
+  const cameraRef = useRef(null);
+  const carouselRef = useRef(null);
+  const [modeIdx, setModeIdx] = useState(3); // default: 전체
+  const [tempModeIdx, setTempModeIdx] = useState(-1);
   const getMode = (idx, isGreen) =>
     [
       {
@@ -52,21 +54,24 @@ export function MapProvider({children}) {
         ),
       },
     ][idx];
-  const cameraRef = useRef(null);
   const [userLocation, setUserLocation] = useState([0, 0]);
+  const [courses, setCourses] = useState([]);
 
   return (
     <MapContext.Provider
       value={{
         modeSelectRef,
+        cameraRef,
+        carouselRef,
         modeIdx,
         setModeIdx,
         tempModeIdx,
         setTempModeIdx,
         getMode,
-        cameraRef,
         userLocation,
         setUserLocation,
+        courses,
+        setCourses,
       }}>
       {children}
     </MapContext.Provider>

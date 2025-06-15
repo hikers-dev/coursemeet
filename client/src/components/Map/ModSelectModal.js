@@ -17,12 +17,20 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated';
+import {getCourses} from '../../api/DatabaseApiController';
 
 // TODO: 모달이 Navigation보다 앞으로 오게 (덮이게)
 
 export default function ModSelectModal() {
-  const {getMode, setModeIdx, tempModeIdx, setTempModeIdx, modeSelectRef} =
-    useMapContext();
+  const {
+    getMode,
+    modeIdx,
+    setModeIdx,
+    tempModeIdx,
+    setTempModeIdx,
+    modeSelectRef,
+    setCourses,
+  } = useMapContext();
   const isModalOpen = useSharedValue(false);
 
   // 뒤로가기 버튼으로 모달 닫기
@@ -61,6 +69,16 @@ export default function ModSelectModal() {
   const onDismiss = () => {
     isModalOpen.value = false;
     modeSelectRef.current?.dismiss();
+  };
+
+  const handlePress = idx => {
+    onDismiss();
+    if (idx !== modeIdx) {
+      getCourses(['walking', 'running', 'hiking', undefined][idx])
+        .then(res => setCourses(res.data))
+        .catch(err => console.log(`[ModSelectModal] ${err}`));
+      setModeIdx(idx);
+    }
   };
 
   const backDropComponent = () => {
@@ -111,10 +129,7 @@ export default function ModSelectModal() {
               }}
               onPressIn={() => setTempModeIdx(idx)}
               onPressOut={() => setTempModeIdx(-1)}
-              onPress={() => {
-                onDismiss();
-                setModeIdx(idx);
-              }}>
+              onPress={() => handlePress(idx)}>
               {getMode(idx, idx !== tempModeIdx).icon}
               <ModeSelectItemText
                 style={{

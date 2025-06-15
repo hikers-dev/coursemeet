@@ -1,97 +1,21 @@
+import {useRef} from 'react';
 import Carousel from 'react-native-reanimated-carousel';
-import {WINDOW_WIDTH} from '@gorhom/bottom-sheet';
+
+import {useMapContext} from '../../contexts/MapContext';
+import {WINDOW_WIDTH} from '../../constants/Constants';
 
 import CourseCard from './CourseCard';
 
-// TODO: 코스 데이터 API 연동
+// 스크롤로 카드를 넘기면 그에 맞는 코스가 선택되야 하나?
+// 그렇다면 아무것도 선택되지 않았을 때에는 어떻게 되지?
 
 export default function CourseInfoSlider() {
-  const COURSES_DATA = [
-    {
-      img: null,
-      title: '카메라 필수!! 관악산 벚꽃길 코스 🌸🌸🌸🌸',
-      type: '등산',
-      distance: 2.1,
-      altitude: 425,
-      location: '과천시 중앙동 - 관악구 남현동',
-    },
-    {
-      img: null,
-      title: '탄천 자전거도로-판교로-대왕판교로',
-      type: '런닝',
-      distance: 2.1,
-      altitude: 425,
-      location: '강남구 대치1동 - 강남구 대치2동',
-    },
-    {
-      img: null,
-      title: '🔥관악산 핫플찍기🔥',
-      type: '산책',
-      distance: 2.1,
-      altitude: 425,
-      location: '강남구 대치1동 - 강남구 대치2동',
-    },
-    {
-      img: null,
-      title: '로컬만끽 산책코스',
-      type: '등산',
-      distance: 2.1,
-      altitude: 425,
-      location: '강남구 대치1동 - 강남구 대치2동',
-    },
-    {
-      img: null,
-      title: '재수생 구경하기 코스',
-      type: '등산',
-      distance: 2.1,
-      altitude: 425,
-      location: '강남구 대치1동 - 강남구 대치2동',
-    },
-    {
-      img: null,
-      title: '카메라 필수!! 관악산 벚꽃길 코스 🌸🌸🌸🌸',
-      type: '등산',
-      distance: 2.1,
-      altitude: 425,
-      location: '과천시 중앙동 - 관악구 남현동',
-    },
-    {
-      img: null,
-      title: '탄천 자전거도로-판교로-대왕판교로',
-      type: '런닝',
-      distance: 2.1,
-      altitude: 425,
-      location: '강남구 대치1동 - 강남구 대치2동',
-    },
-    {
-      img: null,
-      title: '🔥관악산 핫플찍기🔥',
-      type: '산책',
-      distance: 2.1,
-      altitude: 425,
-      location: '강남구 대치1동 - 강남구 대치2동',
-    },
-    {
-      img: null,
-      title: '로컬만끽 산책코스',
-      type: '등산',
-      distance: 2.1,
-      altitude: 425,
-      location: '강남구 대치1동 - 강남구 대치2동',
-    },
-    {
-      img: null,
-      title: '재수생 구경하기 코스',
-      type: '등산',
-      distance: 2.1,
-      altitude: 425,
-      location: '강남구 대치1동 - 강남구 대치2동',
-    },
-  ];
+  const {courses, carouselRef} = useMapContext();
 
   return (
     <Carousel
-      data={COURSES_DATA}
+      ref={carouselRef}
+      data={courses}
       renderItem={({item}) => <CourseCard item={item} />}
       mode="parallax"
       modeConfig={{

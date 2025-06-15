@@ -15,7 +15,7 @@ export default function CourseCard({item}) {
       <ImgContainer />
 
       <InfoContainer>
-        <TitleText numberOfLines={1}>{item.title}</TitleText>
+        <TitleText numberOfLines={1}>{item.name}</TitleText>
 
         <InnerContainer style={{gap: 8}}>
           {getModeBadge(item.type)}
