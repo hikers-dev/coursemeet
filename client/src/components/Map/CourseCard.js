@@ -1,61 +1,15 @@
-import {View} from 'react-native';
 import styled from 'styled-components/native';
 
 import {Text6SemiBold, Text4Regular} from '../FontText';
 import GlobalColor from '../../GlobalColor';
 import Icons from '../../assets/svg';
 
+import {getModeBadge} from '../ReusableComponents';
+
 // TODO: 각 코스의 이미지, 정보 추가 (API 연동)
 // TODO: 코스 상세보기로 이동기능 추가
 
 export default function CourseCard({item}) {
-  const modeBadge = type => {
-    const ICON_SIZE = 13;
-    const ICON_COLOR = GlobalColor.white;
-    const BADGE_SIZE = 18;
-    const badgeColor = {
-      산책: '#A9BCD0',
-      런닝: '#E07A5F',
-      등산: '#6A994E',
-    };
-
-    const badgeCreator = (type, icon) => {
-      return (
-        <View
-          style={{
-            backgroundColor: badgeColor[type],
-            alignItems: 'center',
-            justifyContent: 'center',
-            width: BADGE_SIZE,
-            height: BADGE_SIZE,
-            borderRadius: 5,
-          }}>
-          {icon}
-        </View>
-      );
-    };
-
-    switch (type) {
-      case '산책':
-        return badgeCreator(
-          type,
-          <Icons.MapWalkingIcon size={ICON_SIZE} color={ICON_COLOR} />,
-        );
-      case '런닝':
-        return badgeCreator(
-          type,
-          <Icons.MapRunningIcon size={ICON_SIZE} color={ICON_COLOR} />,
-        );
-      case '등산':
-        return badgeCreator(
-          type,
-          <Icons.MapClimbingIcon size={ICON_SIZE} color={ICON_COLOR} />,
-        );
-      default:
-        return null;
-    }
-  };
-
   return (
     <ItemContainer onPress={() => {}}>
       <ImgContainer />
@@ -64,7 +18,7 @@ export default function CourseCard({item}) {
         <TitleText numberOfLines={1}>{item.title}</TitleText>
 
         <InnerContainer style={{gap: 8}}>
-          {modeBadge(item.type)}
+          {getModeBadge(item.type)}
           <InfoText>
             {item.distance}km ∙ {item.altitude}m
           </InfoText>
