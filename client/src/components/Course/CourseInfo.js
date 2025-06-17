@@ -6,9 +6,9 @@ export default function CourseInfo({item}) {
   return (
     <Container>
       <CourseHeader>
-        <CourseTitle>{item.name}</CourseTitle>
+        <CourseTitle>{item?.name}</CourseTitle>
         <CourseHeaderInfo>
-          마지막 업데이트 : {formatDate(item.createdAt)}
+          마지막 업데이트 : {formatDate(item?.createdAt)}
         </CourseHeaderInfo>
       </CourseHeader>
 
@@ -18,22 +18,22 @@ export default function CourseInfo({item}) {
         <InfoRow>
           <InfoItem>
             <Label>운동 분류</Label>
-            <TypeIcon> {getModeBadge(item.type, 30, 35)}</TypeIcon>
+            <TypeIcon> {getModeBadge(item?.type, 30, 35)}</TypeIcon>
           </InfoItem>
 
           <InfoItem>
             <Label>거리</Label>
-            <ValueText>{item.distance}km</ValueText>
+            <ValueText>{item?.distance}m</ValueText>
           </InfoItem>
 
           <InfoItem>
             <Label>누적 고도</Label>
-            <ValueText>{item.altitude}m</ValueText>
+            <ValueText>{item?.altitude}m</ValueText>
           </InfoItem>
         </InfoRow>
 
         <SectionTitle> 설명 </SectionTitle>
-        <DescriptionText>{item.description}</DescriptionText>
+        <DescriptionText>{item?.description}</DescriptionText>
       </CourseBody>
     </Container>
   );

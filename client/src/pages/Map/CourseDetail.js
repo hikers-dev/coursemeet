@@ -1,46 +1,52 @@
-import {useFocusEffect, useNavigation} from '@react-navigation/native';
-import {useCallback, useEffect} from 'react';
-import {BackHandler, View} from 'react-native';
+import Title from '../../components/Title';
+import styled from 'styled-components/native';
+import CourseInfo from '../../components/Course/CourseInfo';
+import {useEffect} from 'react';
+import {getCourseById} from '../../api/DatabaseApiController';
+import {useState} from 'react';
 
-// 테스트하려고 만들어놓고 네비게이터에만 올려놓고 정작 이 파일은 안 올렸네요..
-// 지금 커밋 올리는데, 이 파일에다가 UI 구현 하셔도 되고 아니면 따로 새로 만드셔도 됩니다.
-// 만약 이 파일에 UI 구현 하시면, 주석은 삭제해주세요.
+export default function CourseDetail({route}) {
+  const {courseId} = route.params;
+  const [course, setCourse] = useState(null);
+  useEffect(() => {
+    getCourseById(courseId)
+      .then(response => {
+        setCourse(response.data);
+      })
+      .catch(error => {
+        console.error('CourseDetail error:', error);
+      });
+  }, [courseId]);
 
-export default function CourseDetail() {
-  const navigation = useNavigation();
-
-  // 뒤로가기 버튼 핸들링
-  useFocusEffect(
-    useCallback(() => {
-      const backAction = () => {
-        navigation.goBack();
-      };
-
-      const backHandler = BackHandler.addEventListener(
-        'hardwareBackPress',
-        backAction,
-      );
-
-      return () => {
-        backHandler.remove();
-      };
-    }, []),
+  return (
+    <Container>
+      <Title title="코스 상세보기" />
+      <StyledScrollView>
+        {/* <CourseInfo item={item} /> */}
+        <CourseInfo item={course} />
+      </StyledScrollView>
+    </Container>
   );
-
-  //   useEffect(() => {
-  //     const backAction = () => {
-  //       navigation.goBack();
-  //     };
-
-  //     const backHandler = BackHandler.addEventListener(
-  //       'hardwareBackPress',
-  //       backAction,
-  //     );
-
-  //     return () => {
-  //       backHandler.remove();
-  //     };
-  //   }, []);
-
-  return <View style={{flex: 1}}></View>;
 }
+const Container = styled.View`
+  background-color: #ffffff;
+  flex: 1;
+`;
+const StyledScrollView = styled.ScrollView`
+  padding: 10px;
+`;
+
+// 임시 데이터
+const item = {
+  id: 0,
+  name: '카메라 필수!! 관악산 벚꽃길 코스 🌸🌸🌸🌸 ',
+  type: 'hiking',
+  distance: 10,
+  altitude: 5,
+  description:
+    '등산길은 평탄한 편 입니다. 초보자들도 어려움 없이 등산이 가능할거라고 생각합니다. 제가 갔을때에는 정상석에 줄이 없어서 인증촬영도 어렵지 않게 했습니다. 재등반 예정입니다.',
+  level: '쉬움',
+  createdAt: '2025-05-23T09:08:13.908Z',
+  route: 'string',
+  bbox: 'string',
+};

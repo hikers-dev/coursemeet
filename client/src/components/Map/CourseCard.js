@@ -1,8 +1,10 @@
 import styled from 'styled-components/native';
+import {useNavigation} from '@react-navigation/native';
 
 import {Text6SemiBold, Text4Regular} from '../FontText';
 import GlobalColor from '../../GlobalColor';
 import Icons from '../../assets/svg';
+import {MapScreen} from '../../constants/ScreenNames';
 
 import {getModeBadge} from '../ReusableComponents';
 
@@ -10,9 +12,17 @@ import {getModeBadge} from '../ReusableComponents';
 // TODO: 코스 상세보기로 이동기능 추가
 
 export default function CourseCard({item}) {
+  const navigation = useNavigation();
+  const navigationToCourseDetail = () => {
+    navigation.navigate(MapScreen.COURSE_DETAIL, {courseId: item.id});
+  };
   return (
     // 카드 선택시 상세페이지로 해당 정보 전달(id 전달)
-    <ItemContainer onPress={() => {}}>
+    <ItemContainer
+      onPress={() => {
+        navigationToCourseDetail();
+        console.log('CourseCard pressed', item.id);
+      }}>
       <ImgContainer />
 
       <InfoContainer>
