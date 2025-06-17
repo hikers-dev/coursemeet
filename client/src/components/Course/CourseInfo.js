@@ -78,10 +78,8 @@ const ValueText = styled(Text7Bold)`
   font-size: 24px;
   font-color: #373f57;
 `;
-
-const TypeIcon = styled.View`
-  border-radious: 18px;
-`;
+//badge의 반환값이 string 인듯
+const TypeIcon = styled.Text``;
 const DescriptionText = styled(Text5Medium)`
   font-size: 15px;
   font-color: #373f57;
