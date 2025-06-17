@@ -1,5 +1,5 @@
 import styled from 'styled-components/native';
-import Title from '../../components/Profile/Title';
+import Title from '../../components/Title';
 import {ProfileProvider} from '../../contexts/ProfileContext';
 import UserInformation from '../../components/Profile/UserInformation';
 import SettingSection from '../../components/Profile/SettingSection';
@@ -16,7 +16,7 @@ function ProfileContent() {
     useProfileContext();
   return (
     <Container>
-      <Title />
+      <Title title="마이페이지" />
       <UserInformation />
       <SettingSection
         title="계정 설정"

@@ -9,10 +9,8 @@ import Icons from '../assets/svg';
  * @param {'walking' | 'running' | 'hiking'} type 코스 타입
  * @returns {ViewComponent} 배지
  */
-export const getModeBadge = type => {
-  const ICON_SIZE = 13;
+export const getModeBadge = (type, ICON_SIZE = 13, BADGE_SIZE = 18) => {
   const ICON_COLOR = GlobalColor.white;
-  const BADGE_SIZE = 18;
   const badgeColor = {
     walking: '#A9BCD0',
     running: '#E07A5F',

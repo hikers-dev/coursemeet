@@ -1,12 +1,12 @@
 import styled from 'styled-components/native';
-import {Text7Bold} from '../FontText';
+import {Text7Bold} from './FontText';
 import {Pressable} from 'react-native';
-import Icons from '../../assets/svg';
-import GlobalColor from '../../GlobalColor';
+import Icons from '../assets/svg';
+import GlobalColor from '../GlobalColor';
 import {useNavigation} from '@react-navigation/native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
-export default function Title() {
+export default function Title({title}) {
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
   return (
@@ -14,7 +14,7 @@ export default function Title() {
       <Pressable onPress={() => navigation.goBack()}>
         <Icons.ArrowIcon size={20} color={'black'} rotate={90} />
       </Pressable>
-      <TitleText>마이페이지</TitleText>
+      <TitleText>{title}</TitleText>
     </TitleContainer>
   );
 }

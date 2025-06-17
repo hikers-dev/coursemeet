@@ -11,6 +11,7 @@ import {getModeBadge} from '../ReusableComponents';
 
 export default function CourseCard({item}) {
   return (
+    // 카드 선택시 상세페이지로 해당 정보 전달(id 전달)
     <ItemContainer onPress={() => {}}>
       <ImgContainer />
 
