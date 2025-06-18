@@ -1,4 +1,4 @@
-package com.client
+package com.hikers.coursemeet
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate
