@@ -3,3 +3,11 @@ import {Dimensions} from 'react-native';
 export const BOTTOM_TAB_HEIGHT = 54;
 export const {height: WINDOW_HEIGHT, width: WINDOW_WIDTH} =
   Dimensions.get('window');
+
+export const STORAGE_KEYS = {
+  JWT: 'jwt',
+  KAKAO_ACCESS_TOKEN: 'kakao_access_token',
+  KAKAO_REFRESH_TOKEN: 'kakao_refresh_token',
+  NICKNAME: 'nickname',
+  EMAIL: 'email',
+};

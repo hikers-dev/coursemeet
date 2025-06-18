@@ -1,26 +1,59 @@
 import {createContext, useState, useContext} from 'react';
+import {useNavigation} from '@react-navigation/native';
+
+import {delWithdraw} from '../api/DatabaseApiController';
+import {kakaoLogout, kakaoUnlink} from '../api/kakaoApi';
+import {ProfileScreen} from '../constants/ScreenNames';
+import {getItemByString, removeItem} from '../api/AsyncStorage';
+import {STORAGE_KEYS} from '../constants/Constants';
+import {useAppContext} from '../App';
 
 const ProfileContext = createContext();
 function formatPhoneNumber(number) {
   return number.slice(0, 3) + '-' + number.slice(3, 7) + '-' + number.slice(7);
 }
 export function ProfileProvider({children}) {
-  const [profile, setProfile] = useState({
-    nickname: '현종',
-    phoneNumber: formatPhoneNumber('01012341234'),
-    age: 25,
-  });
-  const logout = () => {
-    console.log('로그아웃');
+  const navigation = useNavigation();
+  const {setIsLogined} = useAppContext();
+  // const [profile, setProfile] = useState({
+  //   nickname: '',
+  //   email: '',
+  //   // phoneNumber: formatPhoneNumber('01012341234'),
+  //   // age: 25,
+  // });
+
+  const logout = async () => {
+    // 카카오 로그아웃
+    const result = await kakaoLogout();
+    console.log(`[ProfileContext] kakaoLogout SUCCESS: ${result}`);
+
+    // 로컬 스토리지에서 jwt 삭제
+    await removeItem(STORAGE_KEYS.JWT);
+    // 로그인 상태 해제
+    setIsLogined(false);
   };
-  const withdraw = () => {
-    console.log('회원 탈퇴');
+  const withdraw = async () => {
+    // 카카오 계정 연결끊기
+    const kakaoUnlinkResult = await kakaoUnlink();
+    console.log(`[ProfileContext] kakaoUnlink SUCCESS: ${kakaoUnlinkResult}`);
+
+    // db 회원 탈퇴
+    const jwt = await getItemByString(STORAGE_KEYS.JWT);
+    const dbWithdrawResult = await delWithdraw(jwt);
+    console.log(`[ProfileContext] dbWithdraw SUCCESS: ${dbWithdrawResult}`);
+
+    // 로컬 스토리지에서 jwt 삭제
+    await removeItem(STORAGE_KEYS.JWT);
+    // 로그인 상태 해제
+    setIsLogined(false);
   };
   const viewTerms = () => {
     console.log('이용약관 확인');
+    navigation.navigate(ProfileScreen.TERMS_OF_SERVICE);
   };
   const viewPrivacyPolicy = () => {
     console.log('개인정보방침 확인');
+    navigation.navigate(ProfileScreen.PRIVACY_POLICY);
   };
   const viewAbout = () => {
     console.log('About us 확인');
@@ -29,7 +62,6 @@ export function ProfileProvider({children}) {
   return (
     <ProfileContext.Provider
       value={{
-        profile,
         logout,
         withdraw,
         viewAbout,

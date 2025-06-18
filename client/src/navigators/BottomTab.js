@@ -1,5 +1,3 @@
-import {useEffect} from 'react';
-import {BackHandler} from 'react-native';
 import {createStaticNavigation} from '@react-navigation/native';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 
@@ -11,7 +9,7 @@ import HomeNavigator from './HomeNavigator';
 import MapNavigator from './MapNavigator';
 import Exercising from '../pages/Exercising/Exercising';
 import Chart from '../pages/Chart/Chart';
-import Profile from '../pages/Profile/Profile';
+import ProfileNavigator from './ProfileNavigator';
 
 const Tabs = createBottomTabNavigator({
   screens: {
@@ -46,8 +44,8 @@ const Tabs = createBottomTabNavigator({
         tabBarIcon: ({focused}) => <Icons.TabChartIcon focused={focused} />,
       },
     },
-    Profile: {
-      screen: Profile,
+    ProfileNavigator: {
+      screen: ProfileNavigator,
       options: {
         tabBarLabel: '마이페이지',
         tabBarIcon: ({focused}) => <Icons.TabProfileIcon focused={focused} />,
@@ -71,22 +69,5 @@ const Tabs = createBottomTabNavigator({
 
 const Navigation = createStaticNavigation(Tabs);
 export default function BottomTab() {
-  // 뒤로가기 버튼 막기
-  useEffect(() => {
-    const backAction = () => {
-      console.log('[BottomTab] 뒤로가기 버튼 막음 테스트');
-      return true;
-    };
-
-    const backHandler = BackHandler.addEventListener(
-      'hardwareBackPress',
-      backAction,
-    );
-
-    return () => {
-      backHandler.remove();
-    };
-  }, []);
-
   return <Navigation />;
 }

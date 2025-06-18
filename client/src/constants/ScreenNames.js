@@ -21,3 +21,9 @@ export const MapScreen = {
   MAP: 'Map',
   COURSE_DETAIL: 'CourseDetail',
 };
+
+export const ProfileScreen = {
+  PROFILE: 'Profile',
+  TERMS_OF_SERVICE: 'TermsOfService',
+  PRIVACY_POLICY: 'PrivacyPolicy',
+};

@@ -1,23 +1,34 @@
+import {useState} from 'react';
 import styled from 'styled-components/native';
-import {useProfileContext} from '../../contexts/ProfileContext';
+
+import {getItemByString} from '../../api/AsyncStorage';
+import {STORAGE_KEYS} from '../../constants/Constants';
 
 export default function UserInformation() {
-  const {profile} = useProfileContext();
+  // const {profile} = useProfileContext();
+  const [profile, setProfile] = useState({
+    nickname: '',
+    email: '',
+  });
+
+  const handleOnLayout = async () => {
+    const nickname = await getItemByString(STORAGE_KEYS.NICKNAME);
+    const email = await getItemByString(STORAGE_KEYS.EMAIL);
+    setProfile({nickname, email});
+  };
+
+  const createInfoItem = (label, value) => (
+    <InfoRow>
+      <Label>{label}</Label>
+      <Value>{value}</Value>
+    </InfoRow>
+  );
+
   return (
-    <Container>
+    <Container onLayout={handleOnLayout}>
       <SectionTitle>유저 정보</SectionTitle>
-      <InfoRow>
-        <Label>닉네임</Label>
-        <Value>{profile.nickname}</Value>
-      </InfoRow>
-      <InfoRow>
-        <Label>전화번호</Label>
-        <Value>{profile.phoneNumber}</Value>
-      </InfoRow>
-      <InfoRow>
-        <Label>나이</Label>
-        <Value>{profile.age}</Value>
-      </InfoRow>
+      {createInfoItem('닉네임', profile?.nickname)}
+      {createInfoItem('이메일', profile?.email)}
     </Container>
   );
 }

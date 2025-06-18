@@ -11,9 +11,9 @@ export default function Title({title}) {
   const insets = useSafeAreaInsets();
   return (
     <TitleContainer style={{marginTop: insets.top}}>
-      <Pressable onPress={() => navigation.goBack()}>
+      {/* <Pressable onPress={() => navigation.goBack()}>
         <Icons.ArrowIcon size={20} color={'black'} rotate={90} />
-      </Pressable>
+      </Pressable> */}
       <TitleText>{title}</TitleText>
     </TitleContainer>
   );
@@ -29,9 +29,7 @@ const TitleContainer = styled.View`
   align-items: center;
 `;
 
-const TitleText = styled.Text`
+const TitleText = styled(Text7Bold)`
   font-size: 20px;
-  color: #011327;
-  font-weight: bold;
-  line-height: 28px;
+  color: ${GlobalColor.GrayScale[130]};
 `;
