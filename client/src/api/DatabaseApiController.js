@@ -5,6 +5,108 @@ const TOKEN_URL = 'http://43.201.36.78:8080';
 const x_www_form_header = {'Content-Type': 'application/x-www-form-urlencoded'};
 const json_header = {'Content-Type': 'application/json'};
 
+// region 로그인 관련 api
+
+/**
+ * 이메일과 닉네임으로 카카오 로그인
+ * * /api/auth/kakao
+ *
+ * @param {string} email 이메일
+ * @param {string} nickname 닉네임
+ * @returns {Promise<string>} "카카오 기본 정보 저장 완료. 추가 정보를 입력해주세요."
+ */
+export const postKakaoLogin = (email, nickname) =>
+  axios.post(
+    `${TOKEN_URL}/api/auth/kakao`,
+    {
+      email,
+      nickname,
+    },
+    {
+      headers: json_header,
+    },
+  );
+
+/**
+ * 카카오 로그인 후 추가 정보 입력
+ * * /api/auth/kakao/signup
+ *
+ * @param {string} name 이름
+ * @param {string} email 이메일
+ * @param {'male' | 'female'} [gender] 성별
+ * @param {string} [birth] 생년월일
+ * @param {number} [height] 키
+ * @param {number} [weight] 체중
+ * @param {Date} [agreedTermsAt] 이용약관 동의 시간
+ * @param {Date} [agreedPrivacyAt] 개인정보 처리 동의 시간
+ * @param {Date} [agreedMarketingAt] 마케팅 정보 동의 시간
+ * @returns {Promise<{token: string, email: string, nickname: string}>} {token: jwt, email: 이메일, nickname: 닉네임}
+ */
+export const postSignUp = (
+  name,
+  email,
+  gender = 'male',
+  birth = '1999-01-01',
+  height = 175.0,
+  weight = 70.2,
+  agreedTermsAt = new Date(),
+  agreedPrivacyAt = new Date(),
+  agreedMarketingAt = new Date(),
+) =>
+  axios.post(
+    `${TOKEN_URL}/api/auth/kakao/signup`,
+    {
+      name,
+      email,
+      gender,
+      birth,
+      height,
+      weight,
+      agreedTermsAt,
+      agreedPrivacyAt,
+      agreedMarketingAt,
+    },
+    {
+      headers: json_header,
+    },
+  );
+
+/**
+ * 이메일로 로그인
+ * * /api/auth/kakao/login
+ *
+ * @param {string} email 이메일
+ * @returns {Promise<{token: string, email: string, nickname: string}>} {token: jwt, email: 이메일, nickname: 닉네임}
+ */
+export const postLogin = email =>
+  axios.post(
+    `${TOKEN_URL}/api/auth/kakao/login`,
+    {
+      email,
+    },
+    {
+      headers: json_header,
+    },
+  );
+
+/**
+ * // NOTE: 작동하는지 모르겠음
+ * 회원 탈퇴
+ * * /api/auth/withdraw
+ *
+ * @param {string} jwt jwt
+ * @returns {Promise<void>}
+ */
+export const delWithdraw = jwt =>
+  axios.delete(`${TOKEN_URL}/api/auth/withdraw`, {
+    headers: {
+      Authorization: `Bearer ${jwt}`,
+      'Content-Type': 'application/json',
+    },
+  });
+
+// endregion
+
 // region 코스 관련 api
 
 /**
