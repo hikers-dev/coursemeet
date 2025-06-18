@@ -38,4 +38,8 @@ public class CourseController {
         courseService.createComment(dto);
         return ResponseEntity.ok().build();
     }
+    @GetMapping("/health")
+    public ResponseEntity<String> health() {
+        return ResponseEntity.ok("OK");
+    }
 }
