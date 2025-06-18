@@ -11,12 +11,17 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import {Text4Regular, Text5Medium, Text7Bold} from '../../components/FontText';
+import {getItemByString, setItemByString} from '../../api/AsyncStorage';
+import {postSignUp} from '../../api/DatabaseApiController';
+import {STORAGE_KEYS} from '../../constants/Constants';
 import GlobalColor from '../../GlobalColor';
+import {useAppContext} from '../../App';
 import Icons from '../../assets/svg';
 
 export default function Nickname() {
   const insets = useSafeAreaInsets();
   const navigation = useNavigation();
+  const {setIsLogined} = useAppContext();
 
   const [nickName, setNickName] = useState('');
   const [isDuplicated, setIsDuplicated] = useState(false);
@@ -41,12 +46,23 @@ export default function Nickname() {
   );
 
   // 다음 버튼 핸들러
-  const handleContinue = () => {
+  const handleContinue = async () => {
     // TODO: nickname 중복 체크
     console.log(`Nickname: [${nickName}] Duplicated 체크하기`);
-    setIsDuplicated(true);
+    if (false) {
+      setIsDuplicated(true);
+      return;
+    }
+
     // TODO: db api post하기
+    const name = await getItemByString(STORAGE_KEYS.NICKNAME);
+    const email = await getItemByString(STORAGE_KEYS.EMAIL);
+    const res = await postSignUp(name, email);
+    console.log(`[Nickname] postSignUp SUCCESS`);
+    await setItemByString(STORAGE_KEYS.JWT, res.data.token);
+
     // TODO: 홈으로 이동
+    setIsLogined(true);
   };
 
   const animatedBorder = useAnimatedStyle(() => {
