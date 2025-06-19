@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const TOKEN_URL = 'http://43.201.36.78:8080';
+const TOKEN_URL = 'https://course-meet.com';
 
 const x_www_form_header = {'Content-Type': 'application/x-www-form-urlencoded'};
 const json_header = {'Content-Type': 'application/json'};
