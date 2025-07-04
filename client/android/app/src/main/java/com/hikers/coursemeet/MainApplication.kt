@@ -1,4 +1,4 @@
-package com.client
+package com.hikers.coursemeet
 
 import android.app.Application
 import com.facebook.react.PackageList

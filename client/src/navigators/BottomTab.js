@@ -1,15 +1,15 @@
-import * as React from 'react';
 import {createStaticNavigation} from '@react-navigation/native';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
+
+import {BOTTOM_TAB_HEIGHT} from '../constants/Constants';
+import GlobalColor from '../GlobalColor';
+import Icons from '../assets/svg';
 
 import HomeNavigator from './HomeNavigator';
 import MapNavigator from './MapNavigator';
 import Exercising from '../pages/Exercising/Exercising';
 import Chart from '../pages/Chart/Chart';
-import Profile from '../pages/Profile/Profile';
-
-import Icons from '../assets/svg';
-import GlobalColor from '../GlobalColor';
+import ProfileNavigator from './ProfileNavigator';
 
 const Tabs = createBottomTabNavigator({
   screens: {
@@ -44,8 +44,8 @@ const Tabs = createBottomTabNavigator({
         tabBarIcon: ({focused}) => <Icons.TabChartIcon focused={focused} />,
       },
     },
-    Profile: {
-      screen: Profile,
+    ProfileNavigator: {
+      screen: ProfileNavigator,
       options: {
         tabBarLabel: '마이페이지',
         tabBarIcon: ({focused}) => <Icons.TabProfileIcon focused={focused} />,
@@ -61,9 +61,7 @@ const Tabs = createBottomTabNavigator({
       fontStyle: 'normal',
       fontFamily: 'Pretendard-Regular',
     },
-    tabBarStyle: {
-      // height: 54,
-    },
+    tabBarStyle: {height: BOTTOM_TAB_HEIGHT},
     headerShown: false,
   },
   initialRouteName: 'HomeNavigator',

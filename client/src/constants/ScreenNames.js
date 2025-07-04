@@ -1,9 +1,29 @@
-export const HomeScreen = {
-    HOME: 'Home',
-    // SEARCH: 'Search',
-    // MOUNTAIN: 'Mountain',
-    // SETTINGS: 'Settings',
-    // ACCOUNT: 'Settings/Account',
+export const SignUpScreen = {
+  SIGNUP: 'SignUp',
+  CONTRACT: 'Contract',
+  CONTRACT_TOS: 'ContractTOS',
+  CONTRACT_PRIVACY_POLICY: 'ContractPrivacyPolicy',
+  CONTRACT_LOCATION: 'ContractLocation',
+  CONTRACT_MARKETING: 'ContractMarketing',
+  PERMISSIONS: 'Permissions',
+  NICKNAME: 'Nickname',
 };
 
-export const MapScreen = {MAP: 'Map'};
+export const HomeScreen = {
+  HOME: 'Home',
+  // SEARCH: 'Search',
+  // MOUNTAIN: 'Mountain',
+  // SETTINGS: 'Settings',
+  // ACCOUNT: 'Settings/Account',
+};
+
+export const MapScreen = {
+  MAP: 'Map',
+  COURSE_DETAIL: 'CourseDetail',
+};
+
+export const ProfileScreen = {
+  PROFILE: 'Profile',
+  TERMS_OF_SERVICE: 'TermsOfService',
+  PRIVACY_POLICY: 'PrivacyPolicy',
+};
