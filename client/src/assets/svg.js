@@ -329,6 +329,64 @@ const Icons = {
       />
     </Svg>
   ),
+
+  ExercisingStartIcon: props => (
+    <Svg
+      width={props.size || 92}
+      height={props.size || 92}
+      viewBox="0 0 92 92"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      {...props}>
+      <G filter="url(#a)">
+        <Circle cx={46} cy={42} r={42} fill="#FC6E02" />
+        <Path
+          fillRule="evenodd"
+          clipRule="evenodd"
+          d="M37.52 28c-.598 0-1.187.149-1.71.432a3.3 3.3 0 0 0-1.3 1.159c-.323.5-.5 1.078-.51 1.67v21.078c.01.592.187 1.17.51 1.67a3.3 3.3 0 0 0 1.3 1.159 3.59 3.59 0 0 0 3.476-.032l17.456-10.537c.53-.26.976-.657 1.292-1.148a3.1 3.1 0 0 0 .5-1.69c0-.599-.174-1.185-.5-1.691a3.23 3.23 0 0 0-1.294-1.149L39.284 28.463l-.032-.019A3.6 3.6 0 0 0 37.52 28"
+          fill="#fff"
+        />
+      </G>
+      <Defs></Defs>
+    </Svg>
+  ),
+
+  ExercisingPauseIcon: props => (
+    <Svg
+      width={props.size || 93}
+      height={props.size || 92}
+      viewBox="0 0 93 92"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      {...props}>
+      <G filter="url(#a)">
+        <Circle cx={46.6} cy={42} r={42} fill="#FFFBF8" />
+        <Path
+          fillRule="evenodd"
+          clipRule="evenodd"
+          d="M37.6 31.786c0-1.539.959-2.786 2.142-2.786h3.572c1.183 0 2.143 1.247 2.143 2.786v20.428c0 1.539-.96 2.786-2.143 2.786h-3.572c-1.183 0-2.142-1.247-2.142-2.786zM51.885 29c-1.183 0-2.142 1.247-2.142 2.786v20.428c0 1.539.959 2.786 2.142 2.786h3.572c1.183 0 2.143-1.247 2.143-2.786V31.786c0-1.539-.96-2.786-2.143-2.786z"
+          fill="#011327"
+        />
+      </G>
+      <Defs></Defs>
+    </Svg>
+  ),
+
+  ExercisingStopIcon: props => (
+    <Svg
+      width={props.size || 93}
+      height={props.size || 92}
+      viewBox="0 0 93 92"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      {...props}>
+      <G filter="url(#a)">
+        <Circle cx={46.6} cy={42} r={42} fill="#292929" />
+        <Rect x={36.6} y={31} width={22} height={22} rx={4} fill="#fff" />
+      </G>
+      <Defs></Defs>
+    </Svg>
+  ),
 };
 
 export default Icons;
