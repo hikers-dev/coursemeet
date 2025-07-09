@@ -1,10 +1,13 @@
 import styled from 'styled-components/native';
-import Title from '../../components/Title';
-import {ProfileProvider} from '../../contexts/ProfileContext';
-import UserInformation from '../../components/Profile/UserInformation';
-import SettingSection from '../../components/Profile/SettingSection';
+
 import {useProfileContext} from '../../contexts/ProfileContext';
+import {ProfileProvider} from '../../contexts/ProfileContext';
 import useConfirmModal from '../../hook/useConfirmModal';
+
+import SettingSection from '../../components/Profile/SettingSection';
+import UserInformation from '../../components/Profile/UserInformation';
+import {Title} from '../../components/ReusableComponents';
+
 export default function Profile() {
   return (
     <ProfileProvider>
@@ -20,7 +23,7 @@ function ProfileContent() {
   return (
     <>
       <Container>
-        <Title title="마이페이지" />
+        <Title title="마이페이지" goBack={false} />
         <ContentContainer>
           <UserInformation />
           <SettingSection

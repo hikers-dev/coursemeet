@@ -1,5 +1,6 @@
 import styled from 'styled-components/native';
 
+import {requireLocationPermission} from '../../utils/Permissions';
 import {MapProvider} from '../../contexts/MapContext';
 
 import MapView from '../../components/Map/MapView';
@@ -8,9 +9,11 @@ import DimensionToggleButton from '../../components/Map/DimensionToggleButton';
 import CurLocationButton from '../../components/Map/CurLocationButton';
 import CourseInfoSlider from '../../components/Map/CourseInfoSlider';
 import CoursesBottomSheet from '../../components/Map/CoursesBottomSheet';
-import ModSelectModal from '../../components/Map/ModSelectModal';
+import ModSelectModal from '../../components/Map/MapModeSelectModal';
 
 export default function Map() {
+  const isGranted = requireLocationPermission();
+
   return (
     <MapProvider>
       <Container>

@@ -4,7 +4,9 @@ import styled from 'styled-components/native';
 import {getCourseById} from '../../api/DatabaseApiController';
 
 import CourseInfo from '../../components/Course/CourseInfo';
-import Title from '../../components/Title';
+import {Title} from '../../components/ReusableComponents';
+
+// TODO: 세부적인 디자인 수정필요
 
 export default function CourseDetail({route}) {
   const {courseId} = route.params;
