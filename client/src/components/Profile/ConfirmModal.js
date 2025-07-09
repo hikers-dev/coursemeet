@@ -11,8 +11,12 @@ export default function ConfirmModal({
   onConfirm,
 }) {
   return (
-    <Modal visible={visible} transparent animationType="fade">
-      <Backdrop>
+    <Modal
+      visible={visible}
+      transparent
+      animationType="fade"
+      statusBarTranslucent>
+      <Backdrop onPress={onCancel}>
         <ModalBox activeOpacity={1}>
           <Title>{title}</Title>
           <Description>{description}</Description>
@@ -29,7 +33,7 @@ export default function ConfirmModal({
     </Modal>
   );
 }
-const Backdrop = styled.View`
+const Backdrop = styled.Pressable`
   flex: 1;
   background-color: rgba(0, 0, 0, 0.4);
   justify-content: center;
