@@ -20,21 +20,21 @@ public class UserEntity {
 
     private String name;
 
-    @Column(name = "birth")
-    private LocalDate birth;
+//    @Column(name = "birth")
+//    private LocalDate birth;
 
-    private Double height;
-
-    private Double weight;
-
-    private String gender;
+//    private Double height;
+//
+//    private Double weight;
+//
+//    private String gender;
 
     private String nickname;
 
     private String email;
 
-    @Column(name = "phone_number")
-    private String phoneNumber;
+//    @Column(name = "phone_number")
+//    private String phoneNumber;
 
     @Column(name = "agreed_terms_at")
     private LocalDateTime agreedTermsAt;

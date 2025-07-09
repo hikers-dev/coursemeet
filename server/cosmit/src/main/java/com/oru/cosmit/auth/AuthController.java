@@ -22,10 +22,17 @@ public class AuthController {
         return ResponseEntity.ok("카카오 기본 정보 저장 완료. 추가 정보를 입력해주세요.");
     }
 
-    // 2단계: 추가 정보 입력 + 로그인 완료 처리
+    //2단계: 추가 정보 입력 + 로그인 완료 처리
     @PostMapping("/kakao/signup")
     public ResponseEntity<AuthResponseDto> kakaoStepTwo(@RequestBody KakaoSignUpRequestDto dto) {
         AuthResponseDto response = authService.completeSignup(dto);
+        return ResponseEntity.ok(response);
+    }
+
+    // 토큰 리프레시 (RT1으로 AT2, RT2 재발급)
+    @PostMapping("/refresh")
+    public ResponseEntity<AuthResponseDto> refresh(@RequestBody RefreshRequestDto dto) {
+        AuthResponseDto response = authService.refreshToken(dto.getRefreshToken());
         return ResponseEntity.ok(response);
     }
 
@@ -43,6 +50,7 @@ public class AuthController {
         AuthResponseDto response = authService.login(dto);
         return ResponseEntity.ok(response);
     }
+
 
 
 }

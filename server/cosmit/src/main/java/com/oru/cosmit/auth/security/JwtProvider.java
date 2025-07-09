@@ -12,27 +12,30 @@ import java.util.Date;
 @Component
 public class JwtProvider {
 
-    private String secret = "your-secret-key-your-secret-key-your-secret-key"; // 최소 256bit 이상 필요
+    // JWT 서명 키 (256비트 이상)
+    private String secret = "your-secret-key-your-secret-key-your-secret-key";
     private Key key;
-    private final long expiration = 1000L * 60 * 60 * 24; // 24시간
+
+    // accessToken 유효시간: 1시간 (밀리초 기준)
+    private final long accessTokenExpiration = 1000L * 60 * 60;
 
     @PostConstruct
     public void init() {
         this.key = Keys.hmacShaKeyFor(secret.getBytes());
     }
 
-    // JWT 생성
-    public String createToken(String email, Role role) {
+    // accessToken 생성
+    public String createAccessToken(String email, Role role) {
         return Jwts.builder()
                 .setSubject(email)
                 .claim("role", role.name())
                 .setIssuedAt(new Date())
-                .setExpiration(new Date(System.currentTimeMillis() + expiration))
+                .setExpiration(new Date(System.currentTimeMillis() + accessTokenExpiration))
                 .signWith(key, SignatureAlgorithm.HS256)
                 .compact();
     }
 
-    // JWT에서 사용자 이메일 추출
+    // accessToken에서 이메일 추출
     public String getEmailFromToken(String token) {
         return Jwts.parserBuilder()
                 .setSigningKey(key)
@@ -42,7 +45,7 @@ public class JwtProvider {
                 .getSubject();
     }
 
-    // JWT 유효성 검증
+    // accessToken 유효성 검증
     public boolean validateToken(String token) {
         try {
             Jwts.parserBuilder().setSigningKey(key).build().parseClaimsJws(token);
