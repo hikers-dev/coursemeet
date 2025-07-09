@@ -1,4 +1,13 @@
 export default GlobalColor = {
+  Orange: {
+    0: '#FFA856',
+    1: '#FF9756',
+    2: '#FC8702',
+    3: '#FC6E02',
+    4: '#FC5E02',
+    5: '#FC4D02',
+  },
+  // TODO: Main삭제후 Orange컬러로 전부 바꿔야함
   Main: {
     100: '#276C2D',
     90: '#34823A',
