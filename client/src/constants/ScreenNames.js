@@ -22,6 +22,12 @@ export const MapScreen = {
   COURSE_DETAIL: 'CourseDetail',
 };
 
+export const ExercisingScreen = {
+  READY: 'ReadyPage',
+  EXERCISING: 'Exercising',
+  RESULT: 'ResultPage',
+};
+
 export const ProfileScreen = {
   PROFILE: 'Profile',
   TERMS_OF_SERVICE: 'TermsOfService',

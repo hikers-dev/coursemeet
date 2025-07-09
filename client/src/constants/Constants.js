@@ -1,7 +1,13 @@
 import {Dimensions} from 'react-native';
 
 export const BOTTOM_TAB_HEIGHT = 54;
+/**
+ * WINDOW: Size of the visible Application window.
+ * SCREEN: Size of the device's screen.
+ */
 export const {height: WINDOW_HEIGHT, width: WINDOW_WIDTH} =
+  Dimensions.get('window');
+export const {height: SCREEN_HEIGHT, width: SCREEN_WIDTH} =
   Dimensions.get('window');
 
 export const STORAGE_KEYS = {
