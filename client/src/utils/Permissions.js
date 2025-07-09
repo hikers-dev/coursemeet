@@ -1,10 +1,10 @@
 import {Linking, Platform} from 'react-native';
 import {
   check,
-  checkMultiple,
+  checkNotifications,
   PERMISSIONS,
   request,
-  requestMultiple,
+  requestNotifications,
   RESULTS,
 } from 'react-native-permissions';
 
@@ -21,136 +21,50 @@ const isGranted = {
   [RESULTS.LIMITED]: true,
 };
 
-export const requirePermission = async permission => {
+/**
+ * 권한 요청
+ * @param {Permission} permission - 권한
+ * @returns {Promise<boolean>}
+ */
+export const requestPermission = async permission => {
   try {
-    const checkPermissionState = async () => {
-      const result = await check(permission);
-
-      if (isGranted[result]) return true;
-      return await requestPermission(result);
-    };
-
-    const requestPermission = async result => {
-      switch (result) {
-        case RESULTS.DENIED:
-          return isGranted[await request(permission)];
-        case RESULTS.BLOCKED:
-          // TODO: 팝업 띄운 후 어플 설정 화면으로 이동.
-          Linking.openSettings();
-          return false;
-        case RESULTS.UNAVAILABLE:
-          // NOTE: 이 부분은 아직 생각해본 적 없음
-          return false;
-      }
-    };
-
-    return checkPermissionState();
-  } catch (err) {
-    console.log('[Permissions.requirePermission] 권한 요청 중 에러: ', err);
-    return false;
-  }
-};
-
-/* 
-하 일단 제작 중지
-꼭 필요한 것도 아님
-export const requireMultiplePermissions = async permissions => {
-  try {
-    const checkMultiplePermissionState = async () => {
-      const results = await checkMultiple(permissions);
-
-      if (Object.values(results).every(result => isGranted[result])) return true;
-      return await requestMultiplePermission(results);
-    };
-
-    const requestMultiplePermission = async results => {
-      switch (results) {
-        case RESULTS.DENIED:
-          return Object.values(await requestMultiple(permissions)).every(result => isGranted[result])
-        case RESULTS.BLOCKED:
-          Linking.openSettings();
-          return false;
-        case RESULTS.UNAVAILABLE:
-          return false;
-      }
-    };
-
-    return checkMultiplePermissionState();
-  } catch (err) {
-    console.log(
-      '[Permissions.requireMultiplePermissions] 권한 요청 중 에러: ',
-      err,
-    );
-    return false;
-  }
-};
-*/
-
-/* 참고용 코드
-const requestLocationPermission = async () => {
-  if (Platform.OS === 'android') {
-    try {
-      const permissions = [
-        PERMISSIONS.ANDROID.ACCESS_COARSE_LOCATION,
-        PERMISSIONS.ANDROID.ACCESS_FINE_LOCATION,
-        // PERMISSIONS.ANDROID.ACCESS_BACKGROUND_LOCATION,
-      ];
-
-      // ✅ Android 9(API 28) 이상일 경우 Foreground Service 권한 추가
-      if (
-        parseInt(Platform.Version, 10) >= 28 &&
-        PermissionsAndroid.PERMISSIONS.FOREGROUND_SERVICE
-      ) {
-        permissions.push(PermissionsAndroid.PERMISSIONS.FOREGROUND_SERVICE);
-      }
-
-      // ✅ Android 13(API 33) 이상일 경우 POST_NOTIFICATIONS 추가
-      if (parseInt(Platform.Version, 10) >= 33) {
-        permissions.push(PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS);
-      }      
-
-      const granted = await requestMultiple(permissions);
-
-      return (
-        granted[PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION] ===
-          PermissionsAndroid.RESULTS.GRANTED &&
-        granted[PermissionsAndroid.PERMISSIONS.ACCESS_COARSE_LOCATION] ===
-          PermissionsAndroid.RESULTS.GRANTED &&
-        granted[PermissionsAndroid.PERMISSIONS.ACCESS_BACKGROUND_LOCATION] ===
-          PermissionsAndroid.RESULTS.GRANTED &&
-        (parseInt(Platform.Version, 10) < 28 ||
-          (PermissionsAndroid.PERMISSIONS.FOREGROUND_SERVICE &&
-            granted[PermissionsAndroid.PERMISSIONS.FOREGROUND_SERVICE] ===
-              PermissionsAndroid.RESULTS.GRANTED)) &&
-        (parseInt(Platform.Version, 10) < 33 ||
-          granted[PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS] ===
-            PermissionsAndroid.RESULTS.GRANTED)
-      );
-    } catch (err) {
-      console.warn('❌ 권한 요청 실패:', err);
-      return false;
+    const result = await check(permission);
+    if (isGranted[result]) return true;
+    switch (result) {
+      case RESULTS.DENIED:
+        return isGranted[await request(permission)];
+      case RESULTS.BLOCKED:
+        // TODO: 팝업 띄운 후 어플 설정 화면으로 이동.
+        Linking.openSettings();
+        return false;
+      case RESULTS.UNAVAILABLE:
+        // NOTE: 이 부분은 아직 생각해본 적 없음
+        return false;
     }
+  } catch (err) {
+    console.log('[Permissions.requestPermission] 권한 요청 중 에러: ', err);
+    return false;
   }
-  return true;
 };
-*/
 
-export const requestLocationPermission = async () => {
+/**
+ * 위치 권한 요청.
+ * (요청할 수 없으면 설정 화면으로 이동)
+ * @returns {Promise<boolean>}
+ */
+export const requireLocationPermission = async () => {
   try {
     if (Platform.OS === 'android') {
-      const coarseLocation = await requirePermission(
-        PERMISSIONS.ANDROID.ACCESS_COARSE_LOCATION,
-      );
-      const fineLocation = await requirePermission(
+      const isGranted = await requestPermission(
         PERMISSIONS.ANDROID.ACCESS_FINE_LOCATION,
       );
-      return coarseLocation && fineLocation;
+      return isGranted;
     } else {
       /* ios는 아직 구현 중 아님
-      const locationAlways = await requirePermission(
+      const locationAlways = await requestPermission(
         PERMISSIONS.IOS.LOCATION_ALWAYS,
       );
-      const locationWhenInUse = await requirePermission(
+      const locationWhenInUse = await requestPermission(
         PERMISSIONS.IOS.LOCATION_WHEN_IN_USE,
       );
       return locationAlways && locationWhenInUse;
@@ -159,9 +73,97 @@ export const requestLocationPermission = async () => {
     }
   } catch (err) {
     console.log(
-      '[Permissions.requestLocationPermission] 권한 요청 중 에러: ',
+      '[Permissions.requireLocationPermission] 권한 요청 중 에러: ',
       err,
     );
+    return false;
+  }
+};
+
+/**
+ * 활동 권한 요청.
+ * (요청할 수 없으면 설정 화면으로 이동)
+ * @returns {Promise<boolean>}
+ */
+export const requireActivityPermission = async () => {
+  try {
+    if (Platform.OS === 'android') {
+      const isGranted = await requestPermission(
+        PERMISSIONS.ANDROID.ACTIVITY_RECOGNITION,
+      );
+      return isGranted;
+    }
+  } catch (err) {
+    console.log(
+      '[Permissions.requireActivityPermission] 권한 요청 중 에러: ',
+      err,
+    );
+    return false;
+  }
+};
+
+/**
+ * 미디어 권한 요청.
+ * (요청할 수 없으면 설정 화면으로 이동)
+ * @returns {Promise<boolean>}
+ */
+export const requireMediaPermission = async () => {
+  try {
+    if (Platform.OS === 'android') {
+      const isGranted = await requestPermission(
+        PERMISSIONS.ANDROID.READ_MEDIA_IMAGES,
+      );
+      return isGranted;
+    }
+  } catch (err) {
+    console.log(
+      '[Permissions.requireMediaPermission] 권한 요청 중 에러: ',
+      err,
+    );
+    return false;
+  }
+};
+
+/**
+ * 알림 권한 요청.
+ * (요청할 수 없으면 설정 화면으로 이동)
+ * @returns {Promise<boolean>}
+ */
+export const requireNotificationPermission = async () => {
+  try {
+    // check를 굳이 할 필요는 없음.
+    const state = await checkNotifications();
+    if (isGranted[state]) return true;
+    const result = await requestNotifications();
+    return isGranted[result];
+  } catch (err) {
+    console.log(
+      '[Permissions.requireNotificationPermission] 권한 요청 중 에러: ',
+      err,
+    );
+    return false;
+  }
+};
+
+/**
+ * 모든 권한 요청.
+ * (요청할 수 없으면 설정 화면으로 이동)
+ * @returns {Promise<boolean>}
+ */
+export const requireAllPermissions = async () => {
+  try {
+    const locationPermission = await requireLocationPermission();
+    const activityPermission = await requireActivityPermission();
+    const mediaPermission = await requireMediaPermission();
+    const notificationPermission = await requireNotificationPermission();
+    return (
+      locationPermission &&
+      activityPermission &&
+      mediaPermission &&
+      notificationPermission
+    );
+  } catch (err) {
+    console.log('[Permissions.requireAllPermissions] 권한 요청 중 에러: ', err);
     return false;
   }
 };
