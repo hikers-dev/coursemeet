@@ -5,19 +5,15 @@ import {MapScreen} from '../constants/ScreenNames';
 import Map from '../pages/Map/Map';
 import CourseDetail from '../pages/Map/CourseDetail';
 
-const MapNavigator = createNativeStackNavigator({
-  screens: {
-    [MapScreen.MAP]: {
-      screen: Map,
-    },
-    [MapScreen.COURSE_DETAIL]: {
-      screen: CourseDetail,
-    },
-  },
-  screenOptions: {
-    headerShown: false,
-  },
-  initialRouteName: MapScreen.MAP,
-});
+const Stack = createNativeStackNavigator();
 
-export default MapNavigator;
+export default function MapNavigator() {
+  return (
+    <Stack.Navigator
+      screenOptions={{headerShown: false}}
+      initialRouteName={MapScreen.MAP}>
+      <Stack.Screen name={MapScreen.MAP} component={Map} />
+      <Stack.Screen name={MapScreen.COURSE_DETAIL} component={CourseDetail} />
+    </Stack.Navigator>
+  );
+}

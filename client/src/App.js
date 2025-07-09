@@ -28,20 +28,24 @@ export default function App() {
     checkLogined();
   }, []);
 
-  return (
+  const Wrapper = ({children}) => (
     <GestureHandlerRootView>
-      <SafeAreaProvider>
-        <StatusBar
-          animated={true}
-          translucent={true}
-          backgroundColor="transparent"
-          barStyle="dark-content"
-        />
-        <AppContext.Provider value={{isLogined, setIsLogined}}>
-          {isLogined ? <BottomTab /> : <SignUpNavigator />}
-        </AppContext.Provider>
-      </SafeAreaProvider>
+      <SafeAreaProvider>{children}</SafeAreaProvider>
     </GestureHandlerRootView>
+  );
+
+  return (
+    <Wrapper>
+      <StatusBar
+        animated={true}
+        translucent={true}
+        backgroundColor="transparent"
+        barStyle="dark-content"
+      />
+      <AppContext.Provider value={{isLogined, setIsLogined}}>
+        {isLogined ? <BottomTab /> : <SignUpNavigator />}
+      </AppContext.Provider>
+    </Wrapper>
   );
 }
 

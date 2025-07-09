@@ -4,19 +4,18 @@ import {HomeScreen} from '../constants/ScreenNames';
 
 import Home from '../pages/Home/Home';
 
-const HomeNavigator = createNativeStackNavigator({
-  screens: {
-    [HomeScreen.HOME]: {
-      screen: Home,
-      // options: {
-      //   gestureEnabled: false,
-      // },
-    },
-  },
-  screenOptions: {
-    headerShown: false,
-  },
-  initialRouteName: HomeScreen.HOME,
-});
+const Stack = createNativeStackNavigator();
 
-export default HomeNavigator;
+export default function HomeNavigator() {
+  return (
+    <Stack.Navigator
+      screenOptions={{headerShown: false}}
+      initialRouteName={HomeScreen.HOME}>
+      <Stack.Screen
+        name={HomeScreen.HOME}
+        component={Home}
+        // options={{gestureEnabled: false}}
+      />
+    </Stack.Navigator>
+  );
+}
