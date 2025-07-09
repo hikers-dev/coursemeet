@@ -2,6 +2,7 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import styled from 'styled-components/native';
 
 import {useMapContext} from '../../contexts/MapContext';
+import {getMode} from '../ReusableComponents';
 import GlobalColor from '../../GlobalColor';
 import {Text4Regular} from '../FontText';
 import Icons from '../../assets/svg';
@@ -10,7 +11,7 @@ import Icons from '../../assets/svg';
 
 export default function SearchBar() {
   const insets = useSafeAreaInsets();
-  const {modeSelectRef, getMode, modeIdx} = useMapContext();
+  const {modeSelectRef, modeIdx} = useMapContext();
 
   return (
     <Container style={{marginTop: insets.top + 10}}>
