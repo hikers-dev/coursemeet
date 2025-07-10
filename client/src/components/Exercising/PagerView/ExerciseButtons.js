@@ -1,6 +1,6 @@
 import {useCallback} from 'react';
 import {BackHandler} from 'react-native';
-import {useFocusEffect} from '@react-navigation/native';
+import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import styled from 'styled-components/native';
 import Animated from 'react-native-reanimated';
 
@@ -9,9 +9,10 @@ import useConfirmModal from '../../../hook/useConfirmModal';
 import GlobalColor from '../../../GlobalColor';
 import Icons from '../../../assets/svg';
 
-export default function ExerciseButtons({setEndExercise}) {
+export default function ExerciseButtons() {
   const {exerciseState, setExerciseState} = useExercisingContext();
   const {openModal, modalComponent} = useConfirmModal();
+  const navigation = useNavigation();
 
   // 뒤로가기 핸들러
   useFocusEffect(
@@ -52,7 +53,7 @@ export default function ExerciseButtons({setEndExercise}) {
       confirmText: '운동 종료',
       confirmColor: GlobalColor.Orange[2],
       onConfirm: () => {
-        setEndExercise(true);
+        setExerciseState('end');
       },
     });
   };

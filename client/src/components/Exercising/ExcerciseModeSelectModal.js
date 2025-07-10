@@ -5,7 +5,8 @@ import {getMode, ModeSelectModal} from '../ReusableComponents';
 import {ExercisingScreen} from '../../constants/ScreenNames';
 
 export default function ExcerciseModeSelectModal() {
-  const {modeSelectRef, setExerciseModeIdx} = useExercisingContext();
+  const {modeSelectRef, setExerciseModeIdx, setExerciseState} =
+    useExercisingContext();
   const navigation = useNavigation();
 
   return (
@@ -20,6 +21,7 @@ export default function ExcerciseModeSelectModal() {
           }`,
         );
         setExerciseModeIdx(idx);
+        setExerciseState('running');
         navigation.navigate(ExercisingScreen.EXERCISING);
       }}
     />

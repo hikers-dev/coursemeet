@@ -1,6 +1,5 @@
-import {useEffect, useState} from 'react';
+import {useEffect, useLayoutEffect} from 'react';
 import {StatusBar} from 'react-native';
-import {Portal} from 'react-native-portalize';
 import {useNavigation} from '@react-navigation/native';
 import PagerView from 'react-native-pager-view';
 import Animated, {
@@ -10,15 +9,14 @@ import Animated, {
 } from 'react-native-reanimated';
 import styled from 'styled-components/native';
 
+import {useExercisingContext} from '../../contexts/ExercisingContext';
+import {ExercisingScreen} from '../../constants/ScreenNames';
+import {BOTTOM_TAB_HEIGHT} from '../../constants/Constants';
+
 import DefaultViewPage from '../../components/Exercising/PagerView/DefaultViewPage';
 import DotIndicator from '../../components/Exercising/PagerView/DotIndicator';
 import MapViewPage from '../../components/Exercising/PagerView/MapViewPage';
 import ExerciseButtons from '../../components/Exercising/PagerView/ExerciseButtons';
-import {
-  ExercisingProvider,
-  useExercisingContext,
-} from '../../contexts/ExercisingContext';
-import {ExercisingScreen} from '../../constants/ScreenNames';
 
 const AnimatedPagerView = Animated.createAnimatedComponent(PagerView);
 
@@ -40,11 +38,23 @@ function usePageScrollHandler(handlers, dependencies) {
 }
 
 export default function Exercising() {
+  const {exerciseState} = useExercisingContext();
   const offset = useSharedValue(0);
   const navigation = useNavigation();
-  const [endExercise, setEndExercise] = useState(false);
-  const {kilometer, totalAltitude, pace, cadence, calorie, totalTime} =
-    useExercisingContext();
+  const navigationParent = navigation.getParent();
+
+  const navigationPresent = () => {
+    navigationParent?.setOptions({
+      tabBarStyle: {display: 'flex', height: BOTTOM_TAB_HEIGHT},
+    });
+  };
+
+  useLayoutEffect(() => {
+    navigationParent?.setOptions({tabBarStyle: {display: 'none'}});
+    return () => {
+      navigationPresent();
+    };
+  }, []);
 
   const pageScrollHandler = usePageScrollHandler({
     onPageScroll: e => {
@@ -53,40 +63,28 @@ export default function Exercising() {
     },
   });
 
+  // 운동 종료
   useEffect(() => {
-    if (endExercise) {
-      navigation.navigate(ExercisingScreen.RESULT, {
-        kilometer,
-        totalAltitude,
-        pace,
-        cadence,
-        calorie,
-        totalTime,
-      });
+    if (exerciseState === 'end') {
+      navigationPresent();
+      navigation.navigate(ExercisingScreen.RESULT);
     }
-  }, [endExercise]);
+  }, [exerciseState]);
 
   return (
     <>
       <StatusBar backgroundColor={'transparent'} barStyle={'dark-content'} />
-      <Portal>
-        {!endExercise && (
-          <ExercisingProvider>
-            <AnimatedPagerView
-              style={{flex: 1, zIndex: -1}}
-              initialPage={0}
-              onPageScroll={pageScrollHandler}>
-              <DefaultViewPage />
-              <MapViewPage />
-            </AnimatedPagerView>
-
-            <FloatUIContainer>
-              <ExerciseButtons setEndExercise={setEndExercise} />
-              <DotIndicator offset={offset} />
-            </FloatUIContainer>
-          </ExercisingProvider>
-        )}
-      </Portal>
+      <AnimatedPagerView
+        style={{flex: 1, zIndex: -1}}
+        initialPage={0}
+        onPageScroll={pageScrollHandler}>
+        <DefaultViewPage />
+        <MapViewPage />
+      </AnimatedPagerView>
+      <FloatUIContainer>
+        <ExerciseButtons />
+        <DotIndicator offset={offset} />
+      </FloatUIContainer>
     </>
   );
 }

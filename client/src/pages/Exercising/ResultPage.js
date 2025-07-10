@@ -1,4 +1,3 @@
-import {useEffect} from 'react';
 import {Pressable, ScrollView, View} from 'react-native';
 import styled from 'styled-components/native';
 
@@ -13,32 +12,11 @@ import ContentInput from '../../components/Exercising/ResultPage/ContentInput';
 import ValuesContainer from '../../components/Exercising/ResultPage/ValuesContainer';
 import ButtonsContainer from '../../components/Exercising/ResultPage/ButtonsContainer';
 
-export default function ResultPage({route}) {
-  const {kilometer, totalAltitude, pace, cadence, calorie, totalTime} =
-    route.params;
-  const {
-    modeSelectRef,
-    setKilometer,
-    setTotalAltitude,
-    setPace,
-    setCadence,
-    setCalorie,
-    setTotalTime,
-    setExerciseModeIdx,
-  } = useExercisingContext();
+export default function ResultPage() {
+  const {setExerciseModeIdx, modeSelectRef} = useExercisingContext();
 
-  useEffect(() => {
-    setKilometer(kilometer);
-    setTotalAltitude(totalAltitude);
-    setPace(pace);
-    setCadence(cadence);
-    setCalorie(calorie);
-    setTotalTime(totalTime);
-    setTotalTime(100);
-  }, []);
-
-  const formatedTimeText = time => {
-    const date = new Date(time);
+  const formatedTimeText = () => {
+    const date = new Date();
     const year = date.getFullYear();
     const month = date.getMonth() + 1;
     const day = date.getDate();
@@ -106,9 +84,7 @@ export default function ResultPage({route}) {
         keyboardShouldPersistTaps="handled">
         {/* 운동일시, 지도 */}
         <View style={{gap: 12}}>
-          <ExerciseDateText>
-            운동 일시: {formatedTimeText(totalTime)}
-          </ExerciseDateText>
+          <ExerciseDateText>운동 일시: {formatedTimeText()}</ExerciseDateText>
           {/* <MAP></MAP> */}
         </View>
 

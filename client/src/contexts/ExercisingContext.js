@@ -9,8 +9,8 @@ export function ExercisingProvider({children}) {
   const [userLocation, setUserLocation] = useState([]);
   const [exerciseModeIdx, setExerciseModeIdx] = useState(-1);
 
-  // 운동중 상태 [pause | running | end]
-  const [exerciseState, setExerciseState] = useState('running');
+  // 운동중 상태 [init | pause | running | end]
+  const [exerciseState, setExerciseState] = useState('init');
   // 킬로미터
   const [kilometer, setKilometer] = useState(0);
   // 누적고도
