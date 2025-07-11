@@ -1,6 +1,5 @@
 import {useState} from 'react';
 import {ConfirmModal} from '../components/ReusableComponents';
-// import ConfirmModal from '../components/Profile/ConfirmModal';
 
 export default function useConfirmModal() {
   const [visible, setVisible] = useState(false);
