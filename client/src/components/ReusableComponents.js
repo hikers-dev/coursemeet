@@ -1,17 +1,13 @@
-import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import {forwardRef, Fragment, useCallback, useState} from 'react';
 import {BackHandler, Modal, Pressable, View} from 'react-native';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
+import {Portal} from 'react-native-portalize';
 import styled from 'styled-components/native';
-
-import GlobalColor from '../GlobalColor';
-import {Text5Medium, Text6SemiBold, Text7Bold} from './FontText';
-import Icons from '../assets/svg';
-import {forwardRef, useCallback, useState} from 'react';
 import {
   BottomSheetModal,
   BottomSheetModalProvider,
   BottomSheetView,
-  useBottomSheetModal,
 } from '@gorhom/bottom-sheet';
 import Animated, {
   interpolateColor,
@@ -19,7 +15,10 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated';
-import {Portal} from 'react-native-portalize';
+
+import {Text5Medium, Text6SemiBold, Text7Bold} from './FontText';
+import GlobalColor from '../GlobalColor';
+import Icons from '../assets/svg';
 
 /**
  * 코스 타입에 따른 배지 생성
@@ -79,29 +78,54 @@ export const getModeBadge = (type, ICON_SIZE = 13, BADGE_SIZE = 18) => {
  * @param {boolean} [goBack=true] 뒤로가기 버튼 유무
  * @returns {ViewComponent} 제목 컴포넌트
  */
-export const Title = ({title, goBack = true}) => {
+export const Title = ({
+  title = null,
+  goBack = true,
+  titleComponent = null,
+  buttons = null,
+}) => {
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
 
   const TitleComponent = () => (
     <TitleContainer style={{marginTop: insets.top}}>
-      {goBack && (
-        <Pressable onPress={() => navigation.goBack()}>
-          <Icons.ArrowIcon size={20} color={'black'} rotate={90} />
-        </Pressable>
-      )}
-      <TitleText>{title}</TitleText>
+      <Left>
+        {goBack && (
+          <Pressable onPress={() => navigation.goBack()}>
+            <Icons.ArrowIcon size={20} color={'black'} rotate={90} />
+          </Pressable>
+        )}
+        {title && <TitleText>{title}</TitleText>}
+        {titleComponent && !title && titleComponent}
+      </Left>
+      <Right>
+        {buttons &&
+          buttons.map((item, index) => <Fragment key={index}>{item}</Fragment>)}
+      </Right>
     </TitleContainer>
   );
 
   const TitleContainer = styled.View`
-    padding: 12px;
-    padding-top: 20px;
-    gap: 8px;
+    padding: 20px 16px 12px 16px;
     /* border-bottom-color: #f2f4f6; */
     /* border-bottom-width: 1px; */
     flex-direction: row;
     align-items: center;
+    justify-content: space-between;
+  `;
+
+  const Left = styled.View`
+    flex: 1;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  `;
+
+  const Right = styled.View`
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
   `;
 
   const TitleText = styled(Text7Bold)`

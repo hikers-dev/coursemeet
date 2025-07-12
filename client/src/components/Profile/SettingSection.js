@@ -20,8 +20,8 @@ export default function SettingSection({title, items}) {
 const SectionContainer = styled.View`
   background-color: white;
   padding: 20px 16px;
-  border-top-width: 10px;
-  border-top-color: #f8fafc;
+  /* border-top-width: 10px; */
+  /* border-top-color: #f8fafc; */
 `;
 
 const SectionTitle = styled.Text`

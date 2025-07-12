@@ -30,6 +30,7 @@ export const ExercisingScreen = {
 
 export const ProfileScreen = {
   PROFILE: 'Profile',
+  SETTING: 'Setting',
   TERMS_OF_SERVICE: 'TermsOfService',
   PRIVACY_POLICY: 'PrivacyPolicy',
 };

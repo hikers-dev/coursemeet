@@ -1,3 +1,4 @@
+import {StatusBar} from 'react-native';
 import styled from 'styled-components/native';
 
 import {requireLocationPermission} from '../../utils/Permissions';
@@ -15,24 +16,27 @@ export default function Map() {
   const isGranted = requireLocationPermission();
 
   return (
-    <MapProvider>
-      <Container>
-        <MapView />
+    <>
+      <StatusBar backgroundColor={'transparent'} barStyle={'dark-content'} />
+      <MapProvider>
+        <Container>
+          <MapView />
 
-        <SearchBar />
+          <SearchBar />
 
-        <BottomView>
-          {/* MapUI */}
-          <DimensionToggleButton />
-          <CurLocationButton />
-          <CourseInfoSlider />
-        </BottomView>
+          <BottomView>
+            {/* MapUI */}
+            <DimensionToggleButton />
+            <CurLocationButton />
+            <CourseInfoSlider />
+          </BottomView>
 
-        {/* BottomUI */}
-        <CoursesBottomSheet />
-        <ModSelectModal />
-      </Container>
-    </MapProvider>
+          {/* BottomUI */}
+          <CoursesBottomSheet />
+          <ModSelectModal />
+        </Container>
+      </MapProvider>
+    </>
   );
 }
 

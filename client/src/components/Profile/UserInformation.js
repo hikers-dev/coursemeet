@@ -33,8 +33,9 @@ export default function UserInformation() {
   );
 }
 const Container = styled.View`
+  background-color: white;
   padding: 20px;
-  padding-bottom: 50px;
+  /* padding-bottom: 50px; */
 `;
 
 const SectionTitle = styled.Text`
