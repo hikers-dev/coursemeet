@@ -74,8 +74,10 @@ export const getModeBadge = (type, ICON_SIZE = 13, BADGE_SIZE = 18) => {
 /**
  * 제목 컴포넌트
  *
- * @param {string} title 제목
+ * @param {string} [title] 제목
  * @param {boolean} [goBack=true] 뒤로가기 버튼 유무
+ * @param {ViewComponent} [titleComponent] 제목 컴포넌트
+ * @param {ViewComponent[]} [buttons] 버튼 컴포넌트
  * @returns {ViewComponent} 제목 컴포넌트
  */
 export const Title = ({
