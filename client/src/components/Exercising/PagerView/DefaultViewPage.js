@@ -14,17 +14,11 @@ import {Text6SemiBold, Text8ExtraBold} from '../../FontText';
 import GlobalColor from '../../../GlobalColor';
 
 import FlipItem from './FlipItem';
+import {CalculatePace, FormatTime} from '../../../utils/Metrics';
 
 export default function DefaultViewPage() {
-  const {
-    exerciseState,
-    kilometer,
-    totalAltitude,
-    pace,
-    cadence,
-    calorie,
-    totalTime,
-  } = useExercisingContext();
+  const {exerciseState, cadence, metrics, pace, setPace, duration} =
+    useExercisingContext();
   const insets = useSafeAreaInsets();
   const isRunning = useSharedValue(true);
 
@@ -36,18 +30,23 @@ export default function DefaultViewPage() {
     }
   }, [exerciseState]);
 
+  useEffect(() => {
+    if (metrics && duration) {
+      setPace(CalculatePace(metrics.distance, duration));
+    }
+  }, [metrics, duration]);
   const InfoItems = {
     KILOMETER: {
       text: '킬로미터',
-      value: kilometer,
+      value: metrics ? metrics.distance.toFixed(2) : 0,
     },
     ALTITUDE: {
       text: '누적고도',
-      value: totalAltitude,
+      value: metrics ? metrics.elevation.toFixed(2) : 0,
     },
     PACE: {
       text: '페이스',
-      value: pace,
+      value: pace ? pace : 0,
     },
     CADENCE: {
       text: '케이던스',
@@ -55,7 +54,7 @@ export default function DefaultViewPage() {
     },
     CALORIE: {
       text: '칼로리',
-      value: calorie,
+      value: metrics ? metrics.calories.toFixed(2) : 0,
     },
   };
 
@@ -74,24 +73,16 @@ export default function DefaultViewPage() {
     };
   });
 
-  const formatTime = time => {
-    const minutes = Math.floor(time / 60);
-    const seconds = time % 60;
-    return `${minutes < 10 ? '0' : ''}${minutes}:${
-      seconds < 10 ? '0' : ''
-    }${seconds}`;
-  };
-
   return (
     <Container style={animatedContainerStyle}>
       <TopInfoContainer style={{paddingTop: insets.top}}>
         <FlipItem item1={InfoItems.KILOMETER} item2={InfoItems.ALTITUDE} />
-        <FlipItem item1={InfoItems.PACE} item2={InfoItems.CADENCE} />
+        <FlipItem item1={InfoItems.PACE} item2={InfoItems.PACE} />
         <FlipItem item1={InfoItems.CALORIE} item2={InfoItems.CALORIE} />
       </TopInfoContainer>
       <CenterContainer>
         <TotalTimeContainer>
-          <TotalTimeText>{formatTime(totalTime)}</TotalTimeText>
+          <TotalTimeText>{FormatTime(duration)}</TotalTimeText>
           <InfoText>소요 시간</InfoText>
         </TotalTimeContainer>
         <Image

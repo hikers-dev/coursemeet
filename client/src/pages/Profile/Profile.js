@@ -2,7 +2,7 @@ import styled from 'styled-components/native';
 
 import {useProfileContext} from '../../contexts/ProfileContext';
 import {ProfileProvider} from '../../contexts/ProfileContext';
-import useConfirmModal from '../../hook/useConfirmModal';
+import useConfirmModal from '../../hooks/useConfirmModal';
 
 import SettingSection from '../../components/Profile/SettingSection';
 import UserInformation from '../../components/Profile/UserInformation';

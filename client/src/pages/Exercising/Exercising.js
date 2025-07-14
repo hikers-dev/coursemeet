@@ -38,11 +38,17 @@ function usePageScrollHandler(handlers, dependencies) {
 }
 
 export default function Exercising() {
-  const {exerciseState} = useExercisingContext();
+  const {
+    exerciseState,
+    startTimer,
+    stopTimer,
+    startTracking,
+    stopTracking,
+    exerciseModeIdx,
+  } = useExercisingContext();
   const offset = useSharedValue(0);
   const navigation = useNavigation();
   const navigationParent = navigation.getParent();
-
   const navigationPresent = () => {
     navigationParent?.setOptions({
       tabBarStyle: {display: 'flex', height: BOTTOM_TAB_HEIGHT},
@@ -62,7 +68,23 @@ export default function Exercising() {
       offset.value = e.offset + e.position;
     },
   });
+  //운동 시작
+  useEffect(() => {
+    let exerciseType = 'walk';
 
+    if (exerciseModeIdx === 1) {
+      exerciseType = 'run';
+    } else if (exerciseModeIdx === 0) {
+      exerciseType = 'walk';
+    }
+
+    startTracking(exerciseType);
+    startTimer();
+    return () => {
+      stopTracking();
+      stopTimer();
+    };
+  }, []);
   // 운동 종료
   useEffect(() => {
     if (exerciseState === 'end') {

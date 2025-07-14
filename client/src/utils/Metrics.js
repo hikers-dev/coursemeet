@@ -3,14 +3,12 @@
  * @param {Object} curr - 현재 위치 정보 (위도, 경도, 타임스탬프)
  * @returns {string} - 페이스 문자열 (예: "5'30\"")
  */
-export function CalculatePace(prev, curr, duration) {
-  if (!prev || !curr) return '--\'--"';
+export function CalculatePace(distanceKm, durationSec) {
+  if (distanceKm === 0 || durationSec === 0) return '0\'00"';
 
-  const distance = haversineDistance(prev, curr); // m
+  const distanceM = distanceKm * 1000; // km → m
+  const speed = distanceM / durationSec; // m/s
 
-  if (distance === 0 || duration === 0) return '--\'--"';
-
-  const speed = distance / duration; // m/s
   const paceInSeconds = 1000 / speed; // 1km당 걸리는 시간 (sec)
 
   const minutes = Math.floor(paceInSeconds / 60);
@@ -64,3 +62,11 @@ export function CalculateElevateGain(coords) {
 
   return Math.round(totalGain); // m 단위로 반환
 }
+
+export const FormatTime = time => {
+  const minutes = Math.floor(time / 60);
+  const seconds = time % 60;
+  return `${minutes < 10 ? '0' : ''}${minutes}:${
+    seconds < 10 ? '0' : ''
+  }${seconds}`;
+};

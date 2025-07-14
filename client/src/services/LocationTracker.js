@@ -1,11 +1,6 @@
 import ReactNativeForegroundService from '@supersami/rn-foreground-service';
 import Geolocation from 'react-native-geolocation-service';
-import {useEffect, useRef} from 'react';
-import {
-  CalculateCalories,
-  haversineDistance,
-  CalculatePace,
-} from '../utils/Metrics';
+import {CalculateCalories, haversineDistance} from '../utils/Metrics';
 export const startForegroundService = () => {
   ReactNativeForegroundService.start({
     id: 1,
@@ -52,7 +47,6 @@ export const startWatchingPosition = (onSuccess, onError, activityType) => {
       const curr = routes[len - 1];
 
       const calories = CalculateCalories(distance, activityType); // 'run' 또는 'walk'로 가능
-      const pace = CalculatePace(prev, curr);
 
       // 고도 차이 계산
       if (curr.altitude > prev.altitude) {
@@ -60,20 +54,21 @@ export const startWatchingPosition = (onSuccess, onError, activityType) => {
       }
       // 거리 계산
       distance += haversineDistance(curr, prev) / 1000;
-      const trackingData = {
+      const metrics = {
         distance,
         calories,
-        pace,
         elevation,
+        routes,
       };
-      onSuccess(trackingData);
+      onSuccess(metrics);
       console.log(
-        'altitude: ' +
-          curr.altitude +
-          '\nlatitude: ' +
+        'coordinates: ' +
           curr.latitude +
-          '\nlongitude: ' +
-          curr.longitude,
+          ',' +
+          curr.longitude +
+          ',' +
+          altitude +
+          '\n',
       );
     },
     error => {
@@ -100,16 +95,13 @@ export const startWatchingPosition = (onSuccess, onError, activityType) => {
       distanceFilter: 0,
     },
   );
-  console.log('watchId:', watchId);
 };
 export const stopWatchingPosition = () => {
   if (watchId !== null) {
     Geolocation.clearWatch(watchId);
-    console.log(watchId, '번째 watchId가 초기화됨');
     watchId = null;
     routes = [];
     elevation = 0;
     distance = 0;
   }
-  console.log('위치 추적이 중지되었습니다.');
 };

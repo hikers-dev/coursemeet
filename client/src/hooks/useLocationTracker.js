@@ -1,16 +1,16 @@
 import {useState, useRef} from 'react';
-import {addLocationTrackingTask} from '../services/LocationTracker';
 import {
   startForegroundService,
   stopForegroundService,
   stopWatchingPosition,
+  addLocationTrackingTask,
 } from '../services/LocationTracker';
 
-export const useLocationTracker = (activityType = 'walk', duration) => {
+export default function useLocationTracker() {
   const [metrics, setMetrics] = useState(null);
   const tracking = useRef(false);
 
-  const startTracking = () => {
+  const startTracking = (activityType = 'walk') => {
     if (tracking.current) return;
     tracking.current = true;
 
@@ -24,10 +24,7 @@ export const useLocationTracker = (activityType = 'walk', duration) => {
 
     stopForegroundService();
     stopWatchingPosition();
-    setMetrics(null); // 기록 초기화
   };
 
-  return {metrics, startTracking, stopTracking};
-};
-// 사용 예시:
-// const {metrics, startTracking, stopTracking} = useLocationTracker('run');
+  return {metrics, setMetrics, startTracking, stopTracking};
+}
