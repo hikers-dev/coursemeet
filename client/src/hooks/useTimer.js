@@ -36,6 +36,13 @@ export default function useTimer(onTick) {
 
   const stopTimer = () => {
     pauseTimer();
+    setDuration(0);
+    pausedDurationRef.current = 0; // 누적 시간 초기화
+    startTimestampRef.current = null;
+    if (timerRef.current) {
+      clearInterval(timerRef.current);
+      timerRef.current = null;
+    }
   };
 
   return {duration, setDuration, startTimer, pauseTimer, stopTimer};

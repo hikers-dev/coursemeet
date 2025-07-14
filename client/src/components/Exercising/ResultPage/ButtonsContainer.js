@@ -5,7 +5,7 @@ import {Text6SemiBold, Text7Bold} from '../../FontText';
 import GlobalColor from '../../../GlobalColor';
 
 export default function ButtonsContainer() {
-  const {title, content, setDuration, setMetrics, setPace} =
+  const {title, content, setDuration, resetTrackingData, setPace} =
     useExercisingContext();
 
   const CancelButton = ({onPress, style, children}) => {
@@ -59,7 +59,7 @@ export default function ButtonsContainer() {
         onPress={() => {
           console.log('취소');
           setDuration(0);
-          setMetrics(null);
+          resetTrackingData();
           setPace(0);
         }}>
         취소
@@ -68,7 +68,7 @@ export default function ButtonsContainer() {
         onPress={() => {
           console.log('완료');
           setDuration(0);
-          setMetrics(null);
+          resetTrackingData();
           setPace(0);
         }}
         style={{

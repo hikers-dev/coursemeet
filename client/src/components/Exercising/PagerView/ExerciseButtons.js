@@ -19,7 +19,7 @@ export default function ExerciseButtons() {
     startTracking,
     stopTracking,
     setDuration,
-    setMetrics,
+    resetTrackingData,
     setPace,
   } = useExercisingContext();
   const {openModal, modalComponent} = useConfirmModal();
@@ -34,10 +34,11 @@ export default function ExerciseButtons() {
           confirmText: '기록 삭제',
           onConfirm: () => {
             navigation.goBack();
+            stopTracking();
             stopTimer();
             setDuration(0);
             stopTracking();
-            setMetrics(null);
+            resetTrackingData();
             setPace(0);
           },
         });
@@ -72,7 +73,7 @@ export default function ExerciseButtons() {
       confirmColor: GlobalColor.Orange[2],
       onConfirm: () => {
         setExerciseState('end');
-        stopTimer();
+        pauseTimer();
         stopTracking();
       },
     });

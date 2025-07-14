@@ -29,7 +29,7 @@ export function CalculateCalories(distanceKm, type) {
 }
 
 // 거리 계산 함수 (위도, 경도 단위: 도)
-export function haversineDistance(coord1, coord2) {
+export function HaversineDistance(coord1, coord2) {
   const toRad = value => (value * Math.PI) / 180;
 
   const R = 6371000; // 지구 반지름 (m)

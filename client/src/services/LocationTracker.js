@@ -1,6 +1,6 @@
 import ReactNativeForegroundService from '@supersami/rn-foreground-service';
 import Geolocation from 'react-native-geolocation-service';
-import {CalculateCalories, haversineDistance} from '../utils/Metrics';
+import {CalculateCalories, HaversineDistance} from '../utils/Metrics';
 export const startForegroundService = () => {
   ReactNativeForegroundService.start({
     id: 1,
@@ -15,10 +15,10 @@ export const stopForegroundService = () => {
   ReactNativeForegroundService.stopAll();
 };
 
-export const addLocationTrackingTask = (onSuccess, activityType) => {
+export const addLocationTrackingTask = (onSuccess, setRoutes, activityType) => {
   ReactNativeForegroundService.add_task(
     () => {
-      startWatchingPosition(onSuccess, null, activityType);
+      startWatchingPosition(onSuccess, setRoutes, null, activityType);
     },
     {
       delay: 5000,
@@ -30,21 +30,37 @@ export const addLocationTrackingTask = (onSuccess, activityType) => {
 
 // 위치 추적을 위한 선언 변수
 let watchId = null;
-let routes = [];
 let elevation = 0;
 let distance = 0;
+let localRoutes = [];
 
-export const startWatchingPosition = (onSuccess, onError, activityType) => {
+export const startWatchingPosition = (
+  onSuccess,
+  setRoutes,
+  onError,
+  activityType,
+) => {
   if (watchId !== null) {
     return;
   }
   watchId = Geolocation.watchPosition(
     position => {
-      routes.push(position.coords);
-      const len = routes.length;
+      const newCoord = {
+        latitude: position.coords.latitude,
+        longitude: position.coords.longitude,
+        altitude: position.coords.altitude ?? 0,
+      };
+
+      localRoutes.push(newCoord);
+      const cleanRoutes = localRoutes.map(({latitude, longitude}) => ({
+        latitude,
+        longitude,
+      }));
+      setRoutes(cleanRoutes);
+      const len = localRoutes.length;
       if (len < 2) return;
-      const prev = routes[len - 2];
-      const curr = routes[len - 1];
+      const prev = localRoutes[len - 2];
+      const curr = localRoutes[len - 1];
 
       const calories = CalculateCalories(distance, activityType); // 'run' 또는 'walk'로 가능
 
@@ -53,23 +69,15 @@ export const startWatchingPosition = (onSuccess, onError, activityType) => {
         elevation += curr.altitude - prev.altitude;
       }
       // 거리 계산
-      distance += haversineDistance(curr, prev) / 1000;
+      distance += HaversineDistance(curr, prev) / 1000;
       const metrics = {
         distance,
         calories,
         elevation,
-        routes,
+        routes: cleanRoutes,
       };
       onSuccess(metrics);
-      console.log(
-        'coordinates: ' +
-          curr.latitude +
-          ',' +
-          curr.longitude +
-          ',' +
-          altitude +
-          '\n',
-      );
+      console.log('coordinates:', cleanRoutes);
     },
     error => {
       console.error('위치 추적 오류:', error);
@@ -100,8 +108,8 @@ export const stopWatchingPosition = () => {
   if (watchId !== null) {
     Geolocation.clearWatch(watchId);
     watchId = null;
-    routes = [];
     elevation = 0;
     distance = 0;
+    localRoutes = [];
   }
 };

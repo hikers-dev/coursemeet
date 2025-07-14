@@ -13,10 +13,11 @@ export function ExercisingProvider({children}) {
   const [exerciseModeIdx, setExerciseModeIdx] = useState(-1);
 
   const {duration, setDuration, startTimer, stopTimer, pauseTimer} = useTimer();
-  // metrics : {distance,calories, elevation,routes{latitude,longitude}}
-  const {metrics, setMetrics, startTracking, stopTracking} =
+  // metrics : {distance,calories, elevation}
+  const {metrics, resetTrackingData, startTracking, stopTracking} =
     useLocationTracker();
   const [pace, setPace] = useState(0);
+  const [routes, setRoutes] = useState([]);
   // 운동중 상태 [init | pause | running | end]
   const [exerciseState, setExerciseState] = useState('init');
 
@@ -57,7 +58,9 @@ export function ExercisingProvider({children}) {
         setContent,
         // 추가된 상태 변수들
         metrics,
-        setMetrics,
+        resetTrackingData,
+        routes,
+        setRoutes,
         pace,
         setPace,
         startTracking,

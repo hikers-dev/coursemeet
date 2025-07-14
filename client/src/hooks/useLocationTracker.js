@@ -7,7 +7,13 @@ import {
 } from '../services/LocationTracker';
 
 export default function useLocationTracker() {
-  const [metrics, setMetrics] = useState(null);
+  const [metrics, setMetrics] = useState({
+    distance: 0,
+    calories: 0,
+    elevation: 0,
+  });
+  // routes: [{latitude, longitude}]
+  const [routes, setRoutes] = useState([]);
   const tracking = useRef(false);
 
   const startTracking = (activityType = 'walk') => {
@@ -15,7 +21,7 @@ export default function useLocationTracker() {
     tracking.current = true;
 
     startForegroundService();
-    addLocationTrackingTask(setMetrics, activityType);
+    addLocationTrackingTask(setMetrics, setRoutes, activityType);
   };
 
   const stopTracking = () => {
@@ -25,6 +31,20 @@ export default function useLocationTracker() {
     stopForegroundService();
     stopWatchingPosition();
   };
+  const resetTrackingData = () => {
+    setMetrics({
+      distance: 0,
+      calories: 0,
+      elevation: 0,
+    });
+    setRoutes([]);
+  };
 
-  return {metrics, setMetrics, startTracking, stopTracking};
+  return {
+    metrics,
+    routes,
+    startTracking,
+    stopTracking,
+    resetTrackingData,
+  };
 }
