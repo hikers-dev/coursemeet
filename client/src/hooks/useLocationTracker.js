@@ -6,14 +6,13 @@ import {
   addLocationTrackingTask,
 } from '../services/LocationTracker';
 
-export default function useLocationTracker() {
+export default function useLocationTracker(setRoutes) {
   const [metrics, setMetrics] = useState({
     distance: 0,
     calories: 0,
     elevation: 0,
   });
   // routes: [{latitude, longitude}]
-  const [routes, setRoutes] = useState([]);
   const tracking = useRef(false);
 
   const startTracking = (activityType = 'walk') => {
@@ -42,7 +41,6 @@ export default function useLocationTracker() {
 
   return {
     metrics,
-    routes,
     startTracking,
     stopTracking,
     resetTrackingData,

@@ -14,10 +14,10 @@ export function ExercisingProvider({children}) {
 
   const {duration, setDuration, startTimer, stopTimer, pauseTimer} = useTimer();
   // metrics : {distance,calories, elevation}
-  const {metrics, resetTrackingData, startTracking, stopTracking} =
-    useLocationTracker();
-  const [pace, setPace] = useState(0);
   const [routes, setRoutes] = useState([]);
+  const {metrics, resetTrackingData, startTracking, stopTracking} =
+    useLocationTracker(setRoutes);
+  const [pace, setPace] = useState(0);
   // 운동중 상태 [init | pause | running | end]
   const [exerciseState, setExerciseState] = useState('init');
 
