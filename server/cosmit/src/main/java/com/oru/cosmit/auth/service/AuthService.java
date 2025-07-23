@@ -31,7 +31,7 @@ public class AuthService {
         return userRepository.findByEmailAndIsDeletedFalse(kakaoUserInfo.getEmail())
                 .orElseGet(() -> {
                     UserEntity newUser = new UserEntity();
-                    newUser.setNickname(kakaoUserInfo.getNickname());
+                    newUser.setEmail(kakaoUserInfo.getEmail());
                     newUser.setRole(Role.USER);
                     newUser.setCreatedAt(LocalDateTime.now());
                     return userRepository.save(newUser);
@@ -43,32 +43,39 @@ public class AuthService {
         UserEntity user = userRepository.findByEmailAndIsDeletedFalse(dto.getEmail())
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
+        // 유저 정보 업데이트
         user.setName(dto.getName());
         user.setAgreedTermsAt(LocalDateTime.now());
         user.setAgreedPrivacyAt(LocalDateTime.now());
         user.setAgreedMarketingAt(LocalDateTime.now());
-
         userRepository.save(user);
 
+        // ✅ accessToken 생성 (JWT)
+        String accessToken = jwtProvider.createAccessToken(user.getEmail(), user.getRole());
 
+        // ✅ refreshToken 생성 (UUID)
+        String refreshToken = UUID.randomUUID().toString();
+        LocalDateTime expiresAt = LocalDateTime.now().plusDays(90); // 90일 유효
+        RefreshToken rt = new RefreshToken(refreshToken, user, expiresAt);
+        refreshTokenRepository.save(rt); // ✅ RT DB 저장
+
+        // 응답 DTO 구성
         AuthResponseDto response = new AuthResponseDto();
-        response.setToken(token);
+        response.setAccessToken(accessToken);
+        response.setRefreshToken(refreshToken);
         response.setEmail(user.getEmail());
         response.setNickname(user.getNickname());
+
         return response;
     }
 
+
     // 탈퇴 api
-    public void withdrawUser(String token) {
-        String email = jwtProvider.getEmailFromToken(token);
-
-        UserEntity user = userRepository.findByEmailAndIsDeletedFalse(email)
-                .orElseThrow(() -> new RuntimeException("탈퇴할 유저를 찾을 수 없습니다."));
-
+    public void withdrawUser(UserEntity user) {
         user.setIsDeleted(true);
-        userRepository.save(user); // 실제 삭제가 아니라 '삭제 상태'로 변경되는것
-
+        userRepository.save(user);
     }
+
 
 
     public AuthResponseDto login(KakaoLoginRequestDto dto) {
@@ -134,6 +141,11 @@ public class AuthService {
 
         return response;
     }
+    // 로그아웃 로직 (refreshToken 삭제)
+    public void logout(UserEntity user) {
+        refreshTokenRepository.deleteByUser(user); // 해당 유저의 RT 삭제
+    }
+
 
 }
 

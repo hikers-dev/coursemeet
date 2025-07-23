@@ -1,8 +1,10 @@
 package com.oru.cosmit.auth;
 
 import com.oru.cosmit.auth.dto.*;
+import com.oru.cosmit.auth.entity.UserEntity;
 import com.oru.cosmit.auth.service.AuthService;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -38,11 +40,11 @@ public class AuthController {
 
     // 회원 탈퇴 api
     @DeleteMapping("/withdraw")
-    public ResponseEntity<String> withdrawUser(@RequestHeader("Authorization") String authorizationHeader) {
-        String token = authorizationHeader.replace("Bearer ", "");
-        authService.withdrawUser(token);
+    public ResponseEntity<String> withdrawUser(@AuthenticationPrincipal UserEntity user) {
+        authService.withdrawUser(user);
         return ResponseEntity.ok("회원 탈퇴가 완료되었습니다.");
     }
+
 
     // 로그인 jwt 재발급 api
     @PostMapping("/kakao/login")
@@ -50,7 +52,12 @@ public class AuthController {
         AuthResponseDto response = authService.login(dto);
         return ResponseEntity.ok(response);
     }
-
+    // 로그아웃 API (RT 제거)
+    @PostMapping("/logout")
+    public ResponseEntity<String> logout(@AuthenticationPrincipal UserEntity user) {
+        authService.logout(user);
+        return ResponseEntity.ok("로그아웃 성공");
+    }
 
 
 }

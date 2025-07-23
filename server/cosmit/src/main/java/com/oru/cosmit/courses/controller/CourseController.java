@@ -1,10 +1,12 @@
 package com.oru.cosmit.courses.controller;
 
+import com.oru.cosmit.auth.entity.UserEntity;
 import com.oru.cosmit.courses.dto.CourseCommentResponseDTO;
 import com.oru.cosmit.courses.dto.CourseResponseDTO;
 import com.oru.cosmit.courses.dto.CreateCourseCommentRequestDTO;
 import com.oru.cosmit.courses.service.CourseService;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -34,8 +36,10 @@ public class CourseController {
     }
 
     @PostMapping("/comments")
-    public ResponseEntity<?> createComment(@RequestBody CreateCourseCommentRequestDTO dto) {
-        courseService.createComment(dto);
+    public ResponseEntity<?> createComment(@RequestBody CreateCourseCommentRequestDTO dto,
+                                           @AuthenticationPrincipal UserEntity user) {
+        courseService.createComment(dto, user); // 인증된 사용자 정보 전달
         return ResponseEntity.ok().build();
     }
+
 }

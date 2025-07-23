@@ -44,17 +44,16 @@ public class CourseService {
                 .map(CourseCommentResponseDTO::new).collect(Collectors.toList());
     }
 
-    public void createComment(CreateCourseCommentRequestDTO dto) {
-        UserEntity user = userRepository.findById(dto.getUserId())
-                .orElseThrow(() -> new RuntimeException("User not found"));
+    public void createComment(CreateCourseCommentRequestDTO dto, UserEntity user) {
         Course course = courseRepository.findById(dto.getCourseId())
                 .orElseThrow(() -> new RuntimeException("Course not found"));
 
         CourseComment comment = new CourseComment();
         comment.setContent(dto.getContent());
-        comment.setUser(user);
+        comment.setUser(user); // 인증된 사용자 할당
         comment.setCourse(course);
         comment.setCreatedAt(new Timestamp(System.currentTimeMillis()));
         commentRepository.save(comment);
     }
+
 }
