@@ -18,15 +18,15 @@ export default function App() {
 
   useEffect(() => {
     // 로그인 체크
-    // const checkLogined = async () => {
-    //   const token = await getItemByString(STORAGE_KEYS.JWT);
-    //   if (token) {
-    //     setIsLogined(true);
-    //   }
-    // };
+    const checkLogined = async () => {
+      const token = await getItemByString(STORAGE_KEYS.JWT);
+      if (token) {
+        setIsLogined(true);
+      }
+    };
 
-    // checkLogined();
-    setIsLogined(true); // 임시로 로그인 상태로 설정
+    checkLogined();
+    // setIsLogined(true); // 임시로 로그인 상태로 설정
   }, []);
 
   const Wrapper = ({children}) => (
