@@ -5,7 +5,8 @@ import {Text6SemiBold, Text7Bold} from '../../FontText';
 import GlobalColor from '../../../GlobalColor';
 
 export default function ButtonsContainer() {
-  const {title, content} = useExercisingContext();
+  const {title, content, setDuration, resetTrackingData, setPace} =
+    useExercisingContext();
 
   const CancelButton = ({onPress, style, children}) => {
     const Button = styled.Pressable`
@@ -57,12 +58,18 @@ export default function ButtonsContainer() {
       <CancelButton
         onPress={() => {
           console.log('취소');
+          setDuration(0);
+          resetTrackingData();
+          setPace(0);
         }}>
         취소
       </CancelButton>
       <ConfirmButton
         onPress={() => {
           console.log('완료');
+          setDuration(0);
+          resetTrackingData();
+          setPace(0);
         }}
         style={{
           backgroundColor:

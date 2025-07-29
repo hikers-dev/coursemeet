@@ -26,6 +26,7 @@ export default function App() {
     };
 
     checkLogined();
+    // setIsLogined(true); // 임시로 로그인 상태로 설정
   }, []);
 
   const Wrapper = ({children}) => (

@@ -5,25 +5,51 @@ import {Text6SemiBold, Text4Regular} from '../FontText';
 import GlobalColor from '../../GlobalColor';
 import Icons from '../../assets/svg';
 import {MapScreen} from '../../constants/ScreenNames';
+import MapImage from '../MapImage';
 
 import {getModeBadge} from '../ReusableComponents';
+import {useEffect} from 'react';
 
 // TODO: 각 코스의 이미지, 정보 추가 (API 연동)
 // TODO: 코스 상세보기로 이동기능 추가
+function parseWKTLineString(wkt) {
+  const matches = wkt.match(/^LINESTRING\s*\((.*)\)$/);
+  if (!matches) return null;
 
+  const coords = matches[1]
+    .split(',')
+    .map(pair => pair.trim().split(' ').map(Number));
+
+  return {
+    type: 'LineString',
+    coordinates: coords,
+  };
+}
 export default function CourseCard({item}) {
   const navigation = useNavigation();
   const navigationToCourseDetail = () => {
     navigation.navigate(MapScreen.COURSE_DETAIL, {courseId: item.id});
   };
+  const geoJsonRoute = parseWKTLineString(item?.route);
+
   return (
     // 카드 선택시 상세페이지로 해당 정보 전달(id 전달)
     <ItemContainer
       onPress={() => {
         navigationToCourseDetail();
-        console.log('CourseCard pressed', item.id);
+        console.log('courseCard :', item.route);
       }}>
-      <ImgContainer />
+      <ImgContainer>
+        {item && item.route ? (
+          <MapImage
+            geometry={geoJsonRoute}
+            scrollEnabled={false}
+            showEndpoints={false}
+          />
+        ) : (
+          <PlaceholderText>Loading map...</PlaceholderText>
+        )}
+      </ImgContainer>
 
       <InfoContainer>
         <TitleText numberOfLines={1}>{item.name}</TitleText>
@@ -31,7 +57,7 @@ export default function CourseCard({item}) {
         <InnerContainer style={{gap: 8}}>
           {getModeBadge(item.type)}
           <InfoText>
-            {item.distance}km ∙ {item.altitude}m
+            {item.distance / 1000}km ∙ {item.altitude}m
           </InfoText>
         </InnerContainer>
 
@@ -61,7 +87,7 @@ const ItemContainer = styled.Pressable`
 // 임시
 const ImgContainer = styled.View`
   width: 100px;
-  height: 100%;
+  height: 100px;
   background-color: ${GlobalColor.GrayScale[10]};
 `;
 

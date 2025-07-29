@@ -5,12 +5,23 @@ import styled from 'styled-components/native';
 import Animated from 'react-native-reanimated';
 
 import {useExercisingContext} from '../../../contexts/ExercisingContext';
-import useConfirmModal from '../../../hook/useConfirmModal';
+import useConfirmModal from '../../../hooks/useConfirmModal';
 import GlobalColor from '../../../GlobalColor';
 import Icons from '../../../assets/svg';
 
 export default function ExerciseButtons() {
-  const {exerciseState, setExerciseState} = useExercisingContext();
+  const {
+    exerciseState,
+    setExerciseState,
+    stopTimer,
+    pauseTimer,
+    startTimer,
+    startTracking,
+    stopTracking,
+    setDuration,
+    resetTrackingData,
+    setPace,
+  } = useExercisingContext();
   const {openModal, modalComponent} = useConfirmModal();
   const navigation = useNavigation();
 
@@ -23,6 +34,12 @@ export default function ExerciseButtons() {
           confirmText: '기록 삭제',
           onConfirm: () => {
             navigation.goBack();
+            stopTracking();
+            stopTimer();
+            setDuration(0);
+            stopTracking();
+            resetTrackingData();
+            setPace(0);
           },
         });
         return true;
@@ -41,10 +58,12 @@ export default function ExerciseButtons() {
 
   const handlePause = () => {
     setExerciseState('pause');
+    pauseTimer();
   };
 
   const handleResume = () => {
     setExerciseState('running');
+    startTimer();
   };
 
   const handleEndExercise = () => {
@@ -54,6 +73,8 @@ export default function ExerciseButtons() {
       confirmColor: GlobalColor.Orange[2],
       onConfirm: () => {
         setExerciseState('end');
+        pauseTimer();
+        stopTracking();
       },
     });
   };

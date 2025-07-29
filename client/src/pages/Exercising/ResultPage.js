@@ -11,9 +11,21 @@ import TitleInput from '../../components/Exercising/ResultPage/TitleInput';
 import ContentInput from '../../components/Exercising/ResultPage/ContentInput';
 import ValuesContainer from '../../components/Exercising/ResultPage/ValuesContainer';
 import ButtonsContainer from '../../components/Exercising/ResultPage/ButtonsContainer';
+import MapImage from '../../components/MapImage';
 
 export default function ResultPage() {
   const {setExerciseModeIdx, modeSelectRef} = useExercisingContext();
+  const geometry = {
+    type: 'LineString',
+    coordinates: [
+      [126.9784, 37.5665],
+      [126.9785, 37.5666],
+      [126.9786, 37.5667],
+      [126.9787, 37.5668],
+      [126.9788, 37.5669],
+      [126.9789, 37.567],
+    ],
+  };
 
   const formatedTimeText = () => {
     const date = new Date();
@@ -86,6 +98,9 @@ export default function ResultPage() {
         <View style={{gap: 12}}>
           <ExerciseDateText>운동 일시: {formatedTimeText()}</ExerciseDateText>
           {/* <MAP></MAP> */}
+          <MapContainer>
+            <MapImage geometry={geometry} />
+          </MapContainer>
         </View>
 
         {/* 제목 */}
@@ -110,7 +125,7 @@ export default function ResultPage() {
           style={{gap: 12}}
           customInfo={
             <Pressable onPress={() => modeSelectRef.current?.present()}>
-              <EditTest>수정</EditTest>
+              <EditText>수정</EditText>
             </Pressable>
           }>
           <ValuesContainer />
@@ -138,7 +153,12 @@ const ExerciseDateText = styled(Text5Medium)`
   font-size: 14px;
   color: #292929;
 `;
-const EditTest = styled(Text5Medium)`
+const EditText = styled(Text5Medium)`
   font-size: 11px;
   color: ${GlobalColor.blue};
+`;
+const MapContainer = styled.View`
+  height: 200px;
+  border-radius: 10px;
+  overflow: hidden;
 `;

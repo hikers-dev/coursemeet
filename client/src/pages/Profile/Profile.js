@@ -3,11 +3,11 @@ import {useNavigation} from '@react-navigation/native';
 import styled from 'styled-components/native';
 
 import {ProfileScreen} from '../../constants/ScreenNames';
+import UserInformation from '../../components/Profile/UserInformation';
 import {Title} from '../../components/ReusableComponents';
 import GlobalColor from '../../GlobalColor';
 import Icons from '../../assets/svg';
 
-import UserInformation from '../../components/Profile/UserInformation';
 import Histories from '../../components/Profile/Histories';
 
 export default function Profile() {
