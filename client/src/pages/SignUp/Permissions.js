@@ -9,8 +9,6 @@ import {requireAllPermissions} from '../../utils/Permissions';
 import {SignUpScreen} from '../../constants/ScreenNames';
 import GlobalColor from '../../GlobalColor';
 
-// FIXME: Color hex값 직접입력한거 수정 가능성 있음
-
 export default function Permissions() {
   const insets = useSafeAreaInsets();
   const navigation = useNavigation();
@@ -48,7 +46,7 @@ export default function Permissions() {
       gap: 17px;
     `;
     const ItemTitle = styled(Text7Bold)`
-      color: #6a994e;
+      color: ${GlobalColor.Orange[1]};
       font-size: 18px;
     `;
 
@@ -146,7 +144,7 @@ const ContinueButton = styled.Pressable`
   align-items: center;
 
   border-radius: 100px;
-  background-color: ${GlobalColor.Main.main};
+  background-color: ${GlobalColor.Orange[1]};
 `;
 const ButtonText = styled(Text7Bold)`
   font-size: 17px;

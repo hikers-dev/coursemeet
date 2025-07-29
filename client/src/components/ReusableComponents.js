@@ -144,17 +144,17 @@ export const Title = ({
  * 산책 | 런닝 | 전체
  *
  * @param {1 | 2 | 3} idx 인덱스
- * @param {boolean} isGreen 활성화 여부
+ * @param {boolean} isColored 활성화 여부
  * @returns {Object} idx에 맞는 object
  */
-export const getMode = (idx, isGreen) => {
+export const getMode = (idx, isColored) => {
   const Modes = [
     {
       name: '산책',
       icon: (
         <Icons.MapWalkingIcon
           size={30}
-          color={isGreen ? GlobalColor.Main[70] : GlobalColor.white}
+          color={isColored ? GlobalColor.Orange[3] : GlobalColor.white}
         />
       ),
     },
@@ -163,7 +163,7 @@ export const getMode = (idx, isGreen) => {
       icon: (
         <Icons.MapRunningIcon
           size={30}
-          color={isGreen ? GlobalColor.Main[70] : GlobalColor.white}
+          color={isColored ? GlobalColor.Orange[3] : GlobalColor.white}
         />
       ),
     },
@@ -172,7 +172,7 @@ export const getMode = (idx, isGreen) => {
     //   icon: (
     //     <Icons.MapClimbingIcon
     //       size={30}
-    //       color={isGreen ? GlobalColor.Main[70] : GlobalColor.white}
+    //       color={isGreen ? GlobalColor.Orange[3] : GlobalColor.white}
     //     />
     //   ),
     // },
@@ -182,7 +182,7 @@ export const getMode = (idx, isGreen) => {
         <Text6SemiBold
           style={{
             fontSize: 18,
-            color: isGreen ? GlobalColor.Main[70] : GlobalColor.white,
+            color: isColored ? GlobalColor.Orange[3] : GlobalColor.white,
           }}>
           ALL
         </Text6SemiBold>
@@ -326,7 +326,7 @@ export const ModeSelectModal = forwardRef(
                   style={{
                     backgroundColor:
                       idx === tempModeIdx
-                        ? GlobalColor.Main[70]
+                        ? GlobalColor.Orange[3]
                         : GlobalColor.white,
                   }}
                   onPressIn={() => setTempModeIdx(idx)}
@@ -338,7 +338,7 @@ export const ModeSelectModal = forwardRef(
                       color:
                         idx === tempModeIdx
                           ? GlobalColor.white
-                          : GlobalColor.Main[70],
+                          : GlobalColor.Orange[3],
                     }}>
                     {getMode(idx, idx === tempModeIdx).name}
                   </ModeSelectItemText>

@@ -91,11 +91,10 @@ export default function Nickname() {
           style={[
             animatedBorder,
             {
-              // FIXME: Color hex값 직접 입력한거 수정 가능성 있음
               borderColor: isDuplicated
                 ? '#EE434E' // RED
                 : nickName
-                ? GlobalColor.Main.main
+                ? GlobalColor.Orange[1]
                 : GlobalColor.GrayScale[45],
             },
           ]}>
@@ -130,7 +129,7 @@ export default function Nickname() {
           style={{
             backgroundColor:
               nickName && !isDuplicated
-                ? GlobalColor.Main.main
+                ? GlobalColor.Orange[1]
                 : GlobalColor.GrayScale[50],
           }}
           disabled={!nickName || isDuplicated}>
@@ -197,7 +196,7 @@ const ContinueButton = styled.Pressable`
   align-items: center;
 
   border-radius: 100px;
-  background-color: ${GlobalColor.Main.main};
+  background-color: ${GlobalColor.Orange[1]};
 `;
 const ButtonText = styled(Text7Bold)`
   font-size: 17px;

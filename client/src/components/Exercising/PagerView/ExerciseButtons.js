@@ -84,18 +84,18 @@ export default function ExerciseButtons() {
       {exerciseState == 'running' ? (
         // 운동 중
         <CustomPressable onPress={handlePause}>
-          <Icons.ExercisingPauseIcon />
+          <Icons.ExercisingPauseIcon color={'#FFFBF8'} />
         </CustomPressable>
       ) : (
         // 일시정지
         <>
           {/* <Animated.View> */}
           <CustomPressable onPress={handleEndExercise}>
-            <Icons.ExercisingStopIcon />
+            <Icons.ExercisingStopIcon color={'#292929'} />
           </CustomPressable>
           {/* </Animated.View> */}
           <CustomPressable onPress={handleResume}>
-            <Icons.ExercisingStartIcon />
+            <Icons.ExercisingStartIcon color={GlobalColor.Orange[3]} />
           </CustomPressable>
         </>
       )}

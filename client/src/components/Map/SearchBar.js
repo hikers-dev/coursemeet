@@ -20,7 +20,7 @@ export default function SearchBar() {
           modeSelectRef.current?.present();
         }}>
         {getMode(modeIdx, true).icon}
-        {Icons.ArrowIcon({rotate: 0})}
+        {Icons.ArrowIcon({rotate: 0, color: GlobalColor.Orange[3]})}
       </Mode>
       {/* <Input
         onPress={() => {}}>
@@ -41,7 +41,7 @@ const Container = styled.View`
 
   border-radius: 24px;
   border-width: 1.5px;
-  border-color: ${GlobalColor.Main.main};
+  border-color: ${GlobalColor.Orange[3]};
   background-color: ${GlobalColor.white};
 `;
 

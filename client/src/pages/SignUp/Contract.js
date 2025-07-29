@@ -74,7 +74,7 @@ export default function Contract() {
       <ItemContainer>
         <AgreeItem onPress={onPress}>
           <Icons.CheckCircleIcon
-            color={value ? GlobalColor.Main.main : GlobalColor.GrayScale[45]}
+            color={value ? GlobalColor.Orange[1] : GlobalColor.GrayScale[45]}
           />
           <AgreeText>{title}</AgreeText>
         </AgreeItem>
@@ -103,7 +103,7 @@ export default function Contract() {
           <AgreeItem onPress={() => handleAllAgree(isAllAgree)}>
             <Icons.CheckCircleIcon
               color={
-                isAllAgree ? GlobalColor.Main.main : GlobalColor.GrayScale[45]
+                isAllAgree ? GlobalColor.Orange[1] : GlobalColor.GrayScale[45]
               }
             />
             <AllAgreeText>전체동의</AllAgreeText>
@@ -149,7 +149,7 @@ export default function Contract() {
           onPress={handleContinue}
           style={{
             backgroundColor: isContinue
-              ? GlobalColor.Main.main
+              ? GlobalColor.Orange[1]
               : GlobalColor.GrayScale[50],
           }}
           disabled={!isContinue}>

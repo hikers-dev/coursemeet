@@ -1,6 +1,7 @@
 import {Pressable} from 'react-native';
 
 import {useExercisingContext} from '../../contexts/ExercisingContext';
+import GlobalColor from '../../GlobalColor';
 import Icons from '../../assets/svg';
 
 export const ExcercisingStartButton = () => {
@@ -12,7 +13,7 @@ export const ExcercisingStartButton = () => {
       onPress={() => {
         modeSelectRef.current?.present();
       }}>
-      <Icons.ExercisingStartIcon />
+      <Icons.ExercisingStartIcon color={GlobalColor.Orange[3]} />
     </Pressable>
   );
 };
