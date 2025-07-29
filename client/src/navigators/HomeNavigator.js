@@ -3,6 +3,7 @@ import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {HomeScreen} from '../constants/ScreenNames';
 
 import Home from '../pages/Home/Home';
+import Post from '../pages/Home/Post';
 
 const Stack = createNativeStackNavigator();
 
@@ -16,6 +17,7 @@ export default function HomeNavigator() {
         component={Home}
         // options={{gestureEnabled: false}}
       />
+      <Stack.Screen name={HomeScreen.POST} component={Post} />
     </Stack.Navigator>
   );
 }

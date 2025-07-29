@@ -1,8 +1,9 @@
 import {useEffect, useState} from 'react';
-import styled from 'styled-components/native';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import Mapbox, {Camera, UserLocation} from '@rnmapbox/maps';
+import styled from 'styled-components/native';
 
-import {WINDOW_HEIGHT, WINDOW_WIDTH} from '../../constants/Constants';
+import {SCREEN_HEIGHT, SCREEN_WIDTH} from '../../constants/Constants';
 import {
   BboxFormatter,
   LineStringFormatter,
@@ -14,9 +15,26 @@ Mapbox.setAccessToken(
   'pk.eyJ1IjoiYWRlbmhpa2VyeiIsImEiOiJjbHk2d3JwajMwYTF3MmxwdTl5Mmw5OHloIn0.HvugEZDY5j1Qag2l3dxf5g',
 );
 
-export default function MapInHome() {
-  const {courses, cameraRef, setUserLocation, setCourses, carouselRef} =
-    useMapContext();
+const COLORS = [
+  '#7550BA', // purple
+  '#3BAA57', // green
+  '#45B3E0', // blue
+  '#D7263D', // red
+  '#FFD700', // yellow
+  '#3C3C3B', // gray
+  '#FC4C02', // orange
+];
+
+export default function MapView() {
+  const insets = useSafeAreaInsets();
+  const {
+    courses,
+    cameraRef,
+    userLocation,
+    setUserLocation,
+    setCourses,
+    carouselRef,
+  } = useMapContext();
   const [lineFeatures, setLineFeatures] = useState({});
   const [selectedLineId, setSelectedLineId] = useState(null);
   const [bounds, setBounds] = useState({});
@@ -56,18 +74,19 @@ export default function MapInHome() {
             sw: bbox[0],
             ne: bbox[2],
           },
+          color: COLORS[index % COLORS.length],
         },
       });
     });
 
     // bounds 설정
-    cameraRef.current?.setCamera({
-      bounds: {
-        sw: [west, south],
-        ne: [east, north],
-      },
-      animationDuration: 100,
-    });
+    // cameraRef.current?.setCamera({
+    //   bounds: {
+    //     sw: [west, south],
+    //     ne: [east, north],
+    //   },
+    //   animationDuration: 100,
+    // });
     setBounds({
       sw: [west, south],
       ne: [east, north],
@@ -99,10 +118,10 @@ export default function MapInHome() {
   const handleMapPress = e => {
     if (selectedLineId) {
       setSelectedLineId(null);
-      cameraRef.current?.setCamera({
-        bounds: bounds,
-        animationDuration: 1000,
-      });
+      // cameraRef.current?.setCamera({
+      //   bounds: bounds,
+      //   animationDuration: 1000,
+      // });
     }
   };
 
@@ -124,76 +143,81 @@ export default function MapInHome() {
   };
 
   return (
-    <Container style={{height: WINDOW_HEIGHT * 0.8, width: WINDOW_WIDTH}}>
-      <Mapbox.MapView
-        style={{flex: 1}}
-        styleURL="mapbox://styles/adenhikerz/cly772gm800ho01r14nybaii8/draft"
-        onLayout={onLayout}
-        onPress={handleMapPress}
-        compassEnabled={true}
-        compassFadeWhenNorth={true}>
-        <Camera
-          ref={cameraRef}
-          defaultSettings={{
-            centerCoordinate: [127, 37.4],
-            zoomLevel: 9,
-            pitch: 0,
-            heading: 0,
-            padding: {
-              paddingTop: 50,
-              paddingRight: 20,
-              paddingBottom: 200,
-              paddingLeft: 20,
-            },
-          }}
-        />
-        <UserLocation
-          visible={true}
-          onUpdate={location => {
-            setUserLocation([
-              location.coords.longitude,
-              location.coords.latitude,
-            ]);
-          }}
-        />
-        {courses.length > 0 && (
-          <Mapbox.ShapeSource
-            id="courses"
-            shape={lineFeatures}
-            onPress={handleLinePress}>
-            <Mapbox.LineLayer
-              id="courses-line-stroke"
-              style={{
-                lineCap: 'round',
-                lineWidth: 10,
-                lineColor: 'white',
-                lineOpacity: [
-                  'match',
-                  ['get', 'id'],
-                  selectedLineId ?? '',
-                  1, // 선택된 라인의 투명도
-                  0.5, // 그 외 라인의 투명도
-                ],
-              }}
-            />
-            <Mapbox.LineLayer
-              id="courses-line"
-              style={{
-                lineCap: 'round',
-                lineWidth: 6,
-                lineColor: 'red',
-                lineOpacity: [
-                  'match',
-                  ['get', 'id'],
-                  selectedLineId ?? '',
-                  1, // 선택된 라인의 투명도
-                  0.5, // 그 외 라인의 투명도
-                ],
-              }}
-            />
-          </Mapbox.ShapeSource>
-        )}
-      </Mapbox.MapView>
+    <Container style={{height: SCREEN_HEIGHT * 0.8, width: SCREEN_WIDTH}}>
+      {userLocation.length > 0 && (
+        <Mapbox.MapView
+          style={{flex: 1}}
+          styleURL="mapbox://styles/adenhikerz/cly772gm800ho01r14nybaii8/draft"
+          onLayout={onLayout}
+          onPress={handleMapPress}
+          compassEnabled={true}
+          compassFadeWhenNorth={true}
+          compassViewMargins={{x: 10, y: insets.top + 10}}
+          scaleBarEnabled={false}
+          logoEnabled={false}>
+          <Camera
+            ref={cameraRef}
+            defaultSettings={{
+              centerCoordinate: userLocation,
+              zoomLevel: 15,
+              pitch: 0,
+              heading: 0,
+              padding: {
+                paddingTop: 50,
+                paddingRight: 20,
+                paddingBottom: 200,
+                paddingLeft: 20,
+              },
+            }}
+          />
+          <UserLocation
+            visible={true}
+            onUpdate={location => {
+              setUserLocation([
+                location.coords.longitude,
+                location.coords.latitude,
+              ]);
+            }}
+          />
+          {courses.length > 0 && (
+            <Mapbox.ShapeSource
+              id="courses"
+              shape={lineFeatures}
+              onPress={handleLinePress}>
+              <Mapbox.LineLayer
+                id="courses-line-stroke"
+                style={{
+                  lineCap: 'round',
+                  lineWidth: 10,
+                  lineColor: 'white',
+                  lineOpacity: [
+                    'match',
+                    ['get', 'id'],
+                    selectedLineId ?? '',
+                    1, // 선택된 라인의 투명도
+                    0.5, // 그 외 라인의 투명도
+                  ],
+                }}
+              />
+              <Mapbox.LineLayer
+                id="courses-line"
+                style={{
+                  lineCap: 'round',
+                  lineWidth: 6,
+                  lineColor: ['get', 'color'],
+                  lineOpacity: [
+                    'match',
+                    ['get', 'id'],
+                    selectedLineId ?? '',
+                    1, // 선택된 라인의 투명도
+                    0.5, // 그 외 라인의 투명도
+                  ],
+                }}
+              />
+            </Mapbox.ShapeSource>
+          )}
+        </Mapbox.MapView>
+      )}
     </Container>
   );
 }

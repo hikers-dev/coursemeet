@@ -44,12 +44,12 @@ export default function ValuesContainer() {
           <RowContainer>
             <RowItem value={metrics.distance.toFixed(2)} text="킬로미터" />
             <RowItem value={metrics.elevation.toFixed(2)} text="누적고도" />
-            <RowItem value={0} text="케이던스" />
+            <RowItem value={metrics.calories} text="칼로리" />
           </RowContainer>
           <RowContainer>
             <RowItem value={pace} text="페이스" />
             <RowItem value={FormatTime(duration)} text="시간" />
-            <RowItem value={metrics.calories} text="칼로리" />
+            <View style={{flex: 1}} />
           </RowContainer>
         </View>
       ) : null}

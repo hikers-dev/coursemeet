@@ -9,12 +9,16 @@ export const SignUpScreen = {
   NICKNAME: 'Nickname',
 };
 
+export const BottomTabs = {
+  HOME: 'HomeTab',
+  MAP: 'MapTab',
+  EXERCISING: 'ExercisingTab',
+  PROFILE: 'ProfileTab',
+};
+
 export const HomeScreen = {
   HOME: 'Home',
-  // SEARCH: 'Search',
-  // MOUNTAIN: 'Mountain',
-  // SETTINGS: 'Settings',
-  // ACCOUNT: 'Settings/Account',
+  POST: 'Post',
 };
 
 export const MapScreen = {

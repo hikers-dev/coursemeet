@@ -3,7 +3,7 @@ import styled from 'styled-components/native';
 import {useProfileContext} from '../../contexts/ProfileContext';
 import {ProfileProvider} from '../../contexts/ProfileContext';
 import {Title} from '../../components/ReusableComponents';
-import useConfirmModal from '../../hook/useConfirmModal';
+import useConfirmModal from '../../hooks/useConfirmModal';
 import GlobalColor from '../../GlobalColor';
 
 import SettingSection from '../../components/Profile/SettingSection';

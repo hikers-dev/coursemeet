@@ -1,8 +1,8 @@
 import {Pressable} from 'react-native';
 
+import {useMapContext} from '../../contexts/MapContext';
 import GlobalColor from '../../GlobalColor';
 import Icons from '../../assets/svg';
-import {useMapContext} from '../../contexts/MapContext';
 
 /** 맵 화면이 현재 위치로 이동합니다 */
 export default function CurLocationButton() {
@@ -23,10 +23,11 @@ export default function CurLocationButton() {
       }}
       onPress={() => {
         console.log('[CurLocationButton] 현재 위치로 이동', userLocation);
-        cameraRef.current?.setCamera({
+        // const zoomLevel = cameraRef?.current?.zoomLevel;
+        cameraRef?.current?.setCamera({
           centerCoordinate: userLocation,
-          zoomLevel: 10,
-          animationDuration: 2000,
+          // zoomLevel: zoomLevel < 13 ? zoomLevel : 13,
+          animationDuration: 1000,
         });
       }}>
       <Icons.GPSIcon />

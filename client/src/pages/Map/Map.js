@@ -1,4 +1,3 @@
-import {StatusBar} from 'react-native';
 import styled from 'styled-components/native';
 
 import {requireLocationPermission} from '../../utils/Permissions';
@@ -12,31 +11,30 @@ import CourseInfoSlider from '../../components/Map/CourseInfoSlider';
 import CoursesBottomSheet from '../../components/Map/CoursesBottomSheet';
 import ModSelectModal from '../../components/Map/MapModeSelectModal';
 
+// NOTE: 2D 3D 버튼 임시 제거
+
 export default function Map() {
   const isGranted = requireLocationPermission();
 
   return (
-    <>
-      <StatusBar backgroundColor={'transparent'} barStyle={'dark-content'} />
-      <MapProvider>
-        <Container>
-          <MapView />
+    <MapProvider>
+      <Container>
+        <MapView />
 
-          <SearchBar />
+        <SearchBar />
 
-          <BottomView>
-            {/* MapUI */}
-            <DimensionToggleButton />
-            <CurLocationButton />
-            <CourseInfoSlider />
-          </BottomView>
+        <BottomView>
+          {/* MapUI */}
+          {/* <DimensionToggleButton /> */}
+          <CurLocationButton />
+          <CourseInfoSlider />
+        </BottomView>
 
-          {/* BottomUI */}
-          <CoursesBottomSheet />
-          <ModSelectModal />
-        </Container>
-      </MapProvider>
-    </>
+        {/* BottomUI */}
+        <CoursesBottomSheet />
+        <ModSelectModal />
+      </Container>
+    </MapProvider>
   );
 }
 

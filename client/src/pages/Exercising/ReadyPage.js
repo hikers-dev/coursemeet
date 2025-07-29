@@ -1,4 +1,3 @@
-import {StatusBar} from 'react-native';
 import styled from 'styled-components/native';
 
 import {requireLocationPermission} from '../../utils/Permissions';
@@ -14,28 +13,21 @@ export default function ReadyPage() {
   const isGranted = requireLocationPermission();
 
   return (
-    <>
-      <StatusBar backgroundColor={'white'} barStyle={'dark-content'} />
-      <Container>
-        <LinearGradient
-          colors={[
-            'white',
-            'rgba(255, 255, 255, 0.8)',
-            'rgba(255, 255, 255, 0)',
-          ]}
-          locations={[0, 0.3, 1]}
-          style={{height: SCREEN_HEIGHT / 2}}
-        />
-        <MapView />
+    <Container>
+      <LinearGradient
+        colors={['white', 'rgba(255, 255, 255, 0.8)', 'rgba(255, 255, 255, 0)']}
+        locations={[0, 0.3, 1]}
+        style={{height: SCREEN_HEIGHT / 2}}
+      />
+      <MapView />
 
-        <BottomView>
-          <ExcercisingStartButton />
-        </BottomView>
-        <CurLocationButton positionProps={{right: 20, bottom: 20}} />
+      <BottomView>
+        <ExcercisingStartButton />
+      </BottomView>
+      <CurLocationButton positionProps={{right: 20, bottom: 20}} />
 
-        <ExcerciseModeSelectModal />
-      </Container>
-    </>
+      <ExcerciseModeSelectModal />
+    </Container>
   );
 }
 
