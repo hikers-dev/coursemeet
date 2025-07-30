@@ -9,6 +9,8 @@ import MapImage from '../../components/MapImage';
 
 // TODO: 세부적인 디자인 수정필요
 function parseWKTLineString(wkt) {
+  if (typeof wkt !== 'string') return null;
+
   const matches = wkt.match(/^LINESTRING\s*\((.*)\)$/);
   if (!matches) return null;
 
