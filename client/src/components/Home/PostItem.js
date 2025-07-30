@@ -8,6 +8,7 @@ import {HomeScreen} from '../../constants/ScreenNames';
 import GlobalColor from '../../GlobalColor';
 import Icons from '../../assets/svg';
 
+import MapImage from '../MapImage';
 // TODO: 좋아요, 댓글 갯수 api
 
 export default function PostItem({nickname, date, title, contents = false}) {
@@ -44,9 +45,15 @@ export default function PostItem({nickname, date, title, contents = false}) {
 
       <Title>{title}</Title>
 
-      {contents}
+      {/* {contents} */}
 
-      <ImageContent />
+      <ImageContent>
+        <MapImage
+          geometry={contents.geometry}
+          scrollEnabled={false}
+          showEndpoints={false}
+        />
+      </ImageContent>
 
       <Footer>
         <FooterItem onPress={handleGreatPress}>
@@ -100,6 +107,7 @@ const ImageContent = styled.View`
   border-radius: 8px;
   background-color: ${GlobalColor.GrayScale[20]};
   margin-bottom: 16px;
+  overflow: hidden;
 `;
 
 const Footer = styled.View`

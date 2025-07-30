@@ -13,6 +13,8 @@ import {useEffect} from 'react';
 // TODO: 각 코스의 이미지, 정보 추가 (API 연동)
 // TODO: 코스 상세보기로 이동기능 추가
 function parseWKTLineString(wkt) {
+  if (typeof wkt !== 'string') return null;
+
   const matches = wkt.match(/^LINESTRING\s*\((.*)\)$/);
   if (!matches) return null;
 
