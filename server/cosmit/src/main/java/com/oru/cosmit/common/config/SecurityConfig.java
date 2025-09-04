@@ -27,11 +27,17 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/**").permitAll() // 로그인, 회원가입 허용
-                        .anyRequest().authenticated() // 그 외는 인증 필요
+                        // Swagger UI 및 API 문서 허용 (개발 환경에서만)
+                        .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/api-docs/**", "/v3/api-docs/**").permitAll()
+                        // 인증 관련 API 허용
+                        .requestMatchers("/api/auth/kakao", "/api/auth/kakao/signup", "/api/auth/kakao/login", "/api/auth/refresh", "/api/auth/check-nickname").permitAll()
+                        // 공개 API 허용
+                        .requestMatchers("/api/courses", "/api/courses/{id}", "/api/courses/{id}/comments", "/api/posts", "/api/comments/posts/{postId}").permitAll()
+                        // 나머지는 인증 필요
+                        .anyRequest().authenticated()
                 )
                 .addFilterBefore(new JwtAuthenticationFilter(jwtProvider, userRepository),
-                        UsernamePasswordAuthenticationFilter.class); // ✅ 커스텀 필터 등록
+                        UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }

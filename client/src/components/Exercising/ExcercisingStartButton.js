@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import {Pressable} from 'react-native';
 
 import {useExercisingContext} from '../../contexts/ExercisingContext';
@@ -17,3 +18,23 @@ export const ExcercisingStartButton = () => {
     </Pressable>
   );
 };
+=======
+import {Pressable} from 'react-native';
+
+import {useExercisingContext} from '../../contexts/ExercisingContext';
+import Icons from '../../assets/svg';
+
+export const ExcercisingStartButton = () => {
+  const {modeSelectRef} = useExercisingContext();
+
+  return (
+    <Pressable
+      style={{marginBottom: 50, elevation: 5}}
+      onPress={() => {
+        modeSelectRef.current?.present();
+      }}>
+      <Icons.ExercisingStartIcon />
+    </Pressable>
+  );
+};
+>>>>>>> 07b0382 (feat: 서버개발)

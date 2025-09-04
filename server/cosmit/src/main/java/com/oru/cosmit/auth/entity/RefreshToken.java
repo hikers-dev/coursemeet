@@ -9,6 +9,7 @@ import java.time.LocalDateTime;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Table(name = "refresh_token")
 public class RefreshToken {
 
     @Id
@@ -18,5 +19,6 @@ public class RefreshToken {
     @JoinColumn(name = "user_id")
     private UserEntity user;
 
+    @Column(name = "expires_at")
     private LocalDateTime expiresAt;
 }

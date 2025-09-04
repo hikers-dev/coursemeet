@@ -15,7 +15,7 @@ public class CourseCommentResponseDTO {
     public CourseCommentResponseDTO(CourseComment comment) {
         this.id = comment.getId();
         this.content = comment.getContent();
-        this.createdAt = comment.getCreatedAt().toLocalDateTime();
-        this.userNickname = comment.getUser().getNickname();
+        this.createdAt = comment.getCreatedAt();
+        this.userNickname = comment.getUser().getName();
     }
 }

@@ -28,7 +28,7 @@ public class CourseResponseDTO {
         this.altitude = course.getAltitude();
         this.description = course.getDescription();
         this.level = course.getLevel();
-        this.createdAt = course.getCreatedAt().toLocalDateTime();
+        this.createdAt = course.getCreatedAt();
         this.bbox = course.getBbox().toText();
         this.route = course.getRoute().toText();
 

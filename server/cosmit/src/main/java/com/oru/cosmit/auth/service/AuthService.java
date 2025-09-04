@@ -7,12 +7,16 @@ import com.oru.cosmit.auth.enums.Role;
 import com.oru.cosmit.auth.repository.RefreshTokenRepository;
 import com.oru.cosmit.auth.repository.UserRepository;
 import com.oru.cosmit.auth.security.JwtProvider;
+import com.oru.cosmit.common.exception.CustomException;
+import com.oru.cosmit.common.exception.ErrorCode;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Service
+@Transactional
 public class AuthService {
 
     private final UserRepository userRepository;
@@ -26,22 +30,35 @@ public class AuthService {
         this.refreshTokenRepository = refreshTokenRepository;
         this.jwtProvider = jwtProvider;
     }
+    
     // 1단계: 카카오 사용자 정보만 저장 (최초 로그인 시)
     public UserEntity handleKakaoUser(KakaoUserInfo kakaoUserInfo) {
+        // 먼저 삭제되지 않은 사용자 확인
         return userRepository.findByEmailAndIsDeletedFalse(kakaoUserInfo.getEmail())
                 .orElseGet(() -> {
-                    UserEntity newUser = new UserEntity();
-                    newUser.setEmail(kakaoUserInfo.getEmail());
-                    newUser.setRole(Role.USER);
-                    newUser.setCreatedAt(LocalDateTime.now());
-                    return userRepository.save(newUser);
+                    // 삭제되지 않은 사용자가 없으면, 삭제된 사용자도 확인
+                    return userRepository.findByEmail(kakaoUserInfo.getEmail())
+                            .map(existingUser -> {
+                                // 삭제된 사용자가 있으면 복구
+                                existingUser.setIsDeleted(false);
+                                existingUser.setCreatedAt(LocalDateTime.now()); // 재가입 시간으로 업데이트
+                                return userRepository.save(existingUser);
+                            })
+                            .orElseGet(() -> {
+                                // 완전히 새로운 사용자 생성
+                                UserEntity newUser = new UserEntity();
+                                newUser.setEmail(kakaoUserInfo.getEmail());
+                                newUser.setRole(Role.USER);
+                                newUser.setCreatedAt(LocalDateTime.now());
+                                return userRepository.save(newUser);
+                            });
                 });
     }
 
     // 2단계: 추가 정보 입력 → 사용자 정보 완성 + 토큰 발급
     public AuthResponseDto completeSignup(KakaoSignUpRequestDto dto) {
         UserEntity user = userRepository.findByEmailAndIsDeletedFalse(dto.getEmail())
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new CustomException(ErrorCode.USER_NOT_FOUND));
 
         // 유저 정보 업데이트
         user.setName(dto.getName());
@@ -64,11 +81,10 @@ public class AuthService {
         response.setAccessToken(accessToken);
         response.setRefreshToken(refreshToken);
         response.setEmail(user.getEmail());
-        response.setNickname(user.getNickname());
+        response.setNickname(user.getName());
 
         return response;
     }
-
 
     // 탈퇴 api
     public void withdrawUser(UserEntity user) {
@@ -76,12 +92,10 @@ public class AuthService {
         userRepository.save(user);
     }
 
-
-
     public AuthResponseDto login(KakaoLoginRequestDto dto) {
         // 1. 유저 확인
         UserEntity user = userRepository.findByEmailAndIsDeletedFalse(dto.getEmail())
-                .orElseThrow(() -> new RuntimeException("존재하지 않는 사용자입니다."));
+                .orElseThrow(() -> new CustomException(ErrorCode.USER_NOT_FOUND, "존재하지 않는 사용자입니다."));
 
         // 2. accessToken 발급
         String accessToken = jwtProvider.createAccessToken(user.getEmail(), user.getRole());
@@ -101,7 +115,7 @@ public class AuthService {
         AuthResponseDto response = new AuthResponseDto();
         response.setAccessToken(accessToken);
         response.setRefreshToken(refreshTokenValue);
-        response.setNickname(user.getNickname());
+        response.setNickname(user.getName());
 
         return response;
     }
@@ -110,11 +124,11 @@ public class AuthService {
     public AuthResponseDto refreshToken(String refreshTokenValue) {
         // 1. DB에서 refreshToken 찾기
         RefreshToken token = refreshTokenRepository.findById(refreshTokenValue)
-                .orElseThrow(() -> new RuntimeException("유효하지 않은 refreshToken입니다."));
+                .orElseThrow(() -> new CustomException(ErrorCode.INVALID_REFRESH_TOKEN));
 
         // 2. 만료됐는지 확인
         if (token.getExpiresAt().isBefore(LocalDateTime.now())) {
-            throw new RuntimeException("refreshToken이 만료되었습니다.");
+            throw new CustomException(ErrorCode.EXPIRED_TOKEN, "refreshToken이 만료되었습니다.");
         }
 
         // 3. 해당 유저 가져오기
@@ -137,30 +151,28 @@ public class AuthService {
         response.setAccessToken(newAccessToken);
         response.setRefreshToken(newRefreshTokenValue);
         response.setEmail(user.getEmail());
-        response.setNickname(user.getNickname());
+        response.setNickname(user.getName());
 
         return response;
     }
+    
     // 로그아웃 로직 (refreshToken 삭제)
     public void logout(UserEntity user) {
         refreshTokenRepository.deleteByUser(user); // 해당 유저의 RT 삭제
     }
 
-
+    // 닉네임 중복 체크
+    public NicknameCheckResponseDto checkNicknameAvailability(String nickname) {
+        boolean isAvailable = !userRepository.existsByNameAndIsDeletedFalse(nickname);
+        
+        String message = isAvailable 
+            ? "사용 가능한 닉네임입니다." 
+            : "이미 사용 중인 닉네임입니다.";
+        
+        return NicknameCheckResponseDto.builder()
+                .nickname(nickname)
+                .available(isAvailable)
+                .message(message)
+                .build();
+    }
 }
-
-
-
-//    // 로그인 jwt 발급 api
-//    public AuthResponseDto login(KakaoLoginRequestDto dto) {
-//        UserEntity user = userRepository.findByEmailAndIsDeletedFalse(dto.getEmail())
-//                .orElseThrow(() -> new RuntimeException("가입된 유저가 없거나 탈퇴 상태입니다."));
-//
-//        String token = jwtProvider.createToken(user.getEmail(), user.getRole());
-//
-//        AuthResponseDto response = new AuthResponseDto();
-//        response.setToken(token);
-//        response.setEmail(user.getEmail());
-//        response.setNickname(user.getNickname());
-//        return response;
-//    }

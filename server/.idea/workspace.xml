@@ -1,14 +1,204 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
   <component name="ChangeListManager">
-    <list default="true" id="111fbb9b-4cd7-4a5d-808a-ccf165321e41" name="변경" comment="" />
+    <list default="true" id="111fbb9b-4cd7-4a5d-808a-ccf165321e41" name="변경" comment="">
+      <change afterPath="$PROJECT_DIR$/../client/src/assets/images/RunningIcon.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../client/src/components/Exercising/CurLocationButton.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../client/src/components/Exercising/ExcerciseModeSelectModal.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../client/src/components/Exercising/ExcercisingStartButton.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../client/src/components/Exercising/MapView.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../client/src/components/Exercising/PagerView/DefaultViewPage.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../client/src/components/Exercising/PagerView/DotIndicator.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../client/src/components/Exercising/PagerView/ExerciseButtons.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../client/src/components/Exercising/PagerView/FlipItem.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../client/src/components/Exercising/PagerView/MapViewPage.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../client/src/components/Exercising/ResultPage/ButtonsContainer.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../client/src/components/Exercising/ResultPage/ContentInput.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../client/src/components/Exercising/ResultPage/TitleInput.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../client/src/components/Exercising/ResultPage/ValuesContainer.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../client/src/components/Map/MapModeSelectModal.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../client/src/contexts/ExercisingContext.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../client/src/hooks/useConfirmModal.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../client/src/hooks/useLocationTracker.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../client/src/hooks/useTimer.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../client/src/navigators/ExercisingNavigator.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../client/src/pages/Exercising/ReadyPage.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../client/src/pages/Exercising/ResultPage.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../client/src/services/LocationTracker.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../client/src/utils/Metrics.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/common/geo/GeoJsonUtils.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cosmit/src/main/resources/data.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/../.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../.idea/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/../.idea/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../.idea/git commit.iml" beforeDir="false" afterPath="$PROJECT_DIR$/../.idea/git commit.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../.idea/modules.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../.idea/prettier.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../.idea/prettier.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../.vscode/settings.json" beforeDir="false" afterPath="$PROJECT_DIR$/../.vscode/settings.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../README.md" beforeDir="false" afterPath="$PROJECT_DIR$/../README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/.bundle/config" beforeDir="false" afterPath="$PROJECT_DIR$/../client/.bundle/config" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/.eslintrc.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/.eslintrc.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/../client/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/.prettierrc.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/.prettierrc.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/.watchmanconfig" beforeDir="false" afterPath="$PROJECT_DIR$/../client/.watchmanconfig" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/Gemfile" beforeDir="false" afterPath="$PROJECT_DIR$/../client/Gemfile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/../client/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/__tests__/App.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../client/__tests__/App.test.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/android/app/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/../client/android/app/build.gradle" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/android/app/proguard-rules.pro" beforeDir="false" afterPath="$PROJECT_DIR$/../client/android/app/proguard-rules.pro" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/android/app/src/debug/AndroidManifest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../client/android/app/src/debug/AndroidManifest.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/android/app/src/main/AndroidManifest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../client/android/app/src/main/AndroidManifest.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/android/app/src/main/java/com/hikers/coursemeet/MainActivity.kt" beforeDir="false" afterPath="$PROJECT_DIR$/../client/android/app/src/main/java/com/hikers/coursemeet/MainActivity.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/android/app/src/main/java/com/hikers/coursemeet/MainApplication.kt" beforeDir="false" afterPath="$PROJECT_DIR$/../client/android/app/src/main/java/com/hikers/coursemeet/MainApplication.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/android/app/src/main/res/drawable/rn_edit_text_material.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../client/android/app/src/main/res/drawable/rn_edit_text_material.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/android/app/src/main/res/values/colors.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../client/android/app/src/main/res/values/colors.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/android/app/src/main/res/values/ic_launcher_background.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../client/android/app/src/main/res/values/ic_launcher_background.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/android/app/src/main/res/values/strings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../client/android/app/src/main/res/values/strings.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/android/app/src/main/res/values/styles.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../client/android/app/src/main/res/values/styles.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/android/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/../client/android/build.gradle" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/android/gradle.properties" beforeDir="false" afterPath="$PROJECT_DIR$/../client/android/gradle.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/android/gradle/wrapper/gradle-wrapper.properties" beforeDir="false" afterPath="$PROJECT_DIR$/../client/android/gradle/wrapper/gradle-wrapper.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/android/gradlew" beforeDir="false" afterPath="$PROJECT_DIR$/../client/android/gradlew" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/android/gradlew.bat" beforeDir="false" afterPath="$PROJECT_DIR$/../client/android/gradlew.bat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/android/settings.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/../client/android/settings.gradle" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/app.json" beforeDir="false" afterPath="$PROJECT_DIR$/../client/app.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/babel.config.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/babel.config.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/index.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/ios/.xcode.env" beforeDir="false" afterPath="$PROJECT_DIR$/../client/ios/.xcode.env" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/ios/Podfile" beforeDir="false" afterPath="$PROJECT_DIR$/../client/ios/Podfile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/ios/client.xcodeproj/project.pbxproj" beforeDir="false" afterPath="$PROJECT_DIR$/../client/ios/client.xcodeproj/project.pbxproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/ios/client.xcodeproj/xcshareddata/xcschemes/client.xcscheme" beforeDir="false" afterPath="$PROJECT_DIR$/../client/ios/client.xcodeproj/xcshareddata/xcschemes/client.xcscheme" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/ios/client/AppDelegate.h" beforeDir="false" afterPath="$PROJECT_DIR$/../client/ios/client/AppDelegate.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/ios/client/AppDelegate.mm" beforeDir="false" afterPath="$PROJECT_DIR$/../client/ios/client/AppDelegate.mm" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/ios/client/Images.xcassets/AppIcon.appiconset/Contents.json" beforeDir="false" afterPath="$PROJECT_DIR$/../client/ios/client/Images.xcassets/AppIcon.appiconset/Contents.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/ios/client/Images.xcassets/Contents.json" beforeDir="false" afterPath="$PROJECT_DIR$/../client/ios/client/Images.xcassets/Contents.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/ios/client/Info.plist" beforeDir="false" afterPath="$PROJECT_DIR$/../client/ios/client/Info.plist" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/ios/client/LaunchScreen.storyboard" beforeDir="false" afterPath="$PROJECT_DIR$/../client/ios/client/LaunchScreen.storyboard" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/ios/client/PrivacyInfo.xcprivacy" beforeDir="false" afterPath="$PROJECT_DIR$/../client/ios/client/PrivacyInfo.xcprivacy" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/ios/client/main.m" beforeDir="false" afterPath="$PROJECT_DIR$/../client/ios/client/main.m" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/ios/clientTests/Info.plist" beforeDir="false" afterPath="$PROJECT_DIR$/../client/ios/clientTests/Info.plist" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/ios/clientTests/clientTests.m" beforeDir="false" afterPath="$PROJECT_DIR$/../client/ios/clientTests/clientTests.m" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/jest.config.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/jest.config.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/metro.config.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/metro.config.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/../client/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/../client/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/patches/@supersami+rn-foreground-service+2.2.5.patch" beforeDir="false" afterPath="$PROJECT_DIR$/../client/patches/@supersami+rn-foreground-service+2.2.5.patch" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/App.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/App.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/GlobalColor.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/GlobalColor.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/api/AsyncStorage.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/api/AsyncStorage.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/api/DatabaseApiController.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/api/DatabaseApiController.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/api/kakaoApi.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/api/kakaoApi.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/assets/svg.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/assets/svg.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/components/Course/CourseImage.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/components/Course/CourseImage.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/components/Course/CourseInfo.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/components/Course/CourseInfo.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/components/FontText.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/components/FontText.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/components/Map/CourseCard.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/components/Map/CourseCard.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/components/Map/CourseInfoSlider.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/components/Map/CourseInfoSlider.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/components/Map/CoursesBottomSheet.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/components/Map/CoursesBottomSheet.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/components/Map/CurLocationButton.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/components/Map/CurLocationButton.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/components/Map/DimensionToggleButton.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/components/Map/DimensionToggleButton.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/components/Map/MapView.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/components/Map/MapView.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/components/Map/ModSelectModal.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/components/Map/SearchBar.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/components/Map/SearchBar.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/components/Profile/ConfirmModal.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/components/Profile/ConfirmModal.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/components/Profile/SettingSection.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/components/Profile/SettingSection.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/components/Profile/UserInformation.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/components/Profile/UserInformation.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/components/ReusableComponents.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/components/ReusableComponents.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/components/Title.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/constants/Constants.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/constants/Constants.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/constants/ScreenNames.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/constants/ScreenNames.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/contexts/MapContext.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/contexts/MapContext.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/contexts/ProfileContext.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/contexts/ProfileContext.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/contexts/SignUpContext.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/contexts/SignUpContext.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/hook/useConfirmModal.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/navigators/BottomTab.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/navigators/BottomTab.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/navigators/HomeNavigator.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/navigators/HomeNavigator.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/navigators/MapNavigator.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/navigators/MapNavigator.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/navigators/ProfileNavigator.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/navigators/ProfileNavigator.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/navigators/SignUpNavigator.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/navigators/SignUpNavigator.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/pages/Chart/Chart.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/pages/Chart/Chart.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/pages/Exercising/Exercising.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/pages/Exercising/Exercising.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/pages/Home/Home.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/pages/Home/Home.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/pages/Map/CourseDetail.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/pages/Map/CourseDetail.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/pages/Map/Map.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/pages/Map/Map.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/pages/Profile/Profile.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/pages/Profile/Profile.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/pages/SignUp/Contract.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/pages/SignUp/Contract.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/pages/SignUp/Contract/LocationService.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/pages/SignUp/Contract/LocationService.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/pages/SignUp/Contract/Marketing.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/pages/SignUp/Contract/Marketing.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/pages/SignUp/Contract/PrivacyPolicy.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/pages/SignUp/Contract/PrivacyPolicy.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/pages/SignUp/Contract/TOS.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/pages/SignUp/Contract/TOS.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/pages/SignUp/Contract/Template.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/pages/SignUp/Contract/Template.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/pages/SignUp/Nickname.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/pages/SignUp/Nickname.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/pages/SignUp/Permissions.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/pages/SignUp/Permissions.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/pages/SignUp/SignUp.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/pages/SignUp/SignUp.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/utils/CourseTextFomatter.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/utils/CourseTextFomatter.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/src/utils/Permissions.js" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/utils/Permissions.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../client/tsconfig.json" beforeDir="false" afterPath="$PROJECT_DIR$/../client/tsconfig.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../docker/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/../docker/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../docker/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/../docker/Dockerfile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../docker/courseMeet-0.0.1-SNAPSHOT.jar" beforeDir="false" afterPath="$PROJECT_DIR$/../docker/courseMeet-0.0.1-SNAPSHOT.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../docker/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/../docker/docker-compose.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../docker/initdb/init.sql" beforeDir="false" afterPath="$PROJECT_DIR$/../docker/initdb/init.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/material_theme_project_new.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/material_theme_project_new.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/build.gradle" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/compose.yaml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/activity/ActivityLogController.java" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/activity/ActivityLogController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/activity/dto/ActivityLogResponseDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/activity/dto/ActivityLogResponseDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/activity/dto/CreateActivityLogRequestDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/activity/dto/CreateActivityLogRequestDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/activity/entity/ActivityLog.java" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/activity/entity/ActivityLog.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/activity/repository/ActivityLogRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/activity/repository/ActivityLogRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/activity/service/ActivityLogService.java" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/activity/service/ActivityLogService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/auth/AuthController.java" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/auth/AuthController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/auth/dto/KakaoLoginRequestDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/auth/dto/KakaoLoginRequestDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/auth/dto/KakaoSignUpRequestDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/auth/dto/KakaoSignUpRequestDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/auth/dto/KakaoUserInfo.java" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/auth/dto/KakaoUserInfo.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/auth/dto/RefreshRequestDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/auth/dto/RefreshRequestDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/auth/entity/RefreshToken.java" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/auth/entity/RefreshToken.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/auth/entity/UserEntity.java" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/auth/entity/UserEntity.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/auth/repository/RefreshTokenRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/auth/repository/RefreshTokenRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/auth/repository/UserRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/auth/repository/UserRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/auth/security/JwtProvider.java" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/auth/security/JwtProvider.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/auth/service/AuthService.java" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/auth/service/AuthService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/comment/CommentController.java" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/comment/CommentController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/comment/dto/CommentResponseDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/comment/dto/CommentResponseDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/comment/dto/CreateCommentRequestDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/comment/dto/CreateCommentRequestDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/comment/entity/Comment.java" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/comment/entity/Comment.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/comment/repository/CommentRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/comment/repository/CommentRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/comment/service/CommentService.java" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/comment/service/CommentService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/common/config/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/common/config/SecurityConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/common/config/webConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/common/config/webConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/courses/controller/CourseController.java" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/courses/controller/CourseController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/courses/controller/UserController.java" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/courses/controller/UserController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/courses/dto/CourseCommentResponseDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/courses/dto/CourseCommentResponseDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/courses/dto/CourseResponseDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/courses/dto/CourseResponseDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/courses/dto/CreateCourseCommentRequestDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/courses/dto/CreateCourseCommentRequestDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/courses/entity/Course.java" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/courses/entity/Course.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/courses/entity/CourseComment.java" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/courses/entity/CourseComment.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/courses/entity/User.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/courses/repository/CourseRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/courses/repository/CourseRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/courses/service/CourseService.java" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/courses/service/CourseService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/courses/service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/courses/service/UserService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/post/PostController.java" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/post/PostController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/post/dto/CreateActivityWithPostRequestDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/post/dto/CreateActivityWithPostRequestDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/post/dto/PostListResponseDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/post/dto/PostListResponseDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/post/entity/Post.java" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/post/entity/Post.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/post/repository/PostRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/post/repository/PostRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/post/service/PostService.java" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/post/service/PostService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cosmit/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/cosmit/src/main/resources/application.properties" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="Git.Settings">
-    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="GitHubPullRequestSearchHistory">{
   &quot;lastFilter&quot;: {
@@ -19,9 +209,12 @@
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;url&quot;: &quot;https://github.com/HyunJong00/CourseMeet.git&quot;,
-    &quot;accountId&quot;: &quot;9de3121f-73df-41dd-96df-acae8fbac48f&quot;
+    &quot;accountId&quot;: &quot;6d7181b3-bd9f-4a6b-9c98-11bce3b25af5&quot;
   }
 }</component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/cosmit/src/main/java/com/oru/cosmit/activity/service/ActivityLogService.java" root0="FORCE_HIGHLIGHTING" />
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 2
 }</component>
@@ -30,17 +223,33 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;MVP__0.1&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/Users/hyunjong/Desktop/jong/hikers/project2/CourseMeet/server&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "/Users/hyunjong/Desktop/jong/hikers/git commit/server",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.0",
+    "settings.editor.selected.configurable": "preferences.lookFeel",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-fdfe4dae3a2d-intellij.indexing.shared.core-IU-243.21565.193" />
+        <option value="bundled-js-predefined-d6986cc7102b-e768b9ed790e-JavaScript-IU-243.21565.193" />
+      </set>
+    </attachedChunks>
+  </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="애플리케이션 수준" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="디폴트 작업">
@@ -51,6 +260,11 @@
       <updated>1747821352600</updated>
       <workItem from="1747821353861" duration="32000" />
       <workItem from="1748779325098" duration="22000" />
+      <workItem from="1754137775187" duration="28000" />
+      <workItem from="1754642968369" duration="9000" />
+      <workItem from="1755482877378" duration="116000" />
+      <workItem from="1755482996850" duration="2887000" />
+      <workItem from="1755503132747" duration="40000" />
     </task>
     <servers />
   </component>
