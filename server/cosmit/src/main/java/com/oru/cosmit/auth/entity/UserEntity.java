@@ -2,8 +2,7 @@ package com.oru.cosmit.auth.entity;
 
 import com.oru.cosmit.auth.enums.Role;
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -11,6 +10,9 @@ import java.time.LocalDateTime;
 @Getter
 @Setter
 @Entity
+@NoArgsConstructor(access = AccessLevel.PUBLIC)
+@AllArgsConstructor(access = AccessLevel.PUBLIC)
+@Builder
 @Table(name = "users")
 public class UserEntity {
 
@@ -20,21 +22,7 @@ public class UserEntity {
 
     private String name;
 
-    @Column(name = "birth")
-    private LocalDate birth;
-
-    private Double height;
-
-    private Double weight;
-
-    private String gender;
-
-    private String nickname;
-
     private String email;
-
-    @Column(name = "phone_number")
-    private String phoneNumber;
 
     @Column(name = "agreed_terms_at")
     private LocalDateTime agreedTermsAt;
@@ -55,5 +43,4 @@ public class UserEntity {
     private Boolean isDeleted = false;
 
 
-    // Getter & Setter 생략 (Lombok 쓰신다면 @Getter @Setter 추가 가능)
 }

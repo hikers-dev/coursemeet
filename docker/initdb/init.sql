@@ -1,4 +1,6 @@
+-- PostGIS 확장 활성화
 CREATE EXTENSION IF NOT EXISTS postgis;
+CREATE EXTENSION IF NOT EXISTS postgis_topology;
 
 CREATE TABLE USERS (
     id SERIAL PRIMARY KEY,
@@ -15,7 +17,6 @@ CREATE TABLE USERS (
     agreed_marketing_at TIMESTAMP,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     );
-
 CREATE TABLE courses (
     id SERIAL PRIMARY KEY,
     user_id INTEGER REFERENCES USERS(id),
