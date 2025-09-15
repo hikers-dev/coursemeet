@@ -38,6 +38,7 @@ services:
     build:
       context: .
       dockerfile: docker/Dockerfile
+    image: coursemeet-backend:latest
     container_name: courseMeet-backend
     ports:
       - "8080:8080"
