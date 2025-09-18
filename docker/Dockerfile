@@ -1,4 +1,4 @@
-FROM openjdk:17-jdk
+FROM openjdk:21-jdk
 
 # 작업 디렉토리 설정
 WORKDIR /app
