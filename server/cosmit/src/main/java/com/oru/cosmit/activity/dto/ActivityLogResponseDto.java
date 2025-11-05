@@ -1,7 +1,6 @@
 package com.oru.cosmit.activity.dto;
 
 import com.oru.cosmit.activity.entity.ActivityLog;
-import com.oru.cosmit.common.geo.GeoJsonUtils;
 import lombok.Getter;
 
 import java.math.BigDecimal;
@@ -14,11 +13,14 @@ public class ActivityLogResponseDto {
     private String activityType;
     private LocalDateTime startedAt;
     private Integer duration;
-    private BigDecimal averageSpeed;
+    private BigDecimal pace;
     private BigDecimal distance;
     private Integer calorie;
-    private String routeGeoJson;
     private Integer altitude;
+    private Integer earnedPoints;
+    private String type;
+    private Long courseId;
+    private LocalDateTime createdAt;
 
     public static ActivityLogResponseDto from(ActivityLog entity) {
         ActivityLogResponseDto dto = new ActivityLogResponseDto();
@@ -26,11 +28,14 @@ public class ActivityLogResponseDto {
         dto.activityType = entity.getActivityType();
         dto.startedAt = entity.getStartedAt();
         dto.duration = entity.getDuration();
-        dto.averageSpeed = entity.getAverageSpeed();
+        dto.pace = entity.getPace();
         dto.distance = entity.getDistance();
         dto.calorie = entity.getCalorie();
-        dto.routeGeoJson = (entity.getRoute() != null) ? GeoJsonUtils.toGeoJson(entity.getRoute()) : null;
         dto.altitude = entity.getAltitude();
+        dto.earnedPoints = entity.getEarnedPoints();
+        dto.type = entity.getType();
+        dto.courseId = entity.getCourseId();
+        dto.createdAt = entity.getCreatedAt();
         return dto;
     }
 }

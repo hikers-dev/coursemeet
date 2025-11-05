@@ -29,8 +29,6 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-security'
     implementation 'org.springframework.boot:spring-boot-starter-oauth2-client'
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-    implementation 'org.springframework.boot:spring-boot-starter-validation'
-    implementation 'org.springframework.boot:spring-boot-starter-actuator'
 
     // Lombok
     compileOnly 'org.projectlombok:lombok'
@@ -46,16 +44,11 @@ dependencies {
     runtimeOnly 'org.postgresql:postgresql'
 
     // Spatial (Geometry)
-    implementation 'org.hibernate.orm:hibernate-spatial:6.6.13.Final'
+    implementation 'org.hibernate.orm:hibernate-spatial'
     implementation 'org.locationtech.jts:jts-core:1.18.2'
-    implementation 'org.locationtech.jts:jts-io:1.18.2'
-    implementation 'org.geolatte:geolatte-geom:1.8.2'
 
-    // OpenAPI Docs (Spring Boot 3.4.x 호환 버전으로 업그레이드)
-    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.7.0'
-
-    // Redis Cache
-    implementation 'org.springframework.boot:spring-boot-starter-data-redis'
+    // OpenAPI Docs
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.5.0'
 
     // Java Annotation API (for legacy compatibility)
     implementation 'javax.annotation:javax.annotation-api:1.3.2'
@@ -70,6 +63,5 @@ dependencies {
     // Test
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testImplementation 'org.springframework.security:spring-security-test'
-    testImplementation 'com.h2database:h2'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
