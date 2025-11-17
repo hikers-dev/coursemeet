@@ -19,6 +19,8 @@ export default function SignUp() {
   const insets = useSafeAreaInsets();
   const {setIsLogined} = useAppContext();
 
+  // TODO: 사용자가 회원가입 중 어플을 끈 경우 초기화시키기 (비정상적 재로그인)
+
   const handleKakaoLogin = async () => {
     console.log('카카오로 시작하기');
     // 카카오 로그인
@@ -31,28 +33,38 @@ export default function SignUp() {
       // 사용자 정보 가져오기
       const {nickname, email} = await getKakaoProfile();
       console.log('[SignUp] getKakaoProfile SUCCESS');
-      await setItemByString(STORAGE_KEYS.NICKNAME, nickname);
       await setItemByString(STORAGE_KEYS.EMAIL, email);
 
-      // 로그인 확인
+      // 로그인 진행, 에러 -> 회원가입
       try {
         const res = await postLogin(email);
+
         console.log('[SignUp] postLogin SUCCESS');
-        await setItemByString(STORAGE_KEYS.JWT, res.data.token);
-        // await setItemByString(STORAGE_KEYS.NICKNAME, loginRes.nickname);
-        // await setItemByString(STORAGE_KEYS.EMAIL, loginRes.email);
+        const response_data = res.data;
+        await setItemByString(
+          STORAGE_KEYS.JWT_ACCESS_TOKEN,
+          response_data.accessToken,
+        );
+        await setItemByString(
+          STORAGE_KEYS.JWT_REFRESH_TOKEN,
+          response_data.refreshToken,
+        );
+        await setItemByString(STORAGE_KEYS.NICKNAME, response_data.nickname);
+        await setItemByString(STORAGE_KEYS.EMAIL, response_data.email);
 
         // 홈으로 이동
         setIsLogined(true);
-      } catch (err) {
-        console.log('[SignUp] catch postLogin ERROR: ', err);
+      } catch (loginErr) {
+        console.log('[SignUp] catch postLogin ERROR: ', loginErr);
 
         // 회원가입 진행
-        if (err.status === 500) {
-          postKakaoLogin(email, nickname)
-            .then(() => {
-              console.log('[SignUp] postKakaoLogin SUCCESS');
-              navigation.navigate(SignUpScreen.CONTRACT);
+        if (loginErr.status === 404) {
+          postKakaoLogin(email)
+            .then(res => {
+              if (res.data.success) {
+                console.log('[SignUp] postKakaoLogin SUCCESS');
+                navigation.navigate(SignUpScreen.CONTRACT);
+              }
             })
             .catch(err => {
               console.log('[SignUp] catch postKakaoLogin ERROR: ', err);

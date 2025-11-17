@@ -13,7 +13,8 @@ export const {height: SCREEN_HEIGHT, width: SCREEN_WIDTH} =
 export const ANDROID_STATUS_BAR_HEIGHT = StatusBar.currentHeight;
 
 export const STORAGE_KEYS = {
-  JWT: 'jwt',
+  JWT_ACCESS_TOKEN: 'jwt_access_token',
+  JWT_REFRESH_TOKEN: 'jwt_refresh_token',
   KAKAO_ACCESS_TOKEN: 'kakao_access_token',
   KAKAO_REFRESH_TOKEN: 'kakao_refresh_token',
   NICKNAME: 'nickname',

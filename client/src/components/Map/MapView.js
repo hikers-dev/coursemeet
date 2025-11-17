@@ -106,7 +106,14 @@ export default function MapView() {
    */
   const onLayout = () => {
     getCourses()
-      .then(res => setCourses(res.data))
+      .then(res => {
+        const response_data = res.data;
+        if (response_data.success) {
+          setCourses(response_data.data);
+        } else {
+          console.log(`[${response_data.errorCode}] ${response_data.message}`);
+        }
+      })
       .catch(err => console.log(err));
   };
 

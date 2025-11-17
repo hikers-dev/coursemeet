@@ -1,7 +1,7 @@
 import {createContext, useState, useContext} from 'react';
 import {useNavigation} from '@react-navigation/native';
 
-import {delWithdraw} from '../api/DatabaseApiController';
+import {delWithdraw, postLogout} from '../api/DatabaseApiController';
 import {kakaoLogout, kakaoUnlink} from '../api/kakaoApi';
 import {ProfileScreen} from '../constants/ScreenNames';
 import {getItemByString, removeItem} from '../api/AsyncStorage';
@@ -28,7 +28,11 @@ export function ProfileProvider({children}) {
     console.log(`[ProfileContext] kakaoLogout SUCCESS: ${result}`);
 
     // 로컬 스토리지에서 jwt 삭제
-    await removeItem(STORAGE_KEYS.JWT);
+    const logoutResult = await postLogout(STORAGE_KEYS.JWT_ACCESS_TOKEN);
+    if (logoutResult.data.success) {
+      await removeItem(STORAGE_KEYS.JWT_ACCESS_TOKEN);
+      await removeItem(STORAGE_KEYS.JWT_REFRESH_TOKEN);
+    }
     // 로그인 상태 해제
     setIsLogined(false);
   };
@@ -38,12 +42,16 @@ export function ProfileProvider({children}) {
     console.log(`[ProfileContext] kakaoUnlink SUCCESS: ${kakaoUnlinkResult}`);
 
     // db 회원 탈퇴
-    const jwt = await getItemByString(STORAGE_KEYS.JWT);
-    const dbWithdrawResult = await delWithdraw(jwt);
+    const accessToken = await getItemByString(STORAGE_KEYS.JWT_ACCESS_TOKEN);
+    const dbWithdrawResult = await delWithdraw(accessToken);
     console.log(`[ProfileContext] dbWithdraw SUCCESS: ${dbWithdrawResult}`);
 
     // 로컬 스토리지에서 jwt 삭제
-    await removeItem(STORAGE_KEYS.JWT);
+    const withdrawResult = await delWithdraw(accessToken);
+    if (withdrawResult.data.success) {
+      await removeItem(STORAGE_KEYS.JWT_ACCESS_TOKEN);
+      await removeItem(STORAGE_KEYS.JWT_REFRESH_TOKEN);
+    }
     // 로그인 상태 해제
     setIsLogined(false);
   };

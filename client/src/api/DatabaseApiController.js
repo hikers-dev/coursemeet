@@ -1,25 +1,69 @@
 import axios from 'axios';
 
-const TOKEN_URL = 'https://course-meet.com';
+const TOKEN_URL = 'https://course-meet.com/api';
 
 const x_www_form_header = {'Content-Type': 'application/x-www-form-urlencoded'};
 const json_header = {'Content-Type': 'application/json'};
 
-// region 로그인 관련 api
+// region 토큰 관리 api
 
 /**
- * 이메일과 닉네임으로 카카오 로그인
- * * /api/auth/kakao
+ * 토큰 갱신
+ * 자동 로그인
+ *
+ * @param {string} refreshToken jwt
+ */
+export const updateToken = refreshToken => {
+  axios.post(`${TOKEN_URL}/auth/refresh`, {
+    refreshToken,
+  });
+};
+
+// endregion
+
+// region 카카오 로그인 api
+
+/**
+ * 이메일로 로그인
  *
  * @param {string} email 이메일
- * @param {string} nickname 닉네임
- * @returns {Promise<string>} "카카오 기본 정보 저장 완료. 추가 정보를 입력해주세요."
  */
-export const postKakaoLogin = (email, nickname) =>
+export const postLogin = email =>
   axios.post(
-    `${TOKEN_URL}/api/auth/kakao`,
+    `${TOKEN_URL}/auth/kakao/login`,
     {
       email,
+    },
+    {
+      headers: json_header,
+    },
+  );
+
+/**
+ * 1차 이메일 회원가입
+ *
+ * @param {string} email 이메일
+ */
+export const postKakaoLogin = email =>
+  axios.post(
+    `${TOKEN_URL}/auth/kakao`,
+    {
+      email,
+    },
+    {
+      headers: json_header,
+    },
+  );
+
+/**
+ * 닉네임 중복 확인
+ *
+ * @param {string} nickname 닉네임
+ */
+export const postNicknameDuplicate = nickname =>
+  axios.post(
+    `${TOKEN_URL}/auth/check-nickname`,
+    {
       nickname,
     },
     {
@@ -28,43 +72,38 @@ export const postKakaoLogin = (email, nickname) =>
   );
 
 /**
- * 카카오 로그인 후 추가 정보 입력
- * * /api/auth/kakao/signup
+ * 2차 추가정보 회원가입
  *
- * @param {string} name 이름
  * @param {string} email 이메일
- * @param {'male' | 'female'} [gender] 성별
+ * @param {string} name 이름
+ * @param {string} [phoneNumber] 전화번호
  * @param {string} [birth] 생년월일
+ * @param {number} [age] 나이
  * @param {number} [height] 키
  * @param {number} [weight] 체중
- * @param {Date} [agreedTermsAt] 이용약관 동의 시간
- * @param {Date} [agreedPrivacyAt] 개인정보 처리 동의 시간
- * @param {Date} [agreedMarketingAt] 마케팅 정보 동의 시간
- * @returns {Promise<{token: string, email: string, nickname: string}>} {token: jwt, email: 이메일, nickname: 닉네임}
+ * @param {'남성' | '여성'} [gender] 성별
  */
 export const postSignUp = (
-  name,
   email,
-  gender = 'male',
+  name,
+  phoneNumber = '010-0000-0000',
   birth = '1999-01-01',
+  age = 25,
   height = 175.0,
   weight = 70.2,
-  agreedTermsAt = new Date(),
-  agreedPrivacyAt = new Date(),
-  agreedMarketingAt = new Date(),
+  gender = '남성',
 ) =>
   axios.post(
-    `${TOKEN_URL}/api/auth/kakao/signup`,
+    `${TOKEN_URL}/auth/kakao/signup`,
     {
-      name,
       email,
-      gender,
+      name,
+      phoneNumber,
       birth,
+      age,
       height,
       weight,
-      agreedTermsAt,
-      agreedPrivacyAt,
-      agreedMarketingAt,
+      gender,
     },
     {
       headers: json_header,
@@ -72,33 +111,25 @@ export const postSignUp = (
   );
 
 /**
- * 이메일로 로그인
- * * /api/auth/kakao/login
- *
- * @param {string} email 이메일
- * @returns {Promise<{token: string, email: string, nickname: string}>} {token: jwt, email: 이메일, nickname: 닉네임}
- */
-export const postLogin = email =>
-  axios.post(
-    `${TOKEN_URL}/api/auth/kakao/login`,
-    {
-      email,
-    },
-    {
-      headers: json_header,
-    },
-  );
-
-/**
- * // NOTE: 작동하는지 모르겠음
- * 회원 탈퇴
- * * /api/auth/withdraw
+ * 로그아웃
  *
  * @param {string} jwt jwt
- * @returns {Promise<void>}
+ */
+export const postLogout = jwt =>
+  axios.post(`${TOKEN_URL}/auth/logout`, {
+    headers: {
+      Authorization: `Bearer ${jwt}`,
+      'Content-Type': 'application/json',
+    },
+  });
+
+/**
+ * 회원 탈퇴
+ *
+ * @param {string} jwt jwt
  */
 export const delWithdraw = jwt =>
-  axios.delete(`${TOKEN_URL}/api/auth/withdraw`, {
+  axios.delete(`${TOKEN_URL}/auth/withdraw`, {
     headers: {
       Authorization: `Bearer ${jwt}`,
       'Content-Type': 'application/json',

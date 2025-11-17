@@ -5,7 +5,7 @@ import {StatusBar} from 'react-native';
 
 import BottomTab from './navigators/BottomTab';
 import SignUpNavigator from './navigators/SignUpNavigator';
-import {getItemByString} from './api/AsyncStorage';
+import {getItemByString, setItemByString} from './api/AsyncStorage';
 import {STORAGE_KEYS} from './constants/Constants';
 
 const AppContext = createContext();
@@ -19,8 +19,8 @@ export default function App() {
   useEffect(() => {
     // 로그인 체크
     const checkLogined = async () => {
-      const token = await getItemByString(STORAGE_KEYS.JWT);
-      if (token) {
+      // const token = await getItemByString(STORAGE_KEYS.JWT_ACCESS_TOKEN);
+      if (false) {
         setIsLogined(true);
       }
     };

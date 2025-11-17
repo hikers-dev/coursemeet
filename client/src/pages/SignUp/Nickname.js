@@ -12,7 +12,10 @@ import Animated, {
 
 import {Text4Regular, Text5Medium, Text7Bold} from '../../components/FontText';
 import {getItemByString, setItemByString} from '../../api/AsyncStorage';
-import {postSignUp} from '../../api/DatabaseApiController';
+import {
+  postNicknameDuplicate,
+  postSignUp,
+} from '../../api/DatabaseApiController';
 import {STORAGE_KEYS} from '../../constants/Constants';
 import GlobalColor from '../../GlobalColor';
 import {useAppContext} from '../../App';
@@ -47,21 +50,36 @@ export default function Nickname() {
 
   // 다음 버튼 핸들러
   const handleContinue = async () => {
-    // TODO: nickname 중복 체크
-    console.log(`Nickname: [${nickName}] Duplicated 체크하기`);
-    if (false) {
+    // nickname 중복 체크
+    const nicknameRes = await postNicknameDuplicate(nickName);
+    if (!nicknameRes.data.success) {
+      console.log(nicknameRes.data.data.message);
       setIsDuplicated(true);
       return;
     }
 
-    // TODO: db api post하기
-    const name = await getItemByString(STORAGE_KEYS.NICKNAME);
+    // 회원가입 api post
+    await setItemByString(STORAGE_KEYS.NICKNAME, nickName);
     const email = await getItemByString(STORAGE_KEYS.EMAIL);
-    const res = await postSignUp(name, email);
-    console.log(`[Nickname] postSignUp SUCCESS`);
-    await setItemByString(STORAGE_KEYS.JWT, res.data.token);
+    await postSignUp(email, nickName)
+      .then(async res => {
+        console.log(`[Nickname] postSignUp SUCCESS`);
+        const signUpRes = res.data;
+        await setItemByString(
+          STORAGE_KEYS.JWT_ACCESS_TOKEN,
+          signUpRes.data.accessToken,
+        );
+        await setItemByString(
+          STORAGE_KEYS.JWT_REFRESH_TOKEN,
+          signUpRes.data.refreshToken,
+        );
+      })
+      .catch(error => {
+        console.log(`[Nickname] postSignUp ERROR: ${JSON.stringify(error)}`);
+        // TODO: 회원가입 실패 시 초기화, 첫 화면으로
+      });
 
-    // TODO: 홈으로 이동
+    // 홈으로 이동
     setIsLogined(true);
   };
 
