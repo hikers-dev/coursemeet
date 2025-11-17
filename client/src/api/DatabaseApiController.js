@@ -227,3 +227,19 @@ export const postCourseComment = (userId, courseId, content) =>
   );
 
 // endregion
+
+// region 운동 기록 관련 api
+
+export const postExerciseRecordSave = (userId, courseId, content, jwt) =>
+  axios.post(
+    `${TOKEN_URL}/api/exercises`,
+    {userId, courseId, content},
+    {
+      headers: {
+        Authorization: `Bearer ${jwt}`,
+        'Content-Type': 'application/json',
+      },
+    },
+  );
+
+// endregion
