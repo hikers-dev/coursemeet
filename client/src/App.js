@@ -3,25 +3,57 @@ import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import {SafeAreaProvider} from 'react-native-safe-area-context';
 import {StatusBar} from 'react-native';
 
+import {updateToken} from './api/DatabaseApiController';
 import BottomTab from './navigators/BottomTab';
 import SignUpNavigator from './navigators/SignUpNavigator';
-import {getItemByString, setItemByString} from './api/AsyncStorage';
+import {getItemByString, removeItem, setItemByString} from './api/AsyncStorage';
 import {STORAGE_KEYS} from './constants/Constants';
 
 const AppContext = createContext();
 
 export default function App() {
-  // 아마 jwt? 토큰으로 로그인 상태 api로 확인 후 로그인 여부 결정.
-  // 토큰은 로컬 스토리지에 저장하면 되나
-  // api문서대로라면 사용자 email로 로그인 여부 확인 가능
   const [isLogined, setIsLogined] = useState(false);
 
   useEffect(() => {
-    // 로그인 체크
+    // 로그인 체크, 토큰 갱신
     const checkLogined = async () => {
-      // const token = await getItemByString(STORAGE_KEYS.JWT_ACCESS_TOKEN);
-      if (false) {
+      // 기존의 리프레시 토큰 가져오기
+      const oldRefreshToken = await getItemByString(
+        STORAGE_KEYS.JWT_REFRESH_TOKEN,
+      );
+      console.log(`[checkLogined] oldRefreshToken: ${oldRefreshToken}`);
+
+      if (!oldRefreshToken) {
+        // 저장된 리프레시 토큰이 없으므로 로그인 상태를 false로 설정
+        console.log('[checkLogined] oldRefreshToken is null');
+        setIsLogined(false);
+        return;
+      }
+
+      try {
+        const res = await updateToken(oldRefreshToken);
+        const resData = res.data;
+        console.log(
+          `[checkLogined] response: ${resData.message}\n \
+          user: ${resData.data.nickname}\n \
+          accessToken: ${resData.data.accessToken}\n \
+          refreshToken: ${resData.data.refreshToken}`,
+        );
+        const accessToken = resData.data.accessToken;
+        const refreshToken = resData.data.refreshToken;
+        await setItemByString(STORAGE_KEYS.JWT_ACCESS_TOKEN, accessToken);
+        await setItemByString(STORAGE_KEYS.JWT_REFRESH_TOKEN, refreshToken);
+
+        // 로그인 상태를 true로 설정
         setIsLogined(true);
+      } catch (error) {
+        // 토큰 갱신 실패 -> 로그인 상태를 false로 설정
+        console.log(
+          `[checkLogined] catch error: ${JSON.stringify(error.response.data)}`,
+        );
+        await removeItem(STORAGE_KEYS.JWT_ACCESS_TOKEN);
+        await removeItem(STORAGE_KEYS.JWT_REFRESH_TOKEN);
+        setIsLogined(false);
       }
     };
 

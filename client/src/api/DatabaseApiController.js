@@ -13,11 +13,16 @@ const json_header = {'Content-Type': 'application/json'};
  *
  * @param {string} refreshToken jwt
  */
-export const updateToken = refreshToken => {
-  axios.post(`${TOKEN_URL}/auth/refresh`, {
-    refreshToken,
-  });
-};
+export const updateToken = refreshToken =>
+  axios.post(
+    `${TOKEN_URL}/auth/refresh`,
+    {
+      refreshToken,
+    },
+    {
+      headers: json_header,
+    },
+  );
 
 // endregion
 
