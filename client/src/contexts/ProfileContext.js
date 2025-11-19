@@ -24,36 +24,54 @@ export function ProfileProvider({children}) {
 
   const logout = async () => {
     // 카카오 로그아웃
-    const result = await kakaoLogout();
-    console.log(`[ProfileContext] kakaoLogout SUCCESS: ${result}`);
+    try {
+      const result = await kakaoLogout();
+      console.log(`[ProfileContext] kakaoLogout SUCCESS: ${result}`);
+    } catch (error) {
+      // NOTE: 카카오 로그아웃이 됐는데 어플 로그아웃이 안되는 버그때문에 일단 넣음
+      setIsLogined(false);
+      return;
+    }
 
-    // 로컬 스토리지에서 jwt 삭제
-    const logoutResult = await postLogout(STORAGE_KEYS.JWT_ACCESS_TOKEN);
-    if (logoutResult.data.success) {
+    try {
+      // db 로그아웃
+      const logoutResult = await postLogout();
+      console.log(
+        `[ProfileContext] postLogout SUCCESS: ${logoutResult.data.message}`,
+      );
+
+      // 로컬 스토리지에서 jwt 삭제
       await removeItem(STORAGE_KEYS.JWT_ACCESS_TOKEN);
       await removeItem(STORAGE_KEYS.JWT_REFRESH_TOKEN);
+
+      // 로그인 상태 해제
+      setIsLogined(false);
+    } catch (e) {
+      console.log(`[ProfileContext] postLogout ERROR: ${e}`);
     }
-    // 로그인 상태 해제
-    setIsLogined(false);
   };
+
   const withdraw = async () => {
     // 카카오 계정 연결끊기
     const kakaoUnlinkResult = await kakaoUnlink();
     console.log(`[ProfileContext] kakaoUnlink SUCCESS: ${kakaoUnlinkResult}`);
 
-    // db 회원 탈퇴
-    const accessToken = await getItemByString(STORAGE_KEYS.JWT_ACCESS_TOKEN);
-    const dbWithdrawResult = await delWithdraw(accessToken);
-    console.log(`[ProfileContext] dbWithdraw SUCCESS: ${dbWithdrawResult}`);
+    try {
+      // db 회원 탈퇴
+      const dbWithdrawResult = await delWithdraw();
+      console.log(
+        `[ProfileContext] dbWithdraw SUCCESS: ${dbWithdrawResult.data.message}`,
+      );
 
-    // 로컬 스토리지에서 jwt 삭제
-    const withdrawResult = await delWithdraw(accessToken);
-    if (withdrawResult.data.success) {
+      // 로컬 스토리지에서 jwt 삭제
       await removeItem(STORAGE_KEYS.JWT_ACCESS_TOKEN);
       await removeItem(STORAGE_KEYS.JWT_REFRESH_TOKEN);
+
+      // 로그인 상태 해제
+      setIsLogined(false);
+    } catch (e) {
+      console.log(`[ProfileContext] dbWithdraw ERROR: ${e}`);
     }
-    // 로그인 상태 해제
-    setIsLogined(false);
   };
   const viewTerms = () => {
     console.log('이용약관 확인');

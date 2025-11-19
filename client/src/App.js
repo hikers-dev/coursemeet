@@ -8,6 +8,7 @@ import BottomTab from './navigators/BottomTab';
 import SignUpNavigator from './navigators/SignUpNavigator';
 import {getItemByString, removeItem, setItemByString} from './api/AsyncStorage';
 import {STORAGE_KEYS} from './constants/Constants';
+import {tokenStore} from './auth/tokenStore';
 
 const AppContext = createContext();
 
@@ -23,14 +24,15 @@ export default function App() {
       );
       console.log(`[checkLogined] oldRefreshToken: ${oldRefreshToken}`);
 
+      // 저장된 리프레시 토큰이 없다면 로그인 상태를 false로 설정
       if (!oldRefreshToken) {
-        // 저장된 리프레시 토큰이 없으므로 로그인 상태를 false로 설정
         console.log('[checkLogined] oldRefreshToken is null');
         setIsLogined(false);
         return;
       }
 
       try {
+        // 토큰 갱신
         const res = await updateToken(oldRefreshToken);
         const resData = res.data;
         console.log(
@@ -43,6 +45,8 @@ export default function App() {
         const refreshToken = resData.data.refreshToken;
         await setItemByString(STORAGE_KEYS.JWT_ACCESS_TOKEN, accessToken);
         await setItemByString(STORAGE_KEYS.JWT_REFRESH_TOKEN, refreshToken);
+        // NOTE: 이러면 굳이 엑세스토큰을 AsyncStorage에 저장할 필요가 없지않나?
+        tokenStore.setTokens({accessToken, refreshToken});
 
         // 로그인 상태를 true로 설정
         setIsLogined(true);

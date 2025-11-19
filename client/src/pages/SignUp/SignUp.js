@@ -38,9 +38,13 @@ export default function SignUp() {
       // 로그인 진행, 에러 -> 회원가입
       try {
         const res = await postLogin(email);
+        const response_data = res.data.data;
+        console.log(`[SignUp] postLogin SUCCESS: \n \
+          { \n \
+            user: ${response_data.nickname} \n \
+            email: ${response_data.email} \n \
+          }`);
 
-        console.log('[SignUp] postLogin SUCCESS');
-        const response_data = res.data;
         await setItemByString(
           STORAGE_KEYS.JWT_ACCESS_TOKEN,
           response_data.accessToken,
@@ -50,7 +54,9 @@ export default function SignUp() {
           response_data.refreshToken,
         );
         await setItemByString(STORAGE_KEYS.NICKNAME, response_data.nickname);
-        await setItemByString(STORAGE_KEYS.EMAIL, response_data.email);
+        // await setItemByString(STORAGE_KEYS.EMAIL, response_data.email);
+        // NOTE: response_data.email이 null이어서 email로 저장
+        await setItemByString(STORAGE_KEYS.EMAIL, email);
 
         // 홈으로 이동
         setIsLogined(true);

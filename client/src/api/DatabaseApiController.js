@@ -1,9 +1,15 @@
 import axios from 'axios';
 
+import {tokenStore} from '../auth/tokenStore';
+
 const TOKEN_URL = 'https://course-meet.com/api';
 
 const x_www_form_header = {'Content-Type': 'application/x-www-form-urlencoded'};
 const json_header = {'Content-Type': 'application/json'};
+const jwt_header = () => ({
+  Authorization: `Bearer ${tokenStore.accessToken}`,
+  'Content-Type': 'application/json',
+});
 
 // region 토큰 관리 api
 
@@ -117,28 +123,22 @@ export const postSignUp = (
 
 /**
  * 로그아웃
- *
- * @param {string} jwt jwt
  */
-export const postLogout = jwt =>
-  axios.post(`${TOKEN_URL}/auth/logout`, {
-    headers: {
-      Authorization: `Bearer ${jwt}`,
-      'Content-Type': 'application/json',
+export const postLogout = () =>
+  axios.post(
+    `${TOKEN_URL}/auth/logout`,
+    {},
+    {
+      headers: jwt_header(),
     },
-  });
+  );
 
 /**
  * 회원 탈퇴
- *
- * @param {string} jwt jwt
  */
-export const delWithdraw = jwt =>
+export const delWithdraw = () =>
   axios.delete(`${TOKEN_URL}/auth/withdraw`, {
-    headers: {
-      Authorization: `Bearer ${jwt}`,
-      'Content-Type': 'application/json',
-    },
+    headers: jwt_header(),
   });
 
 // endregion
@@ -235,15 +235,12 @@ export const postCourseComment = (userId, courseId, content) =>
 
 // region 운동 기록 관련 api
 
-export const postExerciseRecordSave = (userId, courseId, content, jwt) =>
+export const postExerciseRecordSave = (userId, courseId, content) =>
   axios.post(
     `${TOKEN_URL}/api/exercises`,
     {userId, courseId, content},
     {
-      headers: {
-        Authorization: `Bearer ${jwt}`,
-        'Content-Type': 'application/json',
-      },
+      headers: jwt_header(),
     },
   );
 
