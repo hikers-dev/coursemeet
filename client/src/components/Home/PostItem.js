@@ -34,7 +34,17 @@ export default function PostItem({nickname, date, title, contents = false}) {
     <Container onPress={handlePostPress}>
       <Header>
         <View style={{flexDirection: 'row', alignItems: 'center', gap: 10}}>
-          <ProfileImage />
+          <View // NOTE: 프로필 이미지 임시
+            style={{
+              width: 40,
+              height: 40,
+              borderRadius: 20,
+              backgroundColor: GlobalColor.GrayScale[20],
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}>
+            <Icons.SingleUserIcon size={36} color={GlobalColor.GrayScale[50]} />
+          </View>
           <View>
             <Nickname>{nickname}</Nickname>
             <Date>{date}</Date>
