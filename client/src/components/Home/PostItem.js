@@ -12,7 +12,7 @@ import MapImage from '../MapImage';
 // TODO: 좋아요, 댓글 갯수 api
 
 export default function PostItem({nickname, date, title, contents = false}) {
-  const [isGreat, setIsGreat] = useState(false);
+  // const [isGreat, setIsGreat] = useState(false);
   const navigation = useNavigation();
 
   const handleGreatPress = () => {
@@ -56,10 +56,10 @@ export default function PostItem({nickname, date, title, contents = false}) {
       </ImageContent>
 
       <Footer>
-        <FooterItem onPress={handleGreatPress}>
+        {/* <FooterItem onPress={handleGreatPress}>
           <Icons.PostGreatIcon fill={isGreat} color={GlobalColor.Orange[2]} />
           <FooterText>2</FooterText>
-        </FooterItem>
+        </FooterItem> */}
         <FooterItem onPress={handleCommentPress}>
           <Icons.PostCommentIcon />
           <FooterText>2</FooterText>
@@ -79,7 +79,7 @@ const Header = styled.View`
   margin-bottom: 24px;
 `;
 
-// 임시
+// FIXME: 임시
 const ProfileImage = styled.View`
   width: 40px;
   height: 40px;
