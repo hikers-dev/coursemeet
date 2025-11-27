@@ -10,6 +10,7 @@ export function ExercisingProvider({children}) {
   const cameraRef = useRef(null);
   const modeSelectRef = useRef(null);
   const [userLocation, setUserLocation] = useState([]);
+  // 운동 분류 0: 산책, 1: 달리기
   const [exerciseModeIdx, setExerciseModeIdx] = useState(-1);
 
   const {duration, setDuration, startTimer, stopTimer, pauseTimer} = useTimer();

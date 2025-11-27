@@ -16,6 +16,16 @@ export default function App() {
   const [isLogined, setIsLogined] = useState(false);
 
   useEffect(() => {
+    // 카카오 접속 안될때, 토큰 임의 삽입용 함수
+    const setRT = async () => {
+      await setItemByString(
+        STORAGE_KEYS.JWT_REFRESH_TOKEN,
+        // 임시 리프레시 토큰(db에 있는거로)
+        '358e90c8-3b4b-4b84-b69d-2715ae2862c9',
+      );
+      setIsLogined(true);
+    };
+
     // 로그인 체크, 토큰 갱신
     const checkLogined = async () => {
       // 기존의 리프레시 토큰 가져오기
@@ -61,8 +71,9 @@ export default function App() {
       }
     };
 
+    // 토큰 임의 삽입
+    // setRT(); --> 1회 사용 후 주석 처리
     checkLogined();
-    // setIsLogined(true); // 임시로 로그인 상태로 설정
   }, []);
 
   const Wrapper = ({children}) => (

@@ -15,6 +15,7 @@ import MapImage from '../../components/MapImage';
 
 export default function ResultPage() {
   const {setExerciseModeIdx, modeSelectRef} = useExercisingContext();
+  // TODO: 실제 좌표 데이터로 교체 필요
   const geometry = {
     type: 'LineString',
     coordinates: [

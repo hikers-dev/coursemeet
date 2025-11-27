@@ -1,12 +1,30 @@
 import styled from 'styled-components/native';
 
+import {
+  postActivitiySave,
+  postActivitiyWithPost,
+} from '../../../api/DatabaseApiController';
 import {useExercisingContext} from '../../../contexts/ExercisingContext';
 import {Text6SemiBold, Text7Bold} from '../../FontText';
 import GlobalColor from '../../../GlobalColor';
+import {ToLineString} from '../../../utils/ToLineString';
+import {useNavigation} from '@react-navigation/native';
+import {ExercisingScreen} from '../../../constants/ScreenNames';
 
 export default function ButtonsContainer() {
-  const {title, content, setDuration, resetTrackingData, setPace} =
-    useExercisingContext();
+  const navigation = useNavigation();
+  const {
+    title,
+    content,
+    setDuration,
+    resetTrackingData,
+    setPace,
+    duration,
+    routes,
+    metrics,
+    exerciseModeIdx,
+    pace,
+  } = useExercisingContext();
 
   const CancelButton = ({onPress, style, children}) => {
     const Button = styled.Pressable`
@@ -55,6 +73,7 @@ export default function ButtonsContainer() {
 
   return (
     <ButtonContainer>
+      {/* 취소 버튼 */}
       <CancelButton
         onPress={() => {
           console.log('취소');
@@ -64,12 +83,49 @@ export default function ButtonsContainer() {
         }}>
         취소
       </CancelButton>
+
+      {/* 운동 기록 저장 버튼 */}
+      {/* TODO: 제목, 내용이 비어있을 때 기록 저장버튼 비활성화 필요 */}
+
       <ConfirmButton
-        onPress={() => {
-          console.log('완료');
-          setDuration(0);
-          resetTrackingData();
-          setPace(0);
+        onPress={async () => {
+          try {
+            const time = new Date();
+            // 게시글 저장 없이 운동 기록만 저장
+
+            // await postActivitiySave(
+            //   exerciseModeIdx === 0 ? 'WALKING' : 'RUNNING',
+            //   time.toISOString(),
+            //   duration,
+            //   //TODO: 평균 속도 null로 저장됨 수정 필요 or PACE로 저장해도 됨
+            //   (metrics.distance * 1000) / metrics.duration, // 평균 속도 = 거리 / 시간
+            //   metrics.distance,
+            //   metrics.calories,
+            //   metrics.elevation * 10, // TODO: 기본 m에서 소수점 저장 안되는 듯. *10 으로 저장
+            //   ToLineString(routes),
+            // );
+
+            // 운동기록 저장과 동시에 게시글 작성
+            await postActivitiyWithPost(
+              title,
+              content,
+              exerciseModeIdx === 0 ? 'WALKING' : 'RUNNING',
+              time.toISOString(),
+              duration,
+              (metrics.distance * 1000) / metrics.duration, // 평균 속도 = 거리 / 시간
+              metrics.distance,
+              metrics.calories,
+              ToLineString(routes), // 운동기록 저장과 순서 바뀜
+              metrics.elevation * 10, // TODO: 기본 m에서 소수점 저장 안되는 듯. *10 으로 저장
+            );
+          } catch (error) {
+            console.error('운동 기록 저장 실패:', error);
+          } finally {
+            setDuration(0);
+            resetTrackingData();
+            setPace(0);
+            navigation.navigate(ExercisingScreen.READY);
+          }
         }}
         style={{
           backgroundColor:

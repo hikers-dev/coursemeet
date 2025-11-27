@@ -234,14 +234,106 @@ export const postCourseComment = (userId, courseId, content) =>
 // endregion
 
 // region 운동 기록 관련 api
-
-export const postExerciseRecordSave = (userId, courseId, content) =>
+/**
+ * 운동 기록 저장
+ *
+ * @param {string} activityType 운동 타입
+ * @param {string} startAt 운동 시작 시간(사실 종료시간임)
+ * @param {number} duration 운동 시간(초)
+ * @param {number} averageSpeed 평균 속도
+ * @param {number} distance 거리
+ * @param {number} calorie 칼로리
+ * @param {number} altitude 고도
+ * @param {string} routeGeoJson 운동 경로 GeoJson
+ */
+export const postActivitiySave = (
+  activityType,
+  time,
+  duration,
+  averageSpeed,
+  distance,
+  calorie,
+  altitude,
+  routeGeoJson,
+) =>
   axios.post(
-    `${TOKEN_URL}/api/exercises`,
-    {userId, courseId, content},
+    `${TOKEN_URL}/activities`,
+    {
+      activityType: activityType,
+      startedAt: time,
+      duration: duration,
+      averageSpeed: averageSpeed,
+      distance: distance,
+      calorie: calorie,
+      altitude: altitude,
+      routeGeoJson: routeGeoJson,
+    },
     {
       headers: jwt_header(),
     },
   );
 
+/**
+ *
+ * @param {number} userId
+ * @param {number} activityId
+ */
+export const getActivityByUserIdAndActivityId = (userId, activityId) =>
+  axios.get(`${TOKEN_URL}/activities/user/${userId}/activity/${activityId}`, {
+    headers: jwt_header(),
+  });
+
+export const getActivityWeeklyReport = () =>
+  axios.get(`${TOKEN_URL}/activities/weekly-report`, {
+    headers: jwt_header(),
+  });
+
+// endregion
+
+// region 게시글 관련 api
+export const postActivitiyWithPost = (
+  title,
+  content,
+  activityType,
+  time,
+  duration,
+  averageSpeed,
+  distance,
+  calorie,
+  routeGeoJson,
+  altitude,
+) =>
+  axios.post(
+    `${TOKEN_URL}/posts/with-activityPost`,
+    {
+      title,
+      content,
+      activityType,
+      startedAt: time,
+      duration,
+      averageSpeed,
+      distance,
+      calorie,
+      routeWKT: routeGeoJson,
+      altitude,
+    },
+    {
+      headers: jwt_header(),
+    },
+  );
+
+export const getPosts = page =>
+  page
+    ? axios.get(`${TOKEN_URL}/posts`, {
+        params: {page},
+        headers: x_www_form_header,
+      })
+    : axios.get(`${TOKEN_URL}/posts`, {
+        headers: x_www_form_header,
+      });
+
+export const getPostByUserId = userId =>
+  axios.get(`${TOKEN_URL}/posts/user/${userId}`, {
+    headers: jwt_header(),
+  });
 // endregion
