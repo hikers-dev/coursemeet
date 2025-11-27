@@ -5,7 +5,7 @@ import {Text4Regular, Text5Medium, Text7Bold} from '../../components/FontText';
 import {ModeSelectModal, Title} from '../../components/ReusableComponents';
 import {useExercisingContext} from '../../contexts/ExercisingContext';
 import GlobalColor from '../../GlobalColor';
-import Icons from '../../assets/svg';
+import Icons from '../../../assets/svg';
 
 import TitleInput from '../../components/Exercising/ResultPage/TitleInput';
 import ContentInput from '../../components/Exercising/ResultPage/ContentInput';

@@ -19,7 +19,7 @@ import {
 import {STORAGE_KEYS} from '../../constants/Constants';
 import GlobalColor from '../../GlobalColor';
 import {useAppContext} from '../../App';
-import Icons from '../../assets/svg';
+import Icons from '../../../assets/svg';
 
 export default function Nickname() {
   const insets = useSafeAreaInsets();

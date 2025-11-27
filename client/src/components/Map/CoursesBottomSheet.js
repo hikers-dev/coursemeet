@@ -19,7 +19,7 @@ import {getItemByString} from '../../api/AsyncStorage';
 import {useMapContext} from '../../contexts/MapContext';
 import GlobalColor from '../../GlobalColor';
 import {Text7Bold} from '../FontText';
-import Icons from '../../assets/svg';
+import Icons from '../../../assets/svg';
 
 import CourseCard from './CourseCard';
 

@@ -7,7 +7,7 @@ import {BottomTabs} from '../../constants/ScreenNames';
 import GlobalColor from '../../GlobalColor';
 import {Title} from '../ReusableComponents';
 import {Text7Bold} from '../FontText';
-import Icons from '../../assets/svg';
+import Icons from '../../../assets/svg';
 import Animated, {
   interpolate,
   useAnimatedStyle,
@@ -54,7 +54,7 @@ export default function HomeTitle() {
   const titleComponent = (
     <>
       <Image
-        source={require('../../assets/images/RunningIcon.png')}
+        source={require('@assets/images/RunningIcon.png')}
         style={{width: 36, height: 36}}
       />
       <Pressable

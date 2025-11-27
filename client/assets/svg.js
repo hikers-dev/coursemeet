@@ -9,7 +9,7 @@ import Svg, {
   Circle,
 } from 'react-native-svg';
 
-import GlobalColor from '../GlobalColor';
+import GlobalColor from '../src/GlobalColor';
 
 const Icons = {
   KakaoIcon: props => (

@@ -5,7 +5,7 @@ import {useMapContext} from '../../contexts/MapContext';
 import {getMode} from '../ReusableComponents';
 import GlobalColor from '../../GlobalColor';
 import {Text4Regular} from '../FontText';
-import Icons from '../../assets/svg';
+import Icons from '../../../assets/svg';
 
 // TODO: ALL 아이콘 높이가 달라서 형태가 바뀌는거 수정
 

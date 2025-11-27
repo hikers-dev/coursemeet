@@ -2,7 +2,7 @@ import {Pressable} from 'react-native';
 
 import {useExercisingContext} from '../../contexts/ExercisingContext';
 import GlobalColor from '../../GlobalColor';
-import Icons from '../../assets/svg';
+import Icons from '../../../assets/svg';
 
 export const ExcercisingStartButton = () => {
   const {modeSelectRef} = useExercisingContext();

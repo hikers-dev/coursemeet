@@ -1,7 +1,7 @@
 import React from 'react';
 import styled from 'styled-components/native';
 import {Pressable} from 'react-native';
-import Icons from '../../assets/svg';
+import Icons from '../../../assets/svg';
 
 export default function SettingSection({title, items}) {
   return (

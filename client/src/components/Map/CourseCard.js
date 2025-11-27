@@ -3,7 +3,7 @@ import {useNavigation} from '@react-navigation/native';
 
 import {Text6SemiBold, Text4Regular} from '../FontText';
 import GlobalColor from '../../GlobalColor';
-import Icons from '../../assets/svg';
+import Icons from '../../../assets/svg';
 import {MapScreen} from '../../constants/ScreenNames';
 import MapImage from '../MapImage';
 

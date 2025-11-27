@@ -6,7 +6,7 @@ import styled from 'styled-components/native';
 import {Text5Medium, Text6SemiBold} from '../FontText';
 import {HomeScreen} from '../../constants/ScreenNames';
 import GlobalColor from '../../GlobalColor';
-import Icons from '../../assets/svg';
+import Icons from '../../../assets/svg';
 
 import MapImage from '../MapImage';
 // TODO: 좋아요, 댓글 갯수 api

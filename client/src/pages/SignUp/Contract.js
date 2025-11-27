@@ -6,7 +6,7 @@ import styled from 'styled-components/native';
 
 import {Text5Medium, Text6SemiBold, Text7Bold} from '../../components/FontText';
 import GlobalColor from '../../GlobalColor';
-import Icons from '../../assets/svg';
+import Icons from '../../../assets/svg';
 import {SignUpScreen} from '../../constants/ScreenNames';
 
 export default function Contract() {
