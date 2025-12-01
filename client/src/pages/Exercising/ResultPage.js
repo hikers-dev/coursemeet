@@ -1,5 +1,6 @@
 import {Pressable, ScrollView, View} from 'react-native';
 import styled from 'styled-components/native';
+import {useEffect} from 'react';
 
 import {Text4Regular, Text5Medium, Text7Bold} from '../../components/FontText';
 import {ModeSelectModal, Title} from '../../components/ReusableComponents';
@@ -12,20 +13,21 @@ import ContentInput from '../../components/Exercising/ResultPage/ContentInput';
 import ValuesContainer from '../../components/Exercising/ResultPage/ValuesContainer';
 import ButtonsContainer from '../../components/Exercising/ResultPage/ButtonsContainer';
 import MapImage from '../../components/MapImage';
+import {ToArray} from '@src/utils/ToArray';
 
 export default function ResultPage() {
-  const {setExerciseModeIdx, modeSelectRef} = useExercisingContext();
-  // TODO: 실제 좌표 데이터로 교체 필요
+  const {setExerciseModeIdx, modeSelectRef, routes} = useExercisingContext();
+
+  const consoleRoute = () => {
+    useEffect(() => {
+      console.log('realGeometry: ', realGeometry);
+    }, []);
+  };
+
+  const realGeometry = ToArray(routes);
   const geometry = {
     type: 'LineString',
-    coordinates: [
-      [126.9784, 37.5665],
-      [126.9785, 37.5666],
-      [126.9786, 37.5667],
-      [126.9787, 37.5668],
-      [126.9788, 37.5669],
-      [126.9789, 37.567],
-    ],
+    coordinates: realGeometry,
   };
 
   const formatedTimeText = () => {

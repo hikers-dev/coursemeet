@@ -90,8 +90,6 @@ export default function MapImage({
               bounds: {
                 ne: bounds.ne,
                 sw: bounds.sw,
-              },
-              padding: {
                 paddingTop: 60,
                 paddingRight: 20,
                 paddingLeft: 20,
