@@ -80,6 +80,7 @@ export default function ButtonsContainer() {
           setDuration(0);
           resetTrackingData();
           setPace(0);
+          navigation.navigate(ExercisingScreen.READY);
         }}>
         취소
       </CancelButton>
@@ -110,7 +111,7 @@ export default function ButtonsContainer() {
               title,
               content,
               exerciseModeIdx === 0 ? 'WALKING' : 'RUNNING',
-              time.toISOString(),
+              new Date(time.getTime() - duration * 1000).toISOString(),
               duration,
               (metrics.distance * 1000) / metrics.duration, // 평균 속도 = 거리 / 시간
               metrics.distance,
