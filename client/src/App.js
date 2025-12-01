@@ -1,6 +1,7 @@
 import React, {createContext, useContext, useEffect, useState} from 'react';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import {SafeAreaProvider} from 'react-native-safe-area-context';
+import BootSplash from 'react-native-bootsplash';
 import {StatusBar} from 'react-native';
 
 import {updateToken} from './api/DatabaseApiController';
@@ -71,9 +72,17 @@ export default function App() {
       }
     };
 
-    // 토큰 임의 삽입
-    // setRT(); --> 1회 사용 후 주석 처리
-    checkLogined();
+    const init = async () => {
+      await checkLogined();
+      // 토큰 임의 삽입
+      // setRT(); --> 1회 사용 후 주석 처리
+    };
+
+    init().finally(() => {
+      setTimeout(() => {
+        BootSplash.hide({fade: true});
+      }, 500);
+    });
   }, []);
 
   const Wrapper = ({children}) => (

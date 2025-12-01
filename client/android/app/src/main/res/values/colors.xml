@@ -3,4 +3,5 @@
   <integer-array name="androidcolors">
     <item>@color/blue</item>
   </integer-array>
+  <color name="bootsplash_background">#ffffff</color>
 </resources>

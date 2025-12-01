@@ -12,7 +12,7 @@ import {STORAGE_KEYS} from '../../constants/Constants';
 import {Text7Bold} from '../../components/FontText';
 import GlobalColor from '../../GlobalColor';
 import {useAppContext} from '../../App';
-import Icons from '../../assets/svg';
+import Icons from '@assets/svg';
 
 export default function SignUp() {
   const navigation = useNavigation();
@@ -103,9 +103,7 @@ export default function SignUp() {
         */}
       </ButtonsContainer>
 
-      <BackgroundImage
-        source={require('../../assets/images/SignUpImage.png')}
-      />
+      <BackgroundImage source={require('@assets/images/SignUpImage.png')} />
     </Container>
   );
 }

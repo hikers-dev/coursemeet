@@ -5,7 +5,7 @@ import {BOTTOM_TAB_HEIGHT} from '../constants/Constants';
 import {BottomTabs} from '../constants/ScreenNames';
 import {Host} from 'react-native-portalize';
 import GlobalColor from '../GlobalColor';
-import Icons from '../assets/svg';
+import Icons from '../../assets/svg';
 
 import HomeNavigator from './HomeNavigator';
 import MapNavigator from './MapNavigator';

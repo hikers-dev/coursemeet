@@ -5,7 +5,7 @@ import styled from 'styled-components/native';
 
 import {Text7Bold} from '../../../components/FontText';
 import GlobalColor from '../../../GlobalColor';
-import Icons from '../../../assets/svg';
+import Icons from '../../../../assets/svg';
 
 export default function Template({title, content}) {
   const navigation = useNavigation();

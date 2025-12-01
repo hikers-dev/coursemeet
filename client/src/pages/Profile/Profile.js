@@ -6,7 +6,7 @@ import {ProfileScreen} from '../../constants/ScreenNames';
 import UserInformation from '../../components/Profile/UserInformation';
 import {Title} from '../../components/ReusableComponents';
 import GlobalColor from '../../GlobalColor';
-import Icons from '../../assets/svg';
+import Icons from '../../../assets/svg';
 
 import Histories from '../../components/Profile/Histories';
 

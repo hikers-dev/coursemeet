@@ -6,13 +6,13 @@ import styled from 'styled-components/native';
 import {Text5Medium, Text6SemiBold} from '../FontText';
 import {HomeScreen} from '../../constants/ScreenNames';
 import GlobalColor from '../../GlobalColor';
-import Icons from '../../assets/svg';
+import Icons from '../../../assets/svg';
 
 import MapImage from '../MapImage';
 // TODO: 좋아요, 댓글 갯수 api
 
 export default function PostItem({nickname, date, title, contents = false}) {
-  const [isGreat, setIsGreat] = useState(false);
+  // const [isGreat, setIsGreat] = useState(false);
   const navigation = useNavigation();
 
   const handleGreatPress = () => {
@@ -34,7 +34,17 @@ export default function PostItem({nickname, date, title, contents = false}) {
     <Container onPress={handlePostPress}>
       <Header>
         <View style={{flexDirection: 'row', alignItems: 'center', gap: 10}}>
-          <ProfileImage />
+          <View // NOTE: 프로필 이미지 임시
+            style={{
+              width: 40,
+              height: 40,
+              borderRadius: 20,
+              backgroundColor: GlobalColor.GrayScale[20],
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}>
+            <Icons.SingleUserIcon size={36} color={GlobalColor.GrayScale[50]} />
+          </View>
           <View>
             <Nickname>{nickname}</Nickname>
             <Date>{date}</Date>
@@ -56,10 +66,10 @@ export default function PostItem({nickname, date, title, contents = false}) {
       </ImageContent>
 
       <Footer>
-        <FooterItem onPress={handleGreatPress}>
+        {/* <FooterItem onPress={handleGreatPress}>
           <Icons.PostGreatIcon fill={isGreat} color={GlobalColor.Orange[2]} />
           <FooterText>2</FooterText>
-        </FooterItem>
+        </FooterItem> */}
         <FooterItem onPress={handleCommentPress}>
           <Icons.PostCommentIcon />
           <FooterText>2</FooterText>
@@ -79,7 +89,7 @@ const Header = styled.View`
   margin-bottom: 24px;
 `;
 
-// 임시
+// FIXME: 임시
 const ProfileImage = styled.View`
   width: 40px;
   height: 40px;

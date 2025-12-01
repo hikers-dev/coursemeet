@@ -86,7 +86,7 @@ export default function DefaultViewPage() {
           <InfoText>소요 시간</InfoText>
         </TotalTimeContainer>
         <Image
-          source={require('../../../assets/images/RunningIcon.png')}
+          source={require('@assets/images/RunningIcon.png')}
           style={{width: 125, height: 152}}
         />
       </CenterContainer>

@@ -7,7 +7,7 @@ import Animated from 'react-native-reanimated';
 import {useExercisingContext} from '../../../contexts/ExercisingContext';
 import useConfirmModal from '../../../hooks/useConfirmModal';
 import GlobalColor from '../../../GlobalColor';
-import Icons from '../../../assets/svg';
+import Icons from '../../../../assets/svg';
 
 export default function ExerciseButtons() {
   const {

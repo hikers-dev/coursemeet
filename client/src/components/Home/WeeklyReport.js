@@ -2,7 +2,7 @@ import styled from 'styled-components/native';
 import {Text4Regular, Text6SemiBold} from '../FontText';
 import GlobalColor from '../../GlobalColor';
 import {View} from 'react-native';
-import Icons from '../../assets/svg';
+import Icons from '../../../assets/svg';
 
 export default function WeeklyReport() {
   const ChangedBox = ({value}) => {

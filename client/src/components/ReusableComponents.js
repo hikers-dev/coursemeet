@@ -18,7 +18,7 @@ import Animated, {
 
 import {Text5Medium, Text6SemiBold, Text7Bold} from './FontText';
 import GlobalColor from '../GlobalColor';
-import Icons from '../assets/svg';
+import Icons from '../../assets/svg';
 
 /**
  * 코스 타입에 따른 배지 생성
