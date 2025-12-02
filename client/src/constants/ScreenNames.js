@@ -37,4 +37,5 @@ export const ProfileScreen = {
   SETTING: 'Setting',
   TERMS_OF_SERVICE: 'TermsOfService',
   PRIVACY_POLICY: 'PrivacyPolicy',
+  PROFILE_OTHER: 'ProfileOther',
 };
