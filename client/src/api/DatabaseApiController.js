@@ -10,6 +10,13 @@ const jwt_header = () => ({
   Authorization: `Bearer ${tokenStore.accessToken}`,
   'Content-Type': 'application/json',
 });
+// region 회원 관리 api
+export const getUserById = id =>
+  axios.get(`${TOKEN_URL}/users/${id}`, {
+    headers: jwt_header(),
+  });
+
+// endregion
 
 // region 토큰 관리 api
 
@@ -164,11 +171,11 @@ export const delWithdraw = () =>
  */
 export const getCourses = type =>
   type
-    ? axios.get(`${TOKEN_URL}/api/courses`, {
+    ? axios.get(`${TOKEN_URL}/courses`, {
         params: {type},
         headers: x_www_form_header,
       })
-    : axios.get(`${TOKEN_URL}/api/courses`, {
+    : axios.get(`${TOKEN_URL}/courses`, {
         headers: x_www_form_header,
       });
 
@@ -190,7 +197,7 @@ export const getCourses = type =>
  * }} 코스 정보
  */
 export const getCourseById = id =>
-  axios.get(`${TOKEN_URL}/api/courses/${id}`, {
+  axios.get(`${TOKEN_URL}/courses/${id}`, {
     headers: x_www_form_header,
   });
 
@@ -288,6 +295,11 @@ export const getActivityWeeklyReport = () =>
     headers: jwt_header(),
   });
 
+// 주간 리포트 api
+export const getWeeklyReport = () =>
+  axios.get(`${TOKEN_URL}/activities/weekly-report`, {
+    headers: jwt_header(),
+  });
 // endregion
 
 // region 게시글 관련 api
