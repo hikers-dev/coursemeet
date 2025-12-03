@@ -63,6 +63,11 @@ export function CalculateElevateGain(coords) {
   return Math.round(totalGain); // m 단위로 반환
 }
 
+/*
+  * 시간 포맷 함수 (초 단위 입력)
+ @param {number} time - 시간 (초 단위)
+ @returns {string} - 포맷된 시간 문자열(분:초) (예: "05:30")
+ */
 export const FormatTime = time => {
   const minutes = Math.floor(time / 60);
   const seconds = time % 60;
