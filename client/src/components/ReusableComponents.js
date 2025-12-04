@@ -204,9 +204,7 @@ export const getMode = (idx, isColored) => {
  */
 export const ModeSelectModal = forwardRef(
   ({title, containAll = true, onSelected}, ref) => {
-    // TODO: onPressOut 동작안함 고칠방법 생각해야됨
     const isModalOpen = useSharedValue(false);
-    const [tempModeIdx, setTempModeIdx] = useState(-1);
     const modeList = containAll ? [0, 1, 2] : [0, 1];
 
     // 뒤로가기 버튼으로 모달 닫기
@@ -305,6 +303,30 @@ export const ModeSelectModal = forwardRef(
       font-size: 16px;
     `;
 
+    const ModeSelectButton = ({idx}) => {
+      const [isHighlighted, setIsHighlighted] = useState(false);
+
+      return (
+        <ModeSelectItem
+          style={{
+            backgroundColor: isHighlighted
+              ? GlobalColor.Orange[3]
+              : GlobalColor.white,
+          }}
+          onPressIn={() => setIsHighlighted(true)}
+          onPressOut={() => setIsHighlighted(false)}
+          onPress={() => handlePress(idx)}>
+          {getMode(idx, !isHighlighted).icon}
+          <ModeSelectItemText
+            style={{
+              color: isHighlighted ? GlobalColor.white : GlobalColor.Orange[3],
+            }}>
+            {getMode(idx, isHighlighted).name}
+          </ModeSelectItemText>
+        </ModeSelectItem>
+      );
+    };
+
     return (
       <Portal>
         <BottomSheetModalProvider>
@@ -321,28 +343,7 @@ export const ModeSelectModal = forwardRef(
               {title && <TitleText>{title}</TitleText>}
 
               {modeList.map(idx => (
-                <ModeSelectItem
-                  key={idx}
-                  style={{
-                    backgroundColor:
-                      idx === tempModeIdx
-                        ? GlobalColor.Orange[3]
-                        : GlobalColor.white,
-                  }}
-                  onPressIn={() => setTempModeIdx(idx)}
-                  onPressOut={() => setTempModeIdx(-1)}
-                  onPress={() => handlePress(idx)}>
-                  {getMode(idx, idx !== tempModeIdx).icon}
-                  <ModeSelectItemText
-                    style={{
-                      color:
-                        idx === tempModeIdx
-                          ? GlobalColor.white
-                          : GlobalColor.Orange[3],
-                    }}>
-                    {getMode(idx, idx === tempModeIdx).name}
-                  </ModeSelectItemText>
-                </ModeSelectItem>
+                <ModeSelectButton key={idx} idx={idx} />
               ))}
             </ModeSelectView>
           </BottomSheetModal>
