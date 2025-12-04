@@ -3,6 +3,7 @@ import styled from 'styled-components/native';
 import {
   postActivitiySave,
   postActivitiyWithPost,
+  getWeeklyReport,
 } from '../../../api/DatabaseApiController';
 import {useExercisingContext} from '../../../contexts/ExercisingContext';
 import {Text6SemiBold, Text7Bold} from '../../FontText';
@@ -11,12 +12,22 @@ import {ToLineString} from '../../../utils/ToLineString';
 import {useNavigation} from '@react-navigation/native';
 import {ExercisingScreen} from '../../../constants/ScreenNames';
 import {useTitleStore, useContentStore} from '../../../zustand/InputStore';
+import {weeklyReportStore} from '@src/zustand/WeeklyReportStore';
 
 export default function ButtonsContainer() {
   const resetTitle = useTitleStore(state => state.resetTitle);
   const resetContent = useContentStore(state => state.resetContent);
   const title = useTitleStore(state => state.title);
   const content = useContentStore(state => state.content);
+  const setWeeklyData = weeklyReportStore(state => state.setWeeklyData);
+  const fetchWeeklyReport = async () => {
+    try {
+      const res = await getWeeklyReport();
+      setWeeklyData(res.data.data);
+    } catch (error) {
+      console.error('주간 리포트 데이터 가져오기 실패:', error);
+    }
+  };
   const reset = () => {
     resetTitle();
     resetContent();
@@ -136,6 +147,7 @@ export default function ButtonsContainer() {
           } finally {
             reset();
             navigation.navigate(ExercisingScreen.READY);
+            fetchWeeklyReport();
           }
         }}
         style={{
