@@ -6,14 +6,13 @@ import Icons from '../../../assets/svg';
 import {useEffect, useState} from 'react';
 
 import {getWeeklyReport} from '../../api/DatabaseApiController';
+import {weeklyReportStore} from '@src/zustand/WeeklyReportStore';
 import {GetTime} from '../../utils/GetTime';
 
 export default function WeeklyReport() {
-  const [weeklyData, setWeeklyData] = useState({
-    activityCount: 0,
-    totalDuration: 0,
-    totalDistance: 0,
-  });
+  const weeklyData = weeklyReportStore(state => state.weeklyData);
+  const setWeeklyData = weeklyReportStore(state => state.setWeeklyData);
+
   const fetchWeeklyReport = async () => {
     try {
       const res = await getWeeklyReport();
@@ -25,6 +24,7 @@ export default function WeeklyReport() {
   useEffect(() => {
     fetchWeeklyReport();
   }, []);
+
   const ChangedBox = ({value}) => {
     const ChangedBoxContainer = styled.View`
       align-self: flex-start;
