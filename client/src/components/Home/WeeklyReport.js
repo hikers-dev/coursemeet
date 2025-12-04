@@ -25,9 +25,6 @@ export default function WeeklyReport() {
   useEffect(() => {
     fetchWeeklyReport();
   }, []);
-  useEffect(() => {
-    console.log('asdf', GetTime(weeklyData.totalDuration));
-  }, [weeklyData]);
   const ChangedBox = ({value}) => {
     const ChangedBoxContainer = styled.View`
       align-self: flex-start;

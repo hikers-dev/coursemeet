@@ -18,12 +18,6 @@ import {ToArray} from '@src/utils/ToArray';
 export default function ResultPage() {
   const {setExerciseModeIdx, modeSelectRef, routes} = useExercisingContext();
 
-  const consoleRoute = () => {
-    useEffect(() => {
-      console.log('realGeometry: ', realGeometry);
-    }, []);
-  };
-
   const realGeometry = ToArray(routes);
   const geometry = {
     type: 'LineString',
