@@ -1,11 +1,11 @@
 import styled from 'styled-components/native';
 
-import {useExercisingContext} from '../../../contexts/ExercisingContext';
+// import {useExercisingContext} from '../../../contexts/ExercisingContext';
+import {useContentStore} from '../../../zustand/InputStore';
 import GlobalColor from '../../../GlobalColor';
 
 export default function ContentInput() {
-  const {content, setContent} = useExercisingContext();
-
+  const {content, setContent} = useContentStore();
   return (
     <ContentContainer>
       <InputContent

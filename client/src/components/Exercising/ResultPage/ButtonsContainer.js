@@ -10,12 +10,22 @@ import GlobalColor from '../../../GlobalColor';
 import {ToLineString} from '../../../utils/ToLineString';
 import {useNavigation} from '@react-navigation/native';
 import {ExercisingScreen} from '../../../constants/ScreenNames';
+import {useTitleStore, useContentStore} from '../../../zustand/InputStore';
 
 export default function ButtonsContainer() {
+  const resetTitle = useTitleStore(state => state.resetTitle);
+  const resetContent = useContentStore(state => state.resetContent);
+  const title = useTitleStore(state => state.title);
+  const content = useContentStore(state => state.content);
+  const reset = () => {
+    resetTitle();
+    resetContent();
+    setDuration(0);
+    resetTrackingData();
+    setPace(0);
+  };
   const navigation = useNavigation();
   const {
-    title,
-    content,
     setDuration,
     resetTrackingData,
     setPace,
@@ -65,10 +75,14 @@ export default function ButtonsContainer() {
     `;
 
     return (
-      <Button onPress={onPress} style={style}>
+      <Button
+        onPress={onPress}
+        style={style}
+        disabled={title && content ? false : true}>
         <Text>{children}</Text>
       </Button>
     );
+    x;
   };
 
   return (
@@ -77,9 +91,7 @@ export default function ButtonsContainer() {
       <CancelButton
         onPress={() => {
           console.log('취소');
-          setDuration(0);
-          resetTrackingData();
-          setPace(0);
+          reset();
           navigation.navigate(ExercisingScreen.READY);
         }}>
         취소
@@ -122,9 +134,7 @@ export default function ButtonsContainer() {
           } catch (error) {
             console.error('운동 기록 저장 실패:', error);
           } finally {
-            setDuration(0);
-            resetTrackingData();
-            setPace(0);
+            reset();
             navigation.navigate(ExercisingScreen.READY);
           }
         }}
