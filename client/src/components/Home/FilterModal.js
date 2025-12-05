@@ -13,7 +13,6 @@ import {Text5Medium} from '../FontText';
 import Icons from '../../../assets/svg';
 
 export default function FilterModal({isFilterOpen, setIsFilterOpen}) {
-  const [tempFilterIdx, setTempFilterIdx] = useState(-1);
   const isOpenAnim = useSharedValue(false);
 
   useEffect(() => {
@@ -46,29 +45,37 @@ export default function FilterModal({isFilterOpen, setIsFilterOpen}) {
     dismissModal();
   };
 
+  const ItemButton = ({onPress, Icon, text}) => {
+    const [isSelected, setIsSelected] = useState(false);
+
+    return (
+      <ContentItem
+        onPress={onPress}
+        style={{
+          backgroundColor: isSelected ? GlobalColor.Orange[1] : 'transparent',
+        }}
+        onPressIn={() => setIsSelected(true)}
+        onPressOut={() => setIsSelected(false)}>
+        <Icon selected={isSelected} />
+        <ItemText
+          style={{
+            color: isSelected ? GlobalColor.white : GlobalColor.GrayScale[100],
+          }}>
+          {text}
+        </ItemText>
+      </ContentItem>
+    );
+  };
+
   return (
     <Modal visible={isFilterOpen} transparent>
       <Pressable onPress={dismissModal} style={{flex: 1}}>
         <ModalContent style={animModal}>
-          <ContentItem
+          <ItemButton
             onPress={handlePressFeed}
-            style={{
-              backgroundColor:
-                tempFilterIdx === 0 ? GlobalColor.Orange[1] : 'transparent',
-            }}
-            onPressIn={() => setTempFilterIdx(0)}
-            onPressOut={() => setTempFilterIdx(-1)}>
-            <Icons.FilterFlameIcon selected={tempFilterIdx === 0} />
-            <ItemText
-              style={{
-                color:
-                  tempFilterIdx === 0
-                    ? GlobalColor.white
-                    : GlobalColor.GrayScale[100],
-              }}>
-              피드
-            </ItemText>
-          </ContentItem>
+            Icon={Icons.FilterFlameIcon}
+            text="피드"
+          />
 
           <View
             style={{
@@ -78,25 +85,11 @@ export default function FilterModal({isFilterOpen, setIsFilterOpen}) {
             }}
           />
 
-          <ContentItem
+          <ItemButton
             onPress={handlePressMyPost}
-            style={{
-              backgroundColor:
-                tempFilterIdx === 1 ? GlobalColor.Orange[1] : 'transparent',
-            }}
-            onPressIn={() => setTempFilterIdx(1)}
-            onPressOut={() => setTempFilterIdx(-1)}>
-            <Icons.FilterWriteIcon selected={tempFilterIdx === 1} />
-            <ItemText
-              style={{
-                color:
-                  tempFilterIdx === 1
-                    ? GlobalColor.white
-                    : GlobalColor.GrayScale[100],
-              }}>
-              내 게시물
-            </ItemText>
-          </ContentItem>
+            Icon={Icons.FilterWriteIcon}
+            text="내 게시물"
+          />
         </ModalContent>
       </Pressable>
     </Modal>
