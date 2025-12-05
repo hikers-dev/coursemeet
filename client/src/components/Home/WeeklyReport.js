@@ -13,16 +13,8 @@ export default function WeeklyReport() {
   const weeklyData = weeklyReportStore(state => state.weeklyData);
   const setWeeklyData = weeklyReportStore(state => state.setWeeklyData);
 
-  const fetchWeeklyReport = async () => {
-    try {
-      const res = await getWeeklyReport();
-      setWeeklyData(res.data.data);
-    } catch (error) {
-      console.error('주간 리포트 데이터 가져오기 실패:', error);
-    }
-  };
   useEffect(() => {
-    fetchWeeklyReport();
+    setWeeklyData();
   }, []);
 
   const ChangedBox = ({value}) => {

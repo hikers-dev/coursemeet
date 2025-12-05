@@ -6,12 +6,12 @@ import Animated, {
   useSharedValue,
 } from 'react-native-reanimated';
 
-// import {useExercisingContext} from '../../../contexts/ExercisingContext';
-import {useTitleStore} from '../../../store/InputStore';
+import {usePostInputStore} from '@src/store/postInput';
 import GlobalColor from '../../../GlobalColor';
 
 export default function TitleInput() {
-  const {title, setTitle} = useTitleStore();
+  const title = usePostInputStore(state => state.title);
+  const setTitle = usePostInputStore(state => state.setTitle);
   const isFocus = useSharedValue(false);
 
   const animatedBorder = useAnimatedStyle(() => {
