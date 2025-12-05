@@ -11,8 +11,8 @@ import GlobalColor from '../../../GlobalColor';
 import {ToLineString} from '../../../utils/ToLineString';
 import {useNavigation} from '@react-navigation/native';
 import {ExercisingScreen} from '../../../constants/ScreenNames';
-import {useTitleStore, useContentStore} from '../../../zustand/InputStore';
-import {weeklyReportStore} from '@src/zustand/WeeklyReportStore';
+import {useTitleStore, useContentStore} from '../../../store/InputStore';
+import {weeklyReportStore} from '@src/store/WeeklyReportStore';
 
 export default function ButtonsContainer() {
   const resetTitle = useTitleStore(state => state.resetTitle);

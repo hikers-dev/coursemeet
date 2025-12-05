@@ -1,7 +1,7 @@
 import styled from 'styled-components/native';
 
 // import {useExercisingContext} from '../../../contexts/ExercisingContext';
-import {useContentStore} from '../../../zustand/InputStore';
+import {useContentStore} from '../../../store/InputStore';
 import GlobalColor from '../../../GlobalColor';
 
 export default function ContentInput() {

@@ -7,7 +7,7 @@ import Animated, {
 } from 'react-native-reanimated';
 
 // import {useExercisingContext} from '../../../contexts/ExercisingContext';
-import {useTitleStore} from '../../../zustand/InputStore';
+import {useTitleStore} from '../../../store/InputStore';
 import GlobalColor from '../../../GlobalColor';
 
 export default function TitleInput() {
