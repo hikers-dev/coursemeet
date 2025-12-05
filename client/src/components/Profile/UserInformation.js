@@ -5,7 +5,6 @@ import {getItemByString} from '../../api/AsyncStorage';
 import {STORAGE_KEYS} from '../../constants/Constants';
 
 export default function UserInformation() {
-  // const {profile} = useProfileContext();
   const [profile, setProfile] = useState({
     nickname: '',
     email: '',
