@@ -6,7 +6,6 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 @Getter
 @Setter
@@ -23,25 +22,22 @@ public class KakaoSignUpRequestDto {
     @Size(min = 2, max = 20, message = "닉네임은 2~20자 사이여야 합니다")
     @Pattern(regexp = "^[가-힣a-zA-Z0-9]+$", message = "닉네임은 한글, 영문, 숫자만 사용 가능합니다")
     private String name;
-
-    @Pattern(regexp = "^01[0-9]-[0-9]{4}-[0-9]{4}$", message = "올바른 전화번호 형식이 아닙니다 (예: 010-1234-5678)")
-    private String phoneNumber;
     
+    @Schema(description = "생년월일", example = "2000-01-01")
     @Past(message = "생년월일은 과거 날짜여야 합니다")
     private LocalDate birth;
     
-    @Min(value = 1, message = "나이는 1세 이상이어야 합니다")
-    @Max(value = 120, message = "나이는 120세 이하여야 합니다")
-    private Integer age;
-    
+    @Schema(description = "키 (cm)", example = "170.0")
     @DecimalMin(value = "50.0", message = "키는 50cm 이상이어야 합니다")
     @DecimalMax(value = "250.0", message = "키는 250cm 이하여야 합니다")
     private Double height;
     
+    @Schema(description = "몸무게 (kg)", example = "65.0")
     @DecimalMin(value = "20.0", message = "몸무게는 20kg 이상이어야 합니다")
     @DecimalMax(value = "300.0", message = "몸무게는 300kg 이하여야 합니다")
     private Double weight;
     
+    @Schema(description = "성별", example = "남성", allowableValues = {"남성", "여성"})
     @Pattern(regexp = "^(남성|여성)$", message = "성별은 '남성' 또는 '여성'이어야 합니다")
     private String gender;
 }

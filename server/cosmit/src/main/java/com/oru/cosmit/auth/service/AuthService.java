@@ -65,6 +65,24 @@ public class AuthService {
         user.setAgreedTermsAt(LocalDateTime.now());
         user.setAgreedPrivacyAt(LocalDateTime.now());
         user.setAgreedMarketingAt(LocalDateTime.now());
+        
+        // 추가 정보 저장
+        if (dto.getBirth() != null) {
+            user.setBirth(dto.getBirth());
+        }
+        if (dto.getHeight() != null) {
+            user.setHeight(dto.getHeight());
+        }
+        if (dto.getWeight() != null) {
+            user.setWeight(dto.getWeight());
+        }
+        if (dto.getGender() != null) {
+            // '남성' → 'male', '여성' → 'female' 변환
+            String genderValue = dto.getGender().equals("남성") ? "male" : 
+                                dto.getGender().equals("여성") ? "female" : dto.getGender();
+            user.setGender(genderValue);
+        }
+        
         userRepository.save(user);
 
         // ✅ accessToken 생성 (JWT)
