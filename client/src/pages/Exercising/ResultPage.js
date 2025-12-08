@@ -14,27 +14,17 @@ import ValuesContainer from '../../components/Exercising/ResultPage/ValuesContai
 import ButtonsContainer from '../../components/Exercising/ResultPage/ButtonsContainer';
 import MapImage from '../../components/MapImage';
 import {ToArray} from '@src/utils/ToArray';
+import {FormatedTimeText} from '@src/utils/FormatedTimeText';
+import {useExerciseModeIdx} from '@src/store/useExerciseModeIdxStore';
 
 export default function ResultPage() {
-  const {setExerciseModeIdx, modeSelectRef, routes} = useExercisingContext();
+  const {modeSelectRef, routes} = useExercisingContext();
+  const setExerciseModeIdx = useExerciseModeIdx(s => s.setExerciseModeIdx);
 
   const realGeometry = ToArray(routes);
   const geometry = {
     type: 'LineString',
     coordinates: realGeometry,
-  };
-
-  const formatedTimeText = () => {
-    const date = new Date();
-    const year = date.getFullYear();
-    const month = date.getMonth() + 1;
-    const day = date.getDate();
-    let hour = date.getHours();
-    let minute = date.getMinutes();
-    if (hour < 10) hour = '0' + hour;
-    if (minute < 10) minute = '0' + minute;
-    const ampm = hour >= 12 ? '오후' : '오전';
-    return `${year}년 ${month}월 ${day}일 - ${ampm} ${hour}:${minute}`;
   };
 
   const Item = ({
@@ -93,7 +83,7 @@ export default function ResultPage() {
         keyboardShouldPersistTaps="handled">
         {/* 운동일시, 지도 */}
         <View style={{gap: 12}}>
-          <ExerciseDateText>운동 일시: {formatedTimeText()}</ExerciseDateText>
+          <ExerciseDateText>운동 일시: {FormatedTimeText()}</ExerciseDateText>
           {/* <MAP></MAP> */}
           <MapContainer>
             <MapImage geometry={geometry} />

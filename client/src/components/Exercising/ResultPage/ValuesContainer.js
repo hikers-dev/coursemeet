@@ -6,6 +6,7 @@ import {Text7Bold, Text5Medium} from '../../FontText';
 import {getModeBadge} from '../../ReusableComponents';
 import GlobalColor from '../../../GlobalColor';
 import {FormatTime} from '../../../utils/Metrics';
+import {useExerciseModeIdx} from '@src/store/useExerciseModeIdxStore';
 
 const RowItem = ({value, text}) => {
   const ValueText = styled(Text7Bold)`
@@ -31,7 +32,8 @@ const modes = [
 ];
 
 export default function ValuesContainer() {
-  const {exerciseModeIdx, metrics, duration, pace} = useExercisingContext();
+  const {metrics, duration, pace} = useExercisingContext();
+  const exerciseModeIdx = useExerciseModeIdx(s => s.exerciseModeIdx);
 
   return (
     <View style={{gap: 20}}>

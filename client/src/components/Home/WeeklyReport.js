@@ -6,7 +6,7 @@ import Icons from '../../../assets/svg';
 import {useEffect, useState} from 'react';
 
 import {getWeeklyReport} from '../../api/DatabaseApiController';
-import {useWeeklyReportStore} from '@src/store/WeeklyReportStore';
+import {useWeeklyReportStore} from '@src/store/useWeeklyReportStore';
 import {GetTime} from '../../utils/GetTime';
 
 export default function WeeklyReport() {

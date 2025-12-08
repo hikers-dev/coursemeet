@@ -17,6 +17,8 @@ import DefaultViewPage from '../../components/Exercising/PagerView/DefaultViewPa
 import DotIndicator from '../../components/Exercising/PagerView/DotIndicator';
 import MapViewPage from '../../components/Exercising/PagerView/MapViewPage';
 import ExerciseButtons from '../../components/Exercising/PagerView/ExerciseButtons';
+import {useExerciseModeIdx} from '@src/store/useExerciseModeIdxStore';
+import {useExerciseStateStore} from '@src/store/useExerciseStateStore';
 
 const AnimatedPagerView = Animated.createAnimatedComponent(PagerView);
 
@@ -38,14 +40,10 @@ function usePageScrollHandler(handlers, dependencies) {
 }
 
 export default function Exercising() {
-  const {
-    exerciseState,
-    startTimer,
-    stopTimer,
-    startTracking,
-    stopTracking,
-    exerciseModeIdx,
-  } = useExercisingContext();
+  const {startTimer, stopTimer, startTracking, stopTracking} =
+    useExercisingContext();
+  const exerciseState = useExerciseStateStore(s => s.exerciseState);
+  const {exerciseModeIdx} = useExerciseModeIdx(s => s.exerciseModeIdx);
   const offset = useSharedValue(0);
   const navigation = useNavigation();
   const navigationParent = navigation.getParent();

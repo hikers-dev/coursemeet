@@ -6,7 +6,7 @@ import Animated, {
   useSharedValue,
 } from 'react-native-reanimated';
 
-import {usePostInputStore} from '@src/store/postInput';
+import {usePostInputStore} from '@src/store/usePostInputStore';
 import GlobalColor from '../../../GlobalColor';
 
 export default function TitleInput() {

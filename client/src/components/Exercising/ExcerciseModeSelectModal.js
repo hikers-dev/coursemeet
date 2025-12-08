@@ -3,10 +3,13 @@ import {useNavigation} from '@react-navigation/native';
 import {useExercisingContext} from '../../contexts/ExercisingContext';
 import {getMode, ModeSelectModal} from '../ReusableComponents';
 import {ExercisingScreen} from '../../constants/ScreenNames';
+import {useExerciseModeIdx} from '@src/store/useExerciseModeIdxStore';
+import {useExerciseStateStore} from '@src/store/useExerciseStateStore';
 
 export default function ExcerciseModeSelectModal() {
-  const {modeSelectRef, setExerciseModeIdx, setExerciseState} =
-    useExercisingContext();
+  const {modeSelectRef} = useExercisingContext();
+  const setExerciseState = useExerciseStateStore(s => s.setExerciseState);
+  const setExerciseModeIdx = useExerciseModeIdx(s => s.setExerciseModeIdx);
   const navigation = useNavigation();
 
   return (

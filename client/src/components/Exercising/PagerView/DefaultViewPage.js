@@ -15,10 +15,11 @@ import GlobalColor from '../../../GlobalColor';
 
 import FlipItem from './FlipItem';
 import {CalculatePace, FormatTime} from '../../../utils/Metrics';
+import {useExerciseStateStore} from '@src/store/useExerciseStateStore';
 
 export default function DefaultViewPage() {
-  const {exerciseState, cadence, metrics, pace, setPace, duration} =
-    useExercisingContext();
+  const {cadence, metrics, pace, setPace, duration} = useExercisingContext();
+  const exerciseState = useExerciseStateStore(s => s.exerciseState);
   const insets = useSafeAreaInsets();
   const isRunning = useSharedValue(true);
 

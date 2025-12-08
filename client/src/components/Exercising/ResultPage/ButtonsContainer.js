@@ -10,8 +10,9 @@ import GlobalColor from '../../../GlobalColor';
 import {ToLineString} from '../../../utils/ToLineString';
 import {useNavigation} from '@react-navigation/native';
 import {ExercisingScreen} from '../../../constants/ScreenNames';
-import {usePostInputStore} from '@src/store/postInput';
-import {useWeeklyReportStore} from '@src/store/WeeklyReportStore';
+import {usePostInputStore} from '@src/store/usePostInputStore';
+import {useWeeklyReportStore} from '@src/store/useWeeklyReportStore';
+import {useExerciseModeIdx} from '@src/store/useExerciseModeIdxStore';
 
 //TODO: 파일 분리
 // useSaveActivity.ts       // 운동 기록 + 게시글 저장 로직
@@ -39,9 +40,9 @@ export default function ButtonsContainer() {
     duration,
     routes,
     metrics,
-    exerciseModeIdx,
     pace,
   } = useExercisingContext();
+  const exerciseModeIdx = useExerciseModeIdx(s => s.exerciseModeIdx);
 
   const CancelButton = ({onPress, style, children}) => {
     const Button = styled.Pressable`

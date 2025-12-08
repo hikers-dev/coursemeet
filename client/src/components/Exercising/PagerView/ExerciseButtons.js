@@ -8,11 +8,10 @@ import {useExercisingContext} from '../../../contexts/ExercisingContext';
 import useConfirmModal from '../../../hooks/useConfirmModal';
 import GlobalColor from '../../../GlobalColor';
 import Icons from '../../../../assets/svg';
+import {useExerciseStateStore} from '@src/store/useExerciseStateStore';
 
 export default function ExerciseButtons() {
   const {
-    exerciseState,
-    setExerciseState,
     stopTimer,
     pauseTimer,
     startTimer,
@@ -22,6 +21,8 @@ export default function ExerciseButtons() {
     resetTrackingData,
     setPace,
   } = useExercisingContext();
+  const setExerciseState = useExerciseStateStore(s => s.setExerciseState);
+  const exerciseState = useExerciseStateStore(s => s.exerciseState);
   const {openModal, modalComponent} = useConfirmModal();
   const navigation = useNavigation();
 

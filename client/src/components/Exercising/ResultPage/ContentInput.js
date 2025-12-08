@@ -1,6 +1,6 @@
 import styled from 'styled-components/native';
 
-import {usePostInputStore} from '@src/store/postInput';
+import {usePostInputStore} from '@src/store/usePostInputStore';
 import GlobalColor from '../../../GlobalColor';
 
 export default function ContentInput() {
