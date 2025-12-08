@@ -6,12 +6,12 @@ import Icons from '../../../assets/svg';
 import {useEffect, useState} from 'react';
 
 import {getWeeklyReport} from '../../api/DatabaseApiController';
-import {weeklyReportStore} from '@src/store/WeeklyReportStore';
+import {useWeeklyReportStore} from '@src/store/WeeklyReportStore';
 import {GetTime} from '../../utils/GetTime';
 
 export default function WeeklyReport() {
-  const weeklyData = weeklyReportStore(state => state.weeklyData);
-  const setWeeklyData = weeklyReportStore(state => state.setWeeklyData);
+  const weeklyData = useWeeklyReportStore(state => state.weeklyData);
+  const setWeeklyData = useWeeklyReportStore(state => state.setWeeklyData);
 
   useEffect(() => {
     setWeeklyData();

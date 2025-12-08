@@ -11,7 +11,7 @@ import {ToLineString} from '../../../utils/ToLineString';
 import {useNavigation} from '@react-navigation/native';
 import {ExercisingScreen} from '../../../constants/ScreenNames';
 import {usePostInputStore} from '@src/store/postInput';
-import {weeklyReportStore} from '@src/store/WeeklyReportStore';
+import {useWeeklyReportStore} from '@src/store/WeeklyReportStore';
 
 //TODO: 파일 분리
 // useSaveActivity.ts       // 운동 기록 + 게시글 저장 로직
@@ -24,7 +24,7 @@ export default function ButtonsContainer() {
   const resetPost = usePostInputStore(state => state.resetPost);
   const title = usePostInputStore(state => state.title);
   const content = usePostInputStore(state => state.content);
-  const setWeeklyData = weeklyReportStore(state => state.setWeeklyData);
+  const setWeeklyData = useWeeklyReportStore(state => state.setWeeklyData);
   const reset = () => {
     resetPost();
     setDuration(0);
