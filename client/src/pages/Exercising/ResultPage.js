@@ -17,6 +17,8 @@ import {ToArray} from '@src/utils/ToArray';
 import {FormatedTimeText} from '@src/utils/FormatedTimeText';
 import {useExerciseModeIdx} from '@src/store/useExerciseModeIdxStore';
 
+// TODO: 뒤로가기 핸들링
+
 export default function ResultPage() {
   const {modeSelectRef, routes} = useExercisingContext();
   const setExerciseModeIdx = useExerciseModeIdx(s => s.setExerciseModeIdx);

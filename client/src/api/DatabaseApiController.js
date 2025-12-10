@@ -1,15 +1,18 @@
 import axios from 'axios';
 
-import {tokenStore} from '../auth/tokenStore';
+import {userInfoStore} from '@src/store/UserInfoStore';
 
 const TOKEN_URL = 'https://course-meet.com/api';
 
 const x_www_form_header = {'Content-Type': 'application/x-www-form-urlencoded'};
 const json_header = {'Content-Type': 'application/json'};
-const jwt_header = () => ({
-  Authorization: `Bearer ${tokenStore.accessToken}`,
-  'Content-Type': 'application/json',
-});
+const jwt_header = () => {
+  const accessToken = userInfoStore.getState().accessToken;
+  return {
+    Authorization: `Bearer ${accessToken}`,
+    'Content-Type': 'application/json',
+  };
+};
 // region 회원 관리 api
 export const getUserById = id =>
   axios.get(`${TOKEN_URL}/users/${id}`, {
@@ -199,6 +202,39 @@ export const getCourses = type =>
 export const getCourseById = id =>
   axios.get(`${TOKEN_URL}/courses/${id}`, {
     headers: x_www_form_header,
+  });
+
+// endregion
+// region 게시글 api
+
+/**
+ * 게시글 삭제
+ *
+ * @param {number} postId 게시글 ID
+ */
+export const delPost = postId =>
+  axios.delete(`${TOKEN_URL}/posts`, {params: {postId}, headers: jwt_header()});
+
+/**
+ * 전체 게시글 목록 조회
+ *
+ * @param {number} [page] 페이지
+ */
+export const getAllPosts = (page = 0) =>
+  axios.get(`${TOKEN_URL}/posts`, {
+    params: {page},
+  });
+
+/**
+ * 사용자별 게시글 목록 조회
+ *
+ * @param {number} userId 유저ID
+ * @param {number} [page] 페이지
+ */
+export const getPost = (userId, page = 0) =>
+  axios.get(`${TOKEN_URL}/posts/user/${userId}`, {
+    // params: {page},
+    headers: jwt_header(),
   });
 
 // endregion

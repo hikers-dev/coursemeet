@@ -1,24 +1,28 @@
+import {useNavigation} from '@react-navigation/native';
 import styled from 'styled-components/native';
 
-import {useProfileContext} from '../../contexts/ProfileContext';
-import {ProfileProvider} from '../../contexts/ProfileContext';
-import {Title} from '../../components/ReusableComponents';
 import useConfirmModal from '../../hooks/useConfirmModal';
+import {logout, withdraw} from '@src/auth/AuthService';
 import GlobalColor from '../../GlobalColor';
 
+import {Title} from '../../components/ReusableComponents';
 import SettingSection from '../../components/Profile/SettingSection';
 
-export default function Wrapper() {
-  return (
-    <ProfileProvider>
-      <Setting />
-    </ProfileProvider>
-  );
-}
-const Setting = () => {
+export default function Setting() {
   const {openModal, modalComponent} = useConfirmModal();
-  const {logout, withdraw, viewAbout, viewPrivacyPolicy, viewTerms} =
-    useProfileContext();
+  const navigation = useNavigation();
+
+  const viewTerms = () => {
+    console.log('이용약관 확인');
+    navigation.navigate(ProfileScreen.TERMS_OF_SERVICE);
+  };
+  const viewPrivacyPolicy = () => {
+    console.log('개인정보방침 확인');
+    navigation.navigate(ProfileScreen.PRIVACY_POLICY);
+  };
+  const viewAbout = () => {
+    console.log('About us 확인');
+  };
 
   return (
     <>
@@ -63,7 +67,7 @@ const Setting = () => {
       {modalComponent}
     </>
   );
-};
+}
 
 const Container = styled.View`
   flex: 1;

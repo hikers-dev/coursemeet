@@ -1,9 +1,4 @@
-import {useState, useEffect} from 'react';
 import styled from 'styled-components/native';
-
-import {getItemByString} from '../../api/AsyncStorage';
-import {STORAGE_KEYS} from '../../constants/Constants';
-import {getUserById} from '@src/api/DatabaseApiController';
 
 export default function UserInformationOther({name, email}) {
   const createInfoItem = (label, value) => (

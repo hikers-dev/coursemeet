@@ -1,4 +1,4 @@
-import {useEffect, useRef, useState} from 'react';
+import {useRef} from 'react';
 import {View} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import styled from 'styled-components/native';
@@ -6,16 +6,16 @@ import BottomSheet, {
   BottomSheetFlashList,
   BottomSheetView,
 } from '@gorhom/bottom-sheet';
+import {useStore} from 'zustand';
 
 import {
   ANDROID_STATUS_BAR_HEIGHT,
   BOTTOM_TAB_HEIGHT,
   SCREEN_HEIGHT,
-  STORAGE_KEYS,
   WINDOW_HEIGHT,
   WINDOW_WIDTH,
 } from '../../constants/Constants';
-import {getItemByString} from '../../api/AsyncStorage';
+import {userInfoStore} from '@src/store/UserInfoStore';
 import {useMapContext} from '../../contexts/MapContext';
 import GlobalColor from '../../GlobalColor';
 import {Text7Bold} from '../FontText';
@@ -34,15 +34,7 @@ export default function CoursesBottomSheet() {
   const insets = useSafeAreaInsets();
   const {courses} = useMapContext();
   const bottomSheetRef = useRef(null);
-  const [nickname, setNickname] = useState(null);
-
-  useEffect(() => {
-    const getNickname = async () => {
-      const nickname = await getItemByString(STORAGE_KEYS.NICKNAME);
-      setNickname(nickname);
-    };
-    getNickname();
-  }, []);
+  const nickname = useStore(userInfoStore, state => state.nickname);
 
   return (
     <>

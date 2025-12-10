@@ -2,7 +2,6 @@ import {StatusBar} from 'react-native';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {createStaticNavigation} from '@react-navigation/native';
 
-import {SignUpProvider} from '../contexts/SignUpContext';
 import {SignUpScreen} from '../constants/ScreenNames';
 
 import SignUp from '../pages/SignUp/SignUp';
@@ -50,7 +49,7 @@ const SignUpNavigator = createNativeStackNavigator({
 const Navigation = createStaticNavigation(SignUpNavigator);
 export default function SignUpPages() {
   return (
-    <SignUpProvider>
+    <>
       <StatusBar
         animated={true}
         translucent={true}
@@ -58,6 +57,6 @@ export default function SignUpPages() {
         barStyle="light-content"
       />
       <Navigation />
-    </SignUpProvider>
+    </>
   );
 }
