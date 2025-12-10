@@ -30,7 +30,10 @@ export const useWeeklyReportStore = create(
           const res = await getWeeklyReport();
           set({weeklyData: res.data.data});
         } catch (error) {
-          console.error('주간 리포트 데이터 가져오기 실패:', error);
+          console.error(
+            '[ useWeeklyReportStore ] 주간 리포트 데이터 가져오기 실패:',
+            error,
+          );
         }
       },
     }),

@@ -1,9 +1,7 @@
 import styled from 'styled-components/native';
+import {shallow} from 'zustand/shallow';
 
-import {
-  postActivitiySave,
-  postActivitiyWithPost,
-} from '../../../api/DatabaseApiController';
+import {postActivitiyWithPost} from '../../../api/DatabaseApiController';
 import {useExercisingContext} from '../../../contexts/ExercisingContext';
 import {Text6SemiBold, Text7Bold} from '../../FontText';
 import GlobalColor from '../../../GlobalColor';
@@ -45,52 +43,22 @@ export default function ButtonsContainer() {
   const exerciseModeIdx = useExerciseModeIdx(s => s.exerciseModeIdx);
 
   const CancelButton = ({onPress, style, children}) => {
-    const Button = styled.Pressable`
-      flex: 1;
-      padding: 10px;
-      border-radius: 6px;
-      background-color: ${GlobalColor.white};
-      border-width: 1px;
-      border-color: ${GlobalColor.GrayScale[60]};
-    `;
-
-    const Text = styled(Text6SemiBold)`
-      color: ${GlobalColor.GrayScale[100]};
-      font-size: 15px;
-      text-align: center;
-    `;
-
     return (
-      <Button onPress={onPress} style={style}>
-        <Text>{children}</Text>
-      </Button>
+      <StyledCancelButton onPress={onPress} style={style}>
+        <CancelText>{children}</CancelText>
+      </StyledCancelButton>
     );
   };
 
   const ConfirmButton = ({onPress, style, children}) => {
-    const Button = styled.Pressable`
-      flex: 1;
-      padding: 10px;
-      border-radius: 6px;
-      background-color: ${GlobalColor.GrayScale[50]};
-      border-color: ${GlobalColor.Orange[3]};
-    `;
-
-    const Text = styled(Text7Bold)`
-      color: ${GlobalColor.white};
-      font-size: 15px;
-      text-align: center;
-    `;
-
     return (
-      <Button
+      <StyledConfirmButton
         onPress={onPress}
         style={style}
         disabled={title && content ? false : true}>
-        <Text>{children}</Text>
-      </Button>
+        <ConfirmText>{children}</ConfirmText>
+      </StyledConfirmButton>
     );
-    x;
   };
 
   return (
@@ -168,4 +136,31 @@ const ButtonContainer = styled.View`
   gap: 10px;
   background-color: ${GlobalColor.white};
   elevation: 20;
+`;
+const StyledCancelButton = styled.Pressable`
+  flex: 1;
+  padding: 10px;
+  border-radius: 6px;
+  background-color: ${GlobalColor.white};
+  border-width: 1px;
+  border-color: ${GlobalColor.GrayScale[60]};
+`;
+
+const CancelText = styled(Text6SemiBold)`
+  color: ${GlobalColor.GrayScale[100]};
+  font-size: 15px;
+  text-align: center;
+`;
+const StyledConfirmButton = styled.Pressable`
+  flex: 1;
+  padding: 10px;
+  border-radius: 6px;
+  background-color: ${GlobalColor.GrayScale[50]};
+  border-color: ${GlobalColor.Orange[3]};
+`;
+
+const ConfirmText = styled(Text7Bold)`
+  color: ${GlobalColor.white};
+  font-size: 15px;
+  text-align: center;
 `;
