@@ -22,11 +22,6 @@ export function ExercisingProvider({children}) {
   // 운동중 상태 [init | pause | running | end]
   const [exerciseState, setExerciseState] = useState('init');
 
-  // 기록하기 제목
-  const [title, setTitle] = useState('');
-  // 기록하기 내용
-  const [content, setContent] = useState('');
-
   useEffect(() => {
     GeoLocation.getCurrentPosition(
       position => {
@@ -53,10 +48,7 @@ export function ExercisingProvider({children}) {
         setExerciseModeIdx,
         exerciseState,
         setExerciseState,
-        title,
-        setTitle,
-        content,
-        setContent,
+
         // 추가된 상태 변수들
         metrics,
         resetTrackingData,

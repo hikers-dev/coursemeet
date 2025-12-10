@@ -290,11 +290,6 @@ export const getActivityByUserIdAndActivityId = (userId, activityId) =>
     headers: jwt_header(),
   });
 
-export const getActivityWeeklyReport = () =>
-  axios.get(`${TOKEN_URL}/activities/weekly-report`, {
-    headers: jwt_header(),
-  });
-
 // 주간 리포트 api
 export const getWeeklyReport = () =>
   axios.get(`${TOKEN_URL}/activities/weekly-report`, {

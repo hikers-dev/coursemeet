@@ -3,7 +3,6 @@ import styled from 'styled-components/native';
 import {
   postActivitiySave,
   postActivitiyWithPost,
-  getWeeklyReport,
 } from '../../../api/DatabaseApiController';
 import {useExercisingContext} from '../../../contexts/ExercisingContext';
 import {Text6SemiBold, Text7Bold} from '../../FontText';
@@ -11,26 +10,23 @@ import GlobalColor from '../../../GlobalColor';
 import {ToLineString} from '../../../utils/ToLineString';
 import {useNavigation} from '@react-navigation/native';
 import {ExercisingScreen} from '../../../constants/ScreenNames';
-import {useTitleStore, useContentStore} from '../../../store/InputStore';
-import {weeklyReportStore} from '@src/store/WeeklyReportStore';
+import {usePostInputStore} from '@src/store/postInput';
+import {useWeeklyReportStore} from '@src/store/WeeklyReportStore';
 
+//TODO: 파일 분리
+// useSaveActivity.ts       // 운동 기록 + 게시글 저장 로직
+// useResetExercise.ts      // 전체 reset 로직
+// ButtonsContainer.js       // 오직 UI만 담당
+// postInputStore.ts         // 제목·내용 zustand
+// exerciseStore.ts          // 운동 측정 zustand/context
+// useWeeklyReport.ts        // 주간 리포트 관련 hook
 export default function ButtonsContainer() {
-  const resetTitle = useTitleStore(state => state.resetTitle);
-  const resetContent = useContentStore(state => state.resetContent);
-  const title = useTitleStore(state => state.title);
-  const content = useContentStore(state => state.content);
-  const setWeeklyData = weeklyReportStore(state => state.setWeeklyData);
-  const fetchWeeklyReport = async () => {
-    try {
-      const res = await getWeeklyReport();
-      setWeeklyData(res.data.data);
-    } catch (error) {
-      console.error('주간 리포트 데이터 가져오기 실패:', error);
-    }
-  };
+  const resetPost = usePostInputStore(state => state.resetPost);
+  const title = usePostInputStore(state => state.title);
+  const content = usePostInputStore(state => state.content);
+  const setWeeklyData = useWeeklyReportStore(state => state.setWeeklyData);
   const reset = () => {
-    resetTitle();
-    resetContent();
+    resetPost();
     setDuration(0);
     resetTrackingData();
     setPace(0);
@@ -147,7 +143,7 @@ export default function ButtonsContainer() {
           } finally {
             reset();
             navigation.navigate(ExercisingScreen.READY);
-            fetchWeeklyReport();
+            setWeeklyData();
           }
         }}
         style={{
