@@ -1,8 +1,9 @@
 import {useNavigation} from '@react-navigation/native';
 import styled from 'styled-components/native';
 
-import GlobalColor from '../../GlobalColor';
 import useConfirmModal from '../../hooks/useConfirmModal';
+import {logout, withdraw} from '@src/auth/AuthService';
+import GlobalColor from '../../GlobalColor';
 
 import {Title} from '../../components/ReusableComponents';
 import SettingSection from '../../components/Profile/SettingSection';

@@ -15,6 +15,8 @@ import ButtonsContainer from '../../components/Exercising/ResultPage/ButtonsCont
 import MapImage from '../../components/MapImage';
 import {ToArray} from '@src/utils/ToArray';
 
+// TODO: 뒤로가기 핸들링
+
 export default function ResultPage() {
   const {setExerciseModeIdx, modeSelectRef, routes} = useExercisingContext();
 

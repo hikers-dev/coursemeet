@@ -1,7 +1,7 @@
 import {useCallback, useState} from 'react';
 import {BackHandler, Pressable} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {useFocusEffect, useNavigation} from '@react-navigation/native';
+import {useFocusEffect} from '@react-navigation/native';
 import styled from 'styled-components/native';
 import Animated, {
   interpolate,
@@ -9,22 +9,18 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated';
+import {useStore} from 'zustand';
 
 import {Text4Regular, Text5Medium, Text7Bold} from '../../components/FontText';
-import {getItemByString, setItemByString} from '../../api/AsyncStorage';
-import {
-  postNicknameDuplicate,
-  postSignUp,
-} from '../../api/DatabaseApiController';
-import {STORAGE_KEYS} from '../../constants/Constants';
+import {postNicknameDuplicate} from '../../api/DatabaseApiController';
+import {userInfoStore} from '@src/store/UserInfoStore';
+import {secondSignUp} from '@src/auth/AuthService';
 import GlobalColor from '../../GlobalColor';
-import {useAppContext} from '../../App';
 import Icons from '../../../assets/svg';
 
 export default function Nickname() {
   const insets = useSafeAreaInsets();
-  const navigation = useNavigation();
-  const {setIsLogined} = useAppContext();
+  const setNickname = useStore(userInfoStore, state => state.setNickname);
 
   const [nickName, setNickName] = useState('');
   const [isDuplicated, setIsDuplicated] = useState(false);
@@ -57,30 +53,11 @@ export default function Nickname() {
       setIsDuplicated(true);
       return;
     }
+    // 스토어에 닉네임 저장
+    setNickname(nickName);
 
-    // 회원가입 api post
-    await setItemByString(STORAGE_KEYS.NICKNAME, nickName);
-    const email = await getItemByString(STORAGE_KEYS.EMAIL);
-    await postSignUp(email, nickName)
-      .then(async res => {
-        console.log(`[Nickname] postSignUp SUCCESS`);
-        const signUpRes = res.data;
-        await setItemByString(
-          STORAGE_KEYS.JWT_ACCESS_TOKEN,
-          signUpRes.data.accessToken,
-        );
-        await setItemByString(
-          STORAGE_KEYS.JWT_REFRESH_TOKEN,
-          signUpRes.data.refreshToken,
-        );
-      })
-      .catch(error => {
-        console.log(`[Nickname] postSignUp ERROR: ${JSON.stringify(error)}`);
-        // TODO: 회원가입 실패 시 초기화, 첫 화면으로
-      });
-
-    // 홈으로 이동
-    setIsLogined(true);
+    // 회원가입 진행
+    secondSignUp();
   };
 
   const animatedBorder = useAnimatedStyle(() => {

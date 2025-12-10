@@ -1,23 +1,22 @@
-import {useCallback} from 'react';
-import {BackHandler} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {useFocusEffect, useNavigation} from '@react-navigation/native';
+import {useNavigation} from '@react-navigation/native';
 import styled from 'styled-components/native';
+import {useStore} from 'zustand';
 
-import {postKakaoLogin, postLogin} from '../../api/DatabaseApiController';
 import {getKakaoProfile, kakaoLogin} from '../../api/kakaoApi';
+import {firstSignUp, login} from '@src/auth/AuthService';
 import {SignUpScreen} from '../../constants/ScreenNames';
 import {setItemByString} from '../../api/AsyncStorage';
 import {STORAGE_KEYS} from '../../constants/Constants';
+import {userInfoStore} from '@src/store/UserInfoStore';
 import {Text7Bold} from '../../components/FontText';
 import GlobalColor from '../../GlobalColor';
-import {useAppContext} from '../../App';
 import Icons from '@assets/svg';
 
 export default function SignUp() {
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
-  const {setIsLogined} = useAppContext();
+  const setEmail = useStore(userInfoStore, state => state.setEmail);
 
   // TODO: 사용자가 회원가입 중 어플을 끈 경우 초기화시키기 (비정상적 재로그인)
 
@@ -33,48 +32,22 @@ export default function SignUp() {
       // 사용자 정보 가져오기
       const {nickname, email} = await getKakaoProfile();
       console.log('[SignUp] getKakaoProfile SUCCESS');
-      await setItemByString(STORAGE_KEYS.EMAIL, email);
+      // 스토어에 이메일 저장
+      setEmail(email);
 
       // 로그인 진행, 에러 -> 회원가입
       try {
-        const res = await postLogin(email);
-        const response_data = res.data.data;
-        console.log(`[SignUp] postLogin SUCCESS: \n \
-          { \n \
-            user: ${response_data.nickname} \n \
-            email: ${response_data.email} \n \
-          }`);
-
-        await setItemByString(
-          STORAGE_KEYS.JWT_ACCESS_TOKEN,
-          response_data.accessToken,
-        );
-        await setItemByString(
-          STORAGE_KEYS.JWT_REFRESH_TOKEN,
-          response_data.refreshToken,
-        );
-        await setItemByString(STORAGE_KEYS.NICKNAME, response_data.nickname);
-        // await setItemByString(STORAGE_KEYS.EMAIL, response_data.email);
-        // NOTE: response_data.email이 null이어서 email로 저장
-        await setItemByString(STORAGE_KEYS.EMAIL, email);
-
-        // 홈으로 이동
-        setIsLogined(true);
+        await login();
       } catch (loginErr) {
-        console.log('[SignUp] catch postLogin ERROR: ', loginErr);
+        console.log('[SignUp] catch login ERROR -> sign up: ', loginErr);
 
         // 회원가입 진행
         if (loginErr.status === 404) {
-          postKakaoLogin(email)
-            .then(res => {
-              if (res.data.success) {
-                console.log('[SignUp] postKakaoLogin SUCCESS');
-                navigation.navigate(SignUpScreen.CONTRACT);
-              }
-            })
-            .catch(err => {
-              console.log('[SignUp] catch postKakaoLogin ERROR: ', err);
-            });
+          const isSuccess = await firstSignUp();
+          if (isSuccess) {
+            console.log('[SignUp] postKakaoLogin SUCCESS');
+            navigation.navigate(SignUpScreen.CONTRACT);
+          }
         }
       }
     } catch (err) {

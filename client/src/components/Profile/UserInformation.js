@@ -1,20 +1,11 @@
-import {useState} from 'react';
 import styled from 'styled-components/native';
+import {useStore} from 'zustand';
 
-import {getItemByString} from '../../api/AsyncStorage';
-import {STORAGE_KEYS} from '../../constants/Constants';
+import {userInfoStore} from '@src/store/UserInfoStore';
 
 export default function UserInformation() {
-  const [profile, setProfile] = useState({
-    nickname: '',
-    email: '',
-  });
-
-  const handleOnLayout = async () => {
-    const nickname = await getItemByString(STORAGE_KEYS.NICKNAME);
-    const email = await getItemByString(STORAGE_KEYS.EMAIL);
-    setProfile({nickname, email});
-  };
+  const nickname = useStore(userInfoStore, state => state.nickname);
+  const email = useStore(userInfoStore, state => state.email);
 
   const createInfoItem = (label, value) => (
     <InfoRow>
@@ -24,10 +15,10 @@ export default function UserInformation() {
   );
 
   return (
-    <Container onLayout={handleOnLayout}>
+    <Container>
       <SectionTitle>유저 정보</SectionTitle>
-      {createInfoItem('닉네임', profile?.nickname)}
-      {createInfoItem('이메일', profile?.email)}
+      {createInfoItem('닉네임', nickname)}
+      {createInfoItem('이메일', email)}
     </Container>
   );
 }
