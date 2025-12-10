@@ -3,10 +3,12 @@ import styled from 'styled-components/native';
 import {useExercisingContext} from '../../contexts/ExercisingContext';
 import GlobalColor from '../../GlobalColor';
 import Icons from '../../../assets/svg';
+import {useUserLocationStore} from '@src/store/useUserLocation';
 
 /** 맵 화면이 현재 위치로 이동합니다 */
 export default function CurLocationButton({positionProps}) {
-  const {cameraRef, userLocation} = useExercisingContext();
+  const {cameraRef} = useExercisingContext();
+  const userLocation = useUserLocationStore(state => state.userLocation);
 
   return (
     <Container

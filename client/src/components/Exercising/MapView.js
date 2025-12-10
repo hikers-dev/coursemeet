@@ -4,25 +4,30 @@ import Mapbox, {Camera, UserLocation} from '@rnmapbox/maps';
 import {WINDOW_HEIGHT, WINDOW_WIDTH} from '../../constants/Constants';
 import {useExercisingContext} from '../../contexts/ExercisingContext';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {useEffect} from 'react';
 import {ToGeoJSON} from '../../utils/ToGeoJSON';
+import {useUserLocationStore} from '@src/store/useUserLocation';
+import {useFetchLocationOnce} from '@src/hooks/useFetchLocation';
 
 Mapbox.setAccessToken(
   'pk.eyJ1IjoiYWRlbmhpa2VyeiIsImEiOiJjbHk2d3JwajMwYTF3MmxwdTl5Mmw5OHloIn0.HvugEZDY5j1Qag2l3dxf5g',
 );
 
 export default function MapView({scrollEnabled = true}) {
-  const {cameraRef, userLocation, setUserLocation, routes} =
-    useExercisingContext();
+  const {cameraRef, routes} = useExercisingContext();
+  const userLocation = useUserLocationStore(state => state.userLocation);
+  const setUserLocation = useUserLocationStore(state => state.setUserLocation);
   const insets = useSafeAreaInsets();
   const routeJSON = ToGeoJSON(routes);
+
+  useFetchLocationOnce();
+
   return (
     <Container
       style={{
         height: WINDOW_HEIGHT + insets.top + insets.bottom,
         width: WINDOW_WIDTH + insets.left + insets.right,
       }}>
-      {userLocation.length > 0 && (
+      {Array.isArray(userLocation) && userLocation.length === 2 && (
         <Mapbox.MapView
           style={{flex: 1}}
           styleURL="mapbox://styles/adenhikerz/cly772gm800ho01r14nybaii8/draft"
