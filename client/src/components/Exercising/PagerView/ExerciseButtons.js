@@ -7,17 +7,18 @@ import {useExercisingContext} from '../../../contexts/ExercisingContext';
 import useConfirmModal from '../../../hooks/useConfirmModal';
 import GlobalColor from '../../../GlobalColor';
 import Icons from '../../../../assets/svg';
-import {useExerciseStateStore} from '@src/store/useExerciseStateStore';
+import {useExerciseTypeStore} from '@src/store/useExerciseTypeStore';
 import {useTimerStore} from '@src/store/useTimerStore';
+import {useExercisingStateStore} from '@src/store/useExercisingStateStore';
 
 export default function ExerciseButtons() {
-  const {startTracking, stopTracking, resetTrackingData, setPace} =
-    useExercisingContext();
-  const setExerciseState = useExerciseStateStore(s => s.setExerciseState);
-  const exerciseState = useExerciseStateStore(s => s.exerciseState);
+  const {stopTracking, resetTrackingData} = useExercisingContext();
+  const setExerciseType = useExerciseTypeStore(s => s.setExerciseState);
+  const exerciseType = useExerciseTypeStore(s => s.exerciseState);
   const startTimer = useTimerStore(s => s.startTimer);
   const pauseTimer = useTimerStore(s => s.pauseTimer);
   const resetTimer = useTimerStore(s => s.resetTimer);
+  const setPace = useExercisingStateStore(s => s.setPace);
   const {openModal, modalComponent} = useConfirmModal();
   const navigation = useNavigation();
 
@@ -52,12 +53,12 @@ export default function ExerciseButtons() {
   );
 
   const handlePause = () => {
-    setExerciseState('pause');
+    setExerciseType('pause');
     pauseTimer();
   };
 
   const handleResume = () => {
-    setExerciseState('running');
+    setExerciseType('running');
     startTimer();
   };
 
@@ -67,7 +68,7 @@ export default function ExerciseButtons() {
       confirmText: '운동 종료',
       confirmColor: GlobalColor.Orange[2],
       onConfirm: () => {
-        setExerciseState('end');
+        setExerciseType('end');
         pauseTimer();
         stopTracking();
       },
@@ -76,7 +77,7 @@ export default function ExerciseButtons() {
 
   return (
     <Container>
-      {exerciseState == 'running' ? (
+      {exerciseType == 'running' ? (
         // 운동 중
         <CustomPressable onPress={handlePause}>
           <Icons.ExercisingPauseIcon color={'#FFFBF8'} />

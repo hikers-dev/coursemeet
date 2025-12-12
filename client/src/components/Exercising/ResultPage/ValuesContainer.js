@@ -8,6 +8,8 @@ import GlobalColor from '../../../GlobalColor';
 import {FormatTime} from '../../../utils/Metrics';
 import {useExerciseModeIdx} from '@src/store/useExerciseModeIdxStore';
 import {useTimerStore} from '@src/store/useTimerStore';
+import {useExercisingStateStore} from '@src/store/useExercisingStateStore';
+import {FormatPace} from '../../../utils/Metrics';
 
 const RowItem = ({value, text}) => {
   const ValueText = styled(Text7Bold)`
@@ -33,8 +35,9 @@ const modes = [
 ];
 
 export default function ValuesContainer() {
-  const {metrics, pace} = useExercisingContext();
+  const {metrics} = useExercisingContext();
   const exerciseModeIdx = useExerciseModeIdx(s => s.exerciseModeIdx);
+  const pace = useExercisingStateStore(s => s.pace);
   const getDuratinon = useTimerStore(s => s.getDuration);
 
   return (
@@ -51,7 +54,10 @@ export default function ValuesContainer() {
             <RowItem value={metrics.calories} text="칼로리" />
           </RowContainer>
           <RowContainer>
-            <RowItem value={pace} text="페이스" />
+            <RowItem
+              value={pace && pace < 1200 ? FormatPace(pace) : FormatPace(0)}
+              text="페이스"
+            />
             <RowItem value={FormatTime(getDuratinon())} text="시간" />
             <View style={{flex: 1}} />
           </RowContainer>

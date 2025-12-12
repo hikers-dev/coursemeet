@@ -18,7 +18,7 @@ import DotIndicator from '../../components/Exercising/PagerView/DotIndicator';
 import MapViewPage from '../../components/Exercising/PagerView/MapViewPage';
 import ExerciseButtons from '../../components/Exercising/PagerView/ExerciseButtons';
 import {useExerciseModeIdx} from '@src/store/useExerciseModeIdxStore';
-import {useExerciseStateStore} from '@src/store/useExerciseStateStore';
+import {useExerciseTypeStore} from '@src/store/useExerciseTypeStore';
 import {useTimerStore} from '@src/store/useTimerStore';
 
 const AnimatedPagerView = Animated.createAnimatedComponent(PagerView);
@@ -44,7 +44,7 @@ export default function Exercising() {
   const {startTracking, stopTracking} = useExercisingContext();
   const startTimer = useTimerStore(s => s.startTimer);
   const resetTimer = useTimerStore(s => s.resetTimer);
-  const exerciseState = useExerciseStateStore(s => s.exerciseState);
+  const exerciseType = useExerciseTypeStore(s => s.exerciseState);
   const {exerciseModeIdx} = useExerciseModeIdx(s => s.exerciseModeIdx);
   const offset = useSharedValue(0);
   const navigation = useNavigation();
@@ -88,12 +88,11 @@ export default function Exercising() {
   }, []);
   // 운동 종료
   useEffect(() => {
-    if (exerciseState === 'end') {
+    if (exerciseType === 'end') {
       navigationPresent();
       navigation.navigate(ExercisingScreen.RESULT);
     }
-  }, [exerciseState]);
-
+  }, [exerciseType]);
   return (
     <>
       <StatusBar backgroundColor={'transparent'} barStyle={'dark-content'} />

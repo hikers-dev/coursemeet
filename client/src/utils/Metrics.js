@@ -3,16 +3,20 @@
  * @param {Object} curr - 현재 위치 정보 (위도, 경도, 타임스탬프)
  * @returns {string} - 페이스 문자열 (예: "5'30\"")
  */
+// 페이스 계산 함수 (거리: km, 시간: 초)
 export function CalculatePace(distanceKm, durationSec) {
-  if (distanceKm === 0 || durationSec === 0) return '0\'00"';
+  if (distanceKm === 0 || durationSec === 0) return 0; // pace 불가
+  return durationSec / distanceKm; // sec/km
+}
+// 페이스 포맷 함수
+/* @param {number} paceSec - 페이스 (초 단위)
+ * @returns {string} - 포맷된 페이스 문자열 (예: "5'30\"")
+ */
+export function FormatPace(paceSec) {
+  if (!paceSec || paceSec === 0) return `0'00"`; // 표시용 기본값
 
-  const distanceM = distanceKm * 1000; // km → m
-  const speed = distanceM / durationSec; // m/s
-
-  const paceInSeconds = 1000 / speed; // 1km당 걸리는 시간 (sec)
-
-  const minutes = Math.floor(paceInSeconds / 60);
-  const seconds = Math.round(paceInSeconds % 60);
+  const minutes = Math.floor(paceSec / 60);
+  const seconds = Math.floor(paceSec % 60);
 
   return `${minutes}'${seconds < 10 ? '0' : ''}${seconds}"`;
 }

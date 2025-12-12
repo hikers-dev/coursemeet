@@ -12,7 +12,6 @@ export function ExercisingProvider({children}) {
   const [routes, setRoutes] = useState([]);
   const {metrics, resetTrackingData, startTracking, stopTracking} =
     useLocationTracker(setRoutes);
-  const [pace, setPace] = useState(0);
 
   return (
     <ExercisingContext.Provider
@@ -25,8 +24,6 @@ export function ExercisingProvider({children}) {
         resetTrackingData,
         routes,
         setRoutes,
-        pace,
-        setPace,
         startTracking,
         stopTracking,
       }}>

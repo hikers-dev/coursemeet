@@ -15,14 +15,18 @@ import GlobalColor from '../../../GlobalColor';
 
 import FlipItem from './FlipItem';
 import {CalculatePace, FormatTime} from '../../../utils/Metrics';
-import {useExerciseStateStore} from '@src/store/useExerciseStateStore';
+import {useExerciseTypeStore} from '@src/store/useExerciseTypeStore';
 import {useTimerStore} from '../../../store/useTimerStore';
+import {useExercisingStateStore} from '@src/store/useExercisingStateStore';
+import {FormatPace} from '../../../utils/Metrics';
 
 export default function DefaultViewPage() {
-  const {cadence, metrics, pace, setPace} = useExercisingContext();
-  const exerciseState = useExerciseStateStore(s => s.exerciseState);
+  const {cadence, metrics} = useExercisingContext();
+  const exerciseType = useExerciseTypeStore(s => s.exerciseState);
   const getDuration = useTimerStore(s => s.getDuration);
   const [duration, setDuration] = useState(0);
+  const pace = useExercisingStateStore(s => s.pace);
+  const setPace = useExercisingStateStore(s => s.setPace);
   const insets = useSafeAreaInsets();
   const isRunning = useSharedValue(true);
 
@@ -34,12 +38,12 @@ export default function DefaultViewPage() {
     return () => clearInterval(id);
   }, []);
   useEffect(() => {
-    if (exerciseState === 'running') {
+    if (exerciseType === 'running') {
       isRunning.value = true;
     } else {
       isRunning.value = false;
     }
-  }, [exerciseState]);
+  }, [exerciseType]);
 
   //pace 계산
   useEffect(() => {
@@ -47,6 +51,11 @@ export default function DefaultViewPage() {
       setPace(CalculatePace(metrics.distance, duration));
     }
   }, [metrics, duration]);
+  useEffect(() => {
+    console.log('pace:', pace);
+    console.log('foramt pace:', FormatPace(pace));
+  }, [pace]);
+
   const InfoItems = {
     KILOMETER: {
       text: '킬로미터',
@@ -58,7 +67,7 @@ export default function DefaultViewPage() {
     },
     PACE: {
       text: '페이스',
-      value: pace ? pace : 0,
+      value: pace && pace < 1200 ? FormatPace(pace) : FormatPace(0),
     },
     CADENCE: {
       text: '케이던스',

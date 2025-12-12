@@ -12,6 +12,7 @@ import {usePostInputStore} from '@src/store/usePostInputStore';
 import {useWeeklyReportStore} from '@src/store/useWeeklyReportStore';
 import {useExerciseModeIdx} from '@src/store/useExerciseModeIdxStore';
 import {useTimerStore} from '@src/store/useTimerStore';
+import {useExercisingStateStore} from '@src/store/useExercisingStateStore';
 
 //TODO: 파일 분리
 // useSaveActivity.ts       // 운동 기록 + 게시글 저장 로직
@@ -27,6 +28,7 @@ export default function ButtonsContainer() {
   const setWeeklyData = useWeeklyReportStore(state => state.setWeeklyData);
   const resetTimer = useTimerStore(s => s.resetTimer);
   const startDate = useTimerStore(s => s.startDate);
+  const setPace = useExercisingStateStore(s => s.setPace);
   const reset = () => {
     resetPost();
     resetTimer();
@@ -34,8 +36,7 @@ export default function ButtonsContainer() {
     setPace(0);
   };
   const navigation = useNavigation();
-  const {resetTrackingData, setPace, routes, metrics, pace} =
-    useExercisingContext();
+  const {resetTrackingData, routes, metrics} = useExercisingContext();
   const exerciseModeIdx = useExerciseModeIdx(s => s.exerciseModeIdx);
   const getDuration = useTimerStore(s => s.getDuration);
   const duration = getDuration();

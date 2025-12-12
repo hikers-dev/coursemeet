@@ -4,11 +4,11 @@ import {useExercisingContext} from '../../contexts/ExercisingContext';
 import {getMode, ModeSelectModal} from '../ReusableComponents';
 import {ExercisingScreen} from '../../constants/ScreenNames';
 import {useExerciseModeIdx} from '@src/store/useExerciseModeIdxStore';
-import {useExerciseStateStore} from '@src/store/useExerciseStateStore';
+import {useExerciseTypeStore} from '@src/store/useExerciseTypeStore';
 
 export default function ExcerciseModeSelectModal() {
   const {modeSelectRef} = useExercisingContext();
-  const setExerciseState = useExerciseStateStore(s => s.setExerciseState);
+  const setExerciseType = useExerciseTypeStore(s => s.setExerciseState);
   const setExerciseModeIdx = useExerciseModeIdx(s => s.setExerciseModeIdx);
   const navigation = useNavigation();
 
@@ -24,7 +24,7 @@ export default function ExcerciseModeSelectModal() {
           }`,
         );
         setExerciseModeIdx(idx);
-        setExerciseState('running');
+        setExerciseType('running');
         navigation.navigate(ExercisingScreen.EXERCISING);
       }}
     />
