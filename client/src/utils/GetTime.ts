@@ -7,7 +7,7 @@
  45   -> "45s"
 */
 
-export const GetTime = (time: number): string => {
+export const getTime = (time: number): string => {
   const hours = Math.floor(time / 3600);
   const minutes = Math.floor((time % 3600) / 60);
   const seconds = time % 60;

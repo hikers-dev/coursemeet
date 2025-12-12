@@ -7,7 +7,7 @@ import {useEffect, useState} from 'react';
 
 import {getWeeklyReport} from '../../api/DatabaseApiController';
 import {useWeeklyReportStore} from '@src/store/useWeeklyReportStore';
-import {GetTime} from '../../utils/GetTime';
+import {getTime} from '../../utils/getTime';
 
 export default function WeeklyReport() {
   const weeklyData = useWeeklyReportStore(state => state.weeklyData);
@@ -61,7 +61,7 @@ export default function WeeklyReport() {
         <Item name="활동 수" value={weeklyData.activityCount} changed="0" />
         <Item
           name="총 시간"
-          value={GetTime(weeklyData.totalDuration)}
+          value={getTime(weeklyData.totalDuration)}
           changed="0m 00s"
         />
         <Item
