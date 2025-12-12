@@ -14,14 +14,15 @@ import ValuesContainer from '../../components/Exercising/ResultPage/ValuesContai
 import ButtonsContainer from '../../components/Exercising/ResultPage/ButtonsContainer';
 import MapImage from '../../components/MapImage';
 import {ToArray} from '@src/utils/ToArray';
-import {FormatedTimeText} from '@src/utils/FormatedTimeText';
 import {useExerciseModeIdx} from '@src/store/useExerciseModeIdxStore';
+import {useTimerStore} from '@src/store/useTimerStore';
 
 // TODO: 뒤로가기 핸들링
 
 export default function ResultPage() {
   const {modeSelectRef, routes} = useExercisingContext();
   const setExerciseModeIdx = useExerciseModeIdx(s => s.setExerciseModeIdx);
+  const startDate = useTimerStore(s => s.startDate);
 
   const realGeometry = ToArray(routes);
   const geometry = {
@@ -85,7 +86,10 @@ export default function ResultPage() {
         keyboardShouldPersistTaps="handled">
         {/* 운동일시, 지도 */}
         <View style={{gap: 12}}>
-          <ExerciseDateText>운동 일시: {FormatedTimeText()}</ExerciseDateText>
+          <ExerciseDateText>
+            운동 일시:
+            {startDate && `  ${new Date(startDate).toLocaleString()}`}
+          </ExerciseDateText>
           {/* <MAP></MAP> */}
           <MapContainer>
             <MapImage geometry={geometry} />

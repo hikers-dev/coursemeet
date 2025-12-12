@@ -26,6 +26,7 @@ export const useTimerStore = create(
     // startTimer: pusedAt이 null이면 새로 시작, 아니면 일시정지 해제
     startTimer: () => {
       const {startDate, pausedDate, totalPausedTime, isPaused} = get();
+
       // 처음 시작하는 경우
       if (!startDate) {
         set({
@@ -66,9 +67,15 @@ export const useTimerStore = create(
       if (!startDate) return 0;
       // paused 된 상태에서 경과 시간 계산
       if (isPaused && pausedDate) {
-        return pausedDate.getTime() - startDate.getTime() - totalPausedTime;
+        return (
+          (pausedDate.getTime() - startDate.getTime() - totalPausedTime) /
+          1000
+        ).toFixed(0);
       }
-      return Date.now() - startDate.getTime() - totalPausedTime;
+      return (
+        (Date.now() - startDate.getTime() - totalPausedTime) /
+        1000
+      ).toFixed(0);
     },
   })),
 );

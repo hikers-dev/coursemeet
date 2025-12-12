@@ -1,4 +1,4 @@
-import {useEffect} from 'react';
+import {useEffect, useState} from 'react';
 import {Image} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import Animated, {
@@ -16,13 +16,23 @@ import GlobalColor from '../../../GlobalColor';
 import FlipItem from './FlipItem';
 import {CalculatePace, FormatTime} from '../../../utils/Metrics';
 import {useExerciseStateStore} from '@src/store/useExerciseStateStore';
+import {useTimerStore} from '../../../store/useTimerStore';
 
 export default function DefaultViewPage() {
-  const {cadence, metrics, pace, setPace, duration} = useExercisingContext();
+  const {cadence, metrics, pace, setPace} = useExercisingContext();
   const exerciseState = useExerciseStateStore(s => s.exerciseState);
+  const getDuration = useTimerStore(s => s.getDuration);
+  const [duration, setDuration] = useState(0);
   const insets = useSafeAreaInsets();
   const isRunning = useSharedValue(true);
 
+  //매초 시간 랜더링
+  useEffect(() => {
+    const id = setInterval(() => {
+      setDuration(getDuration());
+    }, 1000);
+    return () => clearInterval(id);
+  }, []);
   useEffect(() => {
     if (exerciseState === 'running') {
       isRunning.value = true;
@@ -31,8 +41,9 @@ export default function DefaultViewPage() {
     }
   }, [exerciseState]);
 
+  //pace 계산
   useEffect(() => {
-    if (metrics && duration) {
+    if (metrics && duration > 0) {
       setPace(CalculatePace(metrics.distance, duration));
     }
   }, [metrics, duration]);

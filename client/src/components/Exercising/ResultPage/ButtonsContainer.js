@@ -11,6 +11,7 @@ import {ExercisingScreen} from '../../../constants/ScreenNames';
 import {usePostInputStore} from '@src/store/usePostInputStore';
 import {useWeeklyReportStore} from '@src/store/useWeeklyReportStore';
 import {useExerciseModeIdx} from '@src/store/useExerciseModeIdxStore';
+import {useTimerStore} from '@src/store/useTimerStore';
 
 //TODO: 파일 분리
 // useSaveActivity.ts       // 운동 기록 + 게시글 저장 로직
@@ -24,24 +25,20 @@ export default function ButtonsContainer() {
   const title = usePostInputStore(state => state.title);
   const content = usePostInputStore(state => state.content);
   const setWeeklyData = useWeeklyReportStore(state => state.setWeeklyData);
+  const resetTimer = useTimerStore(s => s.resetTimer);
+  const startDate = useTimerStore(s => s.startDate);
   const reset = () => {
     resetPost();
-    setDuration(0);
+    resetTimer();
     resetTrackingData();
     setPace(0);
   };
   const navigation = useNavigation();
-  const {
-    setDuration,
-    resetTrackingData,
-    setPace,
-    duration,
-    routes,
-    metrics,
-    pace,
-  } = useExercisingContext();
+  const {resetTrackingData, setPace, routes, metrics, pace} =
+    useExercisingContext();
   const exerciseModeIdx = useExerciseModeIdx(s => s.exerciseModeIdx);
-
+  const getDuration = useTimerStore(s => s.getDuration);
+  const duration = getDuration();
   const CancelButton = ({onPress, style, children}) => {
     return (
       <StyledCancelButton onPress={onPress} style={style}>
@@ -99,9 +96,9 @@ export default function ButtonsContainer() {
               title,
               content,
               exerciseModeIdx === 0 ? 'WALKING' : 'RUNNING',
-              new Date(time.getTime() - duration * 1000).toISOString(),
+              startDate.toISOString(),
               duration,
-              (metrics.distance * 1000) / metrics.duration, // 평균 속도 = 거리 / 시간
+              (metrics.distance * 1000) / duration, // 평균 속도 = 거리 / 시간
               metrics.distance,
               metrics.calories,
               ToLineString(routes), // 운동기록 저장과 순서 바뀜

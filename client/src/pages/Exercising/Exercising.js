@@ -19,6 +19,7 @@ import MapViewPage from '../../components/Exercising/PagerView/MapViewPage';
 import ExerciseButtons from '../../components/Exercising/PagerView/ExerciseButtons';
 import {useExerciseModeIdx} from '@src/store/useExerciseModeIdxStore';
 import {useExerciseStateStore} from '@src/store/useExerciseStateStore';
+import {useTimerStore} from '@src/store/useTimerStore';
 
 const AnimatedPagerView = Animated.createAnimatedComponent(PagerView);
 
@@ -40,8 +41,9 @@ function usePageScrollHandler(handlers, dependencies) {
 }
 
 export default function Exercising() {
-  const {startTimer, stopTimer, startTracking, stopTracking} =
-    useExercisingContext();
+  const {startTracking, stopTracking} = useExercisingContext();
+  const startTimer = useTimerStore(s => s.startTimer);
+  const resetTimer = useTimerStore(s => s.resetTimer);
   const exerciseState = useExerciseStateStore(s => s.exerciseState);
   const {exerciseModeIdx} = useExerciseModeIdx(s => s.exerciseModeIdx);
   const offset = useSharedValue(0);
@@ -78,9 +80,10 @@ export default function Exercising() {
 
     startTracking(exerciseType);
     startTimer();
+    console.log('운동 시작');
     return () => {
       stopTracking();
-      stopTimer();
+      resetTimer();
     };
   }, []);
   // 운동 종료

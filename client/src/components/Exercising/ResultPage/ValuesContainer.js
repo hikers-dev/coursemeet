@@ -7,6 +7,7 @@ import {getModeBadge} from '../../ReusableComponents';
 import GlobalColor from '../../../GlobalColor';
 import {FormatTime} from '../../../utils/Metrics';
 import {useExerciseModeIdx} from '@src/store/useExerciseModeIdxStore';
+import {useTimerStore} from '@src/store/useTimerStore';
 
 const RowItem = ({value, text}) => {
   const ValueText = styled(Text7Bold)`
@@ -32,8 +33,9 @@ const modes = [
 ];
 
 export default function ValuesContainer() {
-  const {metrics, duration, pace} = useExercisingContext();
+  const {metrics, pace} = useExercisingContext();
   const exerciseModeIdx = useExerciseModeIdx(s => s.exerciseModeIdx);
+  const getDuratinon = useTimerStore(s => s.getDuration);
 
   return (
     <View style={{gap: 20}}>
@@ -50,7 +52,7 @@ export default function ValuesContainer() {
           </RowContainer>
           <RowContainer>
             <RowItem value={pace} text="페이스" />
-            <RowItem value={FormatTime(duration)} text="시간" />
+            <RowItem value={FormatTime(getDuratinon())} text="시간" />
             <View style={{flex: 1}} />
           </RowContainer>
         </View>

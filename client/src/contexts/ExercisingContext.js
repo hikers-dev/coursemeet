@@ -1,6 +1,5 @@
-import {createContext, useContext, useEffect, useRef, useState} from 'react';
+import {createContext, useContext, useRef, useState} from 'react';
 
-import useTimer from '../hooks/useTimer';
 import useLocationTracker from '../hooks/useLocationTracker';
 
 const ExercisingContext = createContext();
@@ -9,7 +8,6 @@ export function ExercisingProvider({children}) {
   const cameraRef = useRef(null);
   const modeSelectRef = useRef(null);
 
-  const {duration, setDuration, startTimer, stopTimer, pauseTimer} = useTimer();
   // metrics : {distance,calories, elevation}
   const [routes, setRoutes] = useState([]);
   const {metrics, resetTrackingData, startTracking, stopTracking} =
@@ -31,11 +29,6 @@ export function ExercisingProvider({children}) {
         setPace,
         startTracking,
         stopTracking,
-        duration,
-        setDuration,
-        startTimer,
-        stopTimer,
-        pauseTimer,
       }}>
       {children}
     </ExercisingContext.Provider>

@@ -2,27 +2,22 @@ import {useCallback} from 'react';
 import {BackHandler} from 'react-native';
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import styled from 'styled-components/native';
-import Animated from 'react-native-reanimated';
 
 import {useExercisingContext} from '../../../contexts/ExercisingContext';
 import useConfirmModal from '../../../hooks/useConfirmModal';
 import GlobalColor from '../../../GlobalColor';
 import Icons from '../../../../assets/svg';
 import {useExerciseStateStore} from '@src/store/useExerciseStateStore';
+import {useTimerStore} from '@src/store/useTimerStore';
 
 export default function ExerciseButtons() {
-  const {
-    stopTimer,
-    pauseTimer,
-    startTimer,
-    startTracking,
-    stopTracking,
-    setDuration,
-    resetTrackingData,
-    setPace,
-  } = useExercisingContext();
+  const {startTracking, stopTracking, resetTrackingData, setPace} =
+    useExercisingContext();
   const setExerciseState = useExerciseStateStore(s => s.setExerciseState);
   const exerciseState = useExerciseStateStore(s => s.exerciseState);
+  const startTimer = useTimerStore(s => s.startTimer);
+  const pauseTimer = useTimerStore(s => s.pauseTimer);
+  const resetTimer = useTimerStore(s => s.resetTimer);
   const {openModal, modalComponent} = useConfirmModal();
   const navigation = useNavigation();
 
@@ -36,8 +31,7 @@ export default function ExerciseButtons() {
           onConfirm: () => {
             navigation.goBack();
             stopTracking();
-            stopTimer();
-            setDuration(0);
+            resetTimer();
             stopTracking();
             resetTrackingData();
             setPace(0);
