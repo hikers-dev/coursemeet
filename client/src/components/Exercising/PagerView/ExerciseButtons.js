@@ -12,7 +12,7 @@ import {useTimerStore} from '@src/store/useTimerStore';
 import {useExercisingStateStore} from '@src/store/useExercisingStateStore';
 
 export default function ExerciseButtons() {
-  const {stopTracking, resetTrackingData} = useExercisingContext();
+  const {stopTracking, resetTrackingData, routes} = useExercisingContext();
   const setExerciseType = useExerciseTypeStore(s => s.setExerciseState);
   const exerciseType = useExerciseTypeStore(s => s.exerciseState);
   const startTimer = useTimerStore(s => s.startTimer);
@@ -74,6 +74,14 @@ export default function ExerciseButtons() {
       },
     });
   };
+  // 운동 기록이 너무 짧을 때 예외 처리
+  const handleExecption = () => {
+    openModal({
+      description: '운동 기록이 너무 짧아 저장할 수 없습니다.',
+      confirmText: '확인',
+      onConfirm: () => {},
+    });
+  };
 
   return (
     <Container>
@@ -86,7 +94,8 @@ export default function ExerciseButtons() {
         // 일시정지
         <>
           {/* <Animated.View> */}
-          <CustomPressable onPress={handleEndExercise}>
+          <CustomPressable
+            onPress={routes.length > 2 ? handleEndExercise : handleExecption}>
             <Icons.ExercisingStopIcon color={'#292929'} />
           </CustomPressable>
           {/* </Animated.View> */}

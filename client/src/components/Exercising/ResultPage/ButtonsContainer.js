@@ -1,7 +1,5 @@
 import styled from 'styled-components/native';
-import {shallow} from 'zustand/shallow';
 
-import {postActivitiyWithPost} from '../../../api/DatabaseApiController';
 import {usePostActivitiyWithPost} from '../../../queries/usePostActivitiyWithPost';
 import {useExercisingContext} from '../../../contexts/ExercisingContext';
 import {Text6SemiBold, Text7Bold} from '../../FontText';
@@ -60,44 +58,39 @@ export default function ButtonsContainer() {
       </StyledConfirmButton>
     );
   };
+  const handleCancel = () => {
+    console.log('취소');
+    reset();
+    navigation.navigate(ExercisingScreen.READY);
+  };
+  const handleSavePost = async () => {
+    try {
+      await mutateAsync({
+        title: title,
+        content: content,
+        activityType: exerciseModeIdx === 0 ? 'WALKING' : 'RUNNING',
+        time: startDate.toISOString(),
+        duration: duration,
+        averageSpeed: (metrics.distance * 1000) / duration, // 평균 속도 = 거리 / 시간
+        distance: metrics.distance,
+        calorie: metrics.calories,
+        routeWKT: ToLineString(routes), // 운동기록 저장과 순서 바뀜
+        altitude: metrics.elevation * 10, // TODO: 기본 m에서 소수점 저장 안되는 듯. *10 으로 저장
+      });
+    } catch (error) {
+      console.error('운동 기록 저장 실패:', error);
+    } finally {
+      reset();
+      navigation.navigate(ExercisingScreen.READY);
+      setWeeklyData();
+    }
+  };
 
   return (
     <ButtonContainer>
-      {/* 취소 버튼 */}
-      <CancelButton
-        onPress={() => {
-          console.log('취소');
-          reset();
-          navigation.navigate(ExercisingScreen.READY);
-        }}>
-        취소
-      </CancelButton>
-
-      {/* 운동 기록 저장 버튼 */}
-
+      <CancelButton onPress={handleCancel}>취소</CancelButton>
       <ConfirmButton
-        onPress={async () => {
-          try {
-            await mutateAsync({
-              title: title,
-              content: content,
-              activityType: exerciseModeIdx === 0 ? 'WALKING' : 'RUNNING',
-              time: startDate.toISOString(),
-              duration: duration,
-              averageSpeed: (metrics.distance * 1000) / duration, // 평균 속도 = 거리 / 시간
-              distance: metrics.distance,
-              calorie: metrics.calories,
-              routeWKT: ToLineString(routes), // 운동기록 저장과 순서 바뀜
-              altitude: metrics.elevation * 10, // TODO: 기본 m에서 소수점 저장 안되는 듯. *10 으로 저장
-            });
-          } catch (error) {
-            console.error('운동 기록 저장 실패:', error);
-          } finally {
-            reset();
-            navigation.navigate(ExercisingScreen.READY);
-            setWeeklyData();
-          }
-        }}
+        onPress={handleSavePost}
         style={{
           backgroundColor:
             title && content
