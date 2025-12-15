@@ -80,7 +80,6 @@ export default function Exercising() {
 
     startTracking(exerciseType);
     startTimer();
-    console.log('운동 시작');
     return () => {
       stopTracking();
       resetTimer();

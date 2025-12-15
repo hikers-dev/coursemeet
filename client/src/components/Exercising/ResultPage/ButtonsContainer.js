@@ -78,19 +78,6 @@ export default function ButtonsContainer() {
       <ConfirmButton
         onPress={async () => {
           try {
-            // 운동기록 저장과 동시에 게시글 작성
-            // await postActivitiyWithPost(
-            //   title,
-            //   content,
-            //   exerciseModeIdx === 0 ? 'WALKING' : 'RUNNING',
-            //   startDate.toISOString(),
-            //   duration,
-            //   (metrics.distance * 1000) / duration, // 평균 속도 = 거리 / 시간
-            //   metrics.distance,
-            //   metrics.calories,
-            //   ToLineString(routes), // 운동기록 저장과 순서 바뀜
-            //   metrics.elevation * 10, // TODO: 기본 m에서 소수점 저장 안되는 듯. *10 으로 저장
-            // );
             await mutateAsync({
               title: title,
               content: content,

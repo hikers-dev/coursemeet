@@ -51,10 +51,6 @@ export default function DefaultViewPage() {
       setPace(CalculatePace(metrics.distance, duration));
     }
   }, [metrics, duration]);
-  useEffect(() => {
-    console.log('pace:', pace);
-    console.log('foramt pace:', FormatPace(pace));
-  }, [pace]);
 
   const InfoItems = {
     KILOMETER: {
