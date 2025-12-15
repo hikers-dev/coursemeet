@@ -20,3 +20,13 @@ export const STORAGE_KEYS = {
   // NICKNAME: 'nickname',
   // EMAIL: 'email',
 };
+
+// NOTE: 텍스트 대치가 아니라 값 그 자체로 사용 가능할까
+// 지금은 ExerciseType 사용하면 자동완성이 "running"등 텍스트로 뜸. 이걸 ExerciseMode를 사용해야하게끔?
+export const ExerciseMode = {
+  RUNNING: 'running',
+  WALKING: 'walking',
+  HIKING: 'hiking',
+  ALL: 'all',
+} as const;
+export type ExerciseType = (typeof ExerciseMode)[keyof typeof ExerciseMode];
