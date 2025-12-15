@@ -29,7 +29,7 @@ export const getUserById = id =>
  *
  * @param {string} refreshToken jwt
  */
-export const updateToken = refreshToken =>
+export const updateToken = (refreshToken: string) =>
   axios.post(
     `${TOKEN_URL}/auth/refresh`,
     {
@@ -49,7 +49,7 @@ export const updateToken = refreshToken =>
  *
  * @param {string} email 이메일
  */
-export const postLogin = email =>
+export const postLogin = (email: string) =>
   axios.post(
     `${TOKEN_URL}/auth/kakao/login`,
     {
@@ -65,7 +65,7 @@ export const postLogin = email =>
  *
  * @param {string} email 이메일
  */
-export const postKakaoLogin = email =>
+export const postKakaoLogin = (email: string) =>
   axios.post(
     `${TOKEN_URL}/auth/kakao`,
     {
@@ -81,7 +81,7 @@ export const postKakaoLogin = email =>
  *
  * @param {string} nickname 닉네임
  */
-export const postNicknameDuplicate = nickname =>
+export const postNicknameDuplicate = (nickname: string) =>
   axios.post(
     `${TOKEN_URL}/auth/check-nickname`,
     {
@@ -92,27 +92,18 @@ export const postNicknameDuplicate = nickname =>
     },
   );
 
-/**
+/*
  * 2차 추가정보 회원가입
- *
- * @param {string} email 이메일
- * @param {string} name 이름
- * @param {string} [phoneNumber] 전화번호
- * @param {string} [birth] 생년월일
- * @param {number} [age] 나이
- * @param {number} [height] 키
- * @param {number} [weight] 체중
- * @param {'남성' | '여성'} [gender] 성별
  */
 export const postSignUp = (
-  email,
-  name,
-  phoneNumber = '010-0000-0000',
-  birth = '1999-01-01',
-  age = 25,
-  height = 175.0,
-  weight = 70.2,
-  gender = '남성',
+  email: string,
+  name: string,
+  phoneNumber: string = '010-0000-0000',
+  birth: string = '1999-01-01',
+  age: number = 25,
+  height: number = 175.0,
+  weight: number = 70.2,
+  gender: '남성' | '여성' = '남성',
 ) =>
   axios.post(
     `${TOKEN_URL}/auth/kakao/signup`,
@@ -172,7 +163,7 @@ export const delWithdraw = () =>
  * bbox: string,
  * }>} 코스 리스트
  */
-export const getCourses = type =>
+export const getCourses = (type?: 'walking' | 'running' | 'hiking') =>
   type
     ? axios.get(`${TOKEN_URL}/courses`, {
         params: {type},
@@ -199,7 +190,7 @@ export const getCourses = type =>
  * bbox: string,
  * }} 코스 정보
  */
-export const getCourseById = id =>
+export const getCourseById = (id: number) =>
   axios.get(`${TOKEN_URL}/courses/${id}`, {
     headers: x_www_form_header,
   });
@@ -212,7 +203,7 @@ export const getCourseById = id =>
  *
  * @param {number} postId 게시글 ID
  */
-export const delPost = postId =>
+export const delPost = (postId: number) =>
   axios.delete(`${TOKEN_URL}/posts`, {params: {postId}, headers: jwt_header()});
 
 /**
@@ -220,7 +211,7 @@ export const delPost = postId =>
  *
  * @param {number} [page] 페이지
  */
-export const getAllPosts = (page = 0) =>
+export const getAllPosts = (page: number = 0) =>
   axios.get(`${TOKEN_URL}/posts`, {
     params: {page},
   });
@@ -231,7 +222,7 @@ export const getAllPosts = (page = 0) =>
  * @param {number} userId 유저ID
  * @param {number} [page] 페이지
  */
-export const getPost = (userId, page = 0) =>
+export const getPost = (userId: number, page: number = 0) =>
   axios.get(`${TOKEN_URL}/posts/user/${userId}`, {
     // params: {page},
     headers: jwt_header(),
@@ -252,7 +243,7 @@ export const getPost = (userId, page = 0) =>
  * userNickname: string
  * }>} 코스 댓글 리스트
  */
-export const getCourseComments = id =>
+export const getCourseComments = (id: number) =>
   axios.get(`${TOKEN_URL}/api/courses/${id}/comments`, {
     headers: x_www_form_header,
   });
@@ -265,7 +256,11 @@ export const getCourseComments = id =>
  * @param {number} courseId 코스 ID
  * @param {string} content 댓글 내용
  */
-export const postCourseComment = (userId, courseId, content) =>
+export const postCourseComment = (
+  userId: number,
+  courseId: number,
+  content: string,
+) =>
   axios.post(
     `${TOKEN_URL}/api/comments`,
     {userId, courseId, content},
@@ -290,14 +285,14 @@ export const postCourseComment = (userId, courseId, content) =>
  * @param {string} routeGeoJson 운동 경로 GeoJson
  */
 export const postActivitiySave = (
-  activityType,
-  time,
-  duration,
-  averageSpeed,
-  distance,
-  calorie,
-  altitude,
-  routeGeoJson,
+  activityType: string,
+  time: string,
+  duration: number,
+  averageSpeed: number,
+  distance: number,
+  calorie: number,
+  altitude: number,
+  routeGeoJson: string,
 ) =>
   axios.post(
     `${TOKEN_URL}/activities`,
@@ -321,7 +316,10 @@ export const postActivitiySave = (
  * @param {number} userId
  * @param {number} activityId
  */
-export const getActivityByUserIdAndActivityId = (userId, activityId) =>
+export const getActivityByUserIdAndActivityId = (
+  userId: number,
+  activityId: number,
+) =>
   axios.get(`${TOKEN_URL}/activities/user/${userId}/activity/${activityId}`, {
     headers: jwt_header(),
   });
@@ -335,7 +333,18 @@ export const getWeeklyReport = () =>
 
 // region 게시글 관련 api
 // react-query 이용시 하나의 객체로 받기 위함
-export const postActivitiyWithPost = payload =>
+export const postActivitiyWithPost = (payload: {
+  title: string;
+  content: string;
+  activityType: string;
+  time: string;
+  duration: number;
+  averageSpeed: number;
+  distance: number;
+  calorie: number;
+  routeWKT: string;
+  altitude: number;
+}) =>
   axios.post(
     `${TOKEN_URL}/posts/with-activityPost`,
     {
@@ -355,7 +364,7 @@ export const postActivitiyWithPost = payload =>
     },
   );
 
-export const getPosts = page =>
+export const getPosts = (page: number) =>
   page
     ? axios.get(`${TOKEN_URL}/posts`, {
         params: {page},
@@ -365,7 +374,7 @@ export const getPosts = page =>
         headers: x_www_form_header,
       });
 
-export const getPostByUserId = userId =>
+export const getPostByUserId = (userId: number) =>
   axios.get(`${TOKEN_URL}/posts/user/${userId}`, {
     headers: jwt_header(),
   });
