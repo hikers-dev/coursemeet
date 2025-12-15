@@ -4,6 +4,7 @@ import {SafeAreaProvider} from 'react-native-safe-area-context';
 import BootSplash from 'react-native-bootsplash';
 import {StatusBar} from 'react-native';
 import {useStore} from 'zustand';
+import {QueryClient, QueryClientProvider} from '@tanstack/react-query';
 
 import BottomTab from './navigators/BottomTab';
 import SignUpNavigator from './navigators/SignUpNavigator';
@@ -13,6 +14,7 @@ import {isLoginStore} from './store/IsLoginStore';
 import {loginCheck} from './auth/AuthService';
 
 export default function App() {
+  const queryClient = new QueryClient();
   const isLogin = useStore(isLoginStore, state => state.isLogin);
   const setIsLogin = useStore(isLoginStore, state => state.setIsLogin);
 
@@ -44,7 +46,9 @@ export default function App() {
 
   const Wrapper = ({children}) => (
     <GestureHandlerRootView>
-      <SafeAreaProvider>{children}</SafeAreaProvider>
+      <QueryClientProvider client={queryClient}>
+        <SafeAreaProvider>{children}</SafeAreaProvider>
+      </QueryClientProvider>
     </GestureHandlerRootView>
   );
 

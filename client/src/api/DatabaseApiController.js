@@ -334,31 +334,21 @@ export const getWeeklyReport = () =>
 // endregion
 
 // region 게시글 관련 api
-export const postActivitiyWithPost = (
-  title,
-  content,
-  activityType,
-  time,
-  duration,
-  averageSpeed,
-  distance,
-  calorie,
-  routeGeoJson,
-  altitude,
-) =>
+// react-query 이용시 하나의 객체로 받기 위함
+export const postActivitiyWithPost = payload =>
   axios.post(
     `${TOKEN_URL}/posts/with-activityPost`,
     {
-      title,
-      content,
-      activityType,
-      startedAt: time,
-      duration,
-      averageSpeed,
-      distance,
-      calorie,
-      routeWKT: routeGeoJson,
-      altitude,
+      title: payload.title,
+      content: payload.content,
+      activityType: payload.activityType,
+      startedAt: payload.time,
+      duration: payload.duration,
+      averageSpeed: payload.averageSpeed,
+      distance: payload.distance,
+      calorie: payload.calorie,
+      routeWKT: payload.routeWKT,
+      altitude: payload.altitude,
     },
     {
       headers: jwt_header(),

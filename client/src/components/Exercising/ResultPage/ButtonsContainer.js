@@ -2,6 +2,7 @@ import styled from 'styled-components/native';
 import {shallow} from 'zustand/shallow';
 
 import {postActivitiyWithPost} from '../../../api/DatabaseApiController';
+import {usePostActivitiyWithPost} from '../../../queries/usePostActivitiyWithPost';
 import {useExercisingContext} from '../../../contexts/ExercisingContext';
 import {Text6SemiBold, Text7Bold} from '../../FontText';
 import GlobalColor from '../../../GlobalColor';
@@ -22,6 +23,7 @@ import {useExercisingStateStore} from '@src/store/useExercisingStateStore';
 // exerciseStore.ts          // 운동 측정 zustand/context
 // useWeeklyReport.ts        // 주간 리포트 관련 hook
 export default function ButtonsContainer() {
+  const {mutateAsync, isPending} = usePostActivitiyWithPost();
   const resetPost = usePostInputStore(state => state.resetPost);
   const title = usePostInputStore(state => state.title);
   const content = usePostInputStore(state => state.content);
@@ -53,8 +55,8 @@ export default function ButtonsContainer() {
       <StyledConfirmButton
         onPress={onPress}
         style={style}
-        disabled={title && content ? false : true}>
-        <ConfirmText>{children}</ConfirmText>
+        disabled={(title && content) || isPending ? false : true}>
+        <ConfirmText> {isPending ? '저장중...' : children}</ConfirmText>
       </StyledConfirmButton>
     );
   };
@@ -72,39 +74,35 @@ export default function ButtonsContainer() {
       </CancelButton>
 
       {/* 운동 기록 저장 버튼 */}
-      {/* TODO: 제목, 내용이 비어있을 때 기록 저장버튼 비활성화 필요 */}
 
       <ConfirmButton
         onPress={async () => {
           try {
-            const time = new Date();
-            // 게시글 저장 없이 운동 기록만 저장
-
-            // await postActivitiySave(
+            // 운동기록 저장과 동시에 게시글 작성
+            // await postActivitiyWithPost(
+            //   title,
+            //   content,
             //   exerciseModeIdx === 0 ? 'WALKING' : 'RUNNING',
-            //   time.toISOString(),
+            //   startDate.toISOString(),
             //   duration,
-            //   //TODO: 평균 속도 null로 저장됨 수정 필요 or PACE로 저장해도 됨
-            //   (metrics.distance * 1000) / metrics.duration, // 평균 속도 = 거리 / 시간
+            //   (metrics.distance * 1000) / duration, // 평균 속도 = 거리 / 시간
             //   metrics.distance,
             //   metrics.calories,
+            //   ToLineString(routes), // 운동기록 저장과 순서 바뀜
             //   metrics.elevation * 10, // TODO: 기본 m에서 소수점 저장 안되는 듯. *10 으로 저장
-            //   ToLineString(routes),
             // );
-
-            // 운동기록 저장과 동시에 게시글 작성
-            await postActivitiyWithPost(
-              title,
-              content,
-              exerciseModeIdx === 0 ? 'WALKING' : 'RUNNING',
-              startDate.toISOString(),
-              duration,
-              (metrics.distance * 1000) / duration, // 평균 속도 = 거리 / 시간
-              metrics.distance,
-              metrics.calories,
-              ToLineString(routes), // 운동기록 저장과 순서 바뀜
-              metrics.elevation * 10, // TODO: 기본 m에서 소수점 저장 안되는 듯. *10 으로 저장
-            );
+            await mutateAsync({
+              title: title,
+              content: content,
+              activityType: exerciseModeIdx === 0 ? 'WALKING' : 'RUNNING',
+              time: startDate.toISOString(),
+              duration: duration,
+              averageSpeed: (metrics.distance * 1000) / duration, // 평균 속도 = 거리 / 시간
+              distance: metrics.distance,
+              calorie: metrics.calories,
+              routeWKT: ToLineString(routes), // 운동기록 저장과 순서 바뀜
+              altitude: metrics.elevation * 10, // TODO: 기본 m에서 소수점 저장 안되는 듯. *10 으로 저장
+            });
           } catch (error) {
             console.error('운동 기록 저장 실패:', error);
           } finally {
