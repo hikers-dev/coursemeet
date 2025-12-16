@@ -63,7 +63,7 @@ export default function DefaultViewPage() {
     },
     PACE: {
       text: '페이스',
-      value: pace && pace < 1200 ? FormatPace(pace) : FormatPace(0),
+      value: pace && pace < 6000 ? FormatPace(pace) : FormatPace(0),
     },
     CADENCE: {
       text: '케이던스',

@@ -1,25 +1,40 @@
 import {Pressable, ScrollView, View} from 'react-native';
 import styled from 'styled-components/native';
-import {useEffect} from 'react';
+import {useEffect, useLayoutEffect} from 'react';
+import {useNavigation} from '@react-navigation/native';
 
 import {Text4Regular, Text5Medium, Text7Bold} from '../../components/FontText';
 import {ModeSelectModal, Title} from '../../components/ReusableComponents';
 import {useExercisingContext} from '../../contexts/ExercisingContext';
 import GlobalColor from '../../GlobalColor';
 import Icons from '../../../assets/svg';
+import {BOTTOM_TAB_HEIGHT} from '../../constants/Constants';
+import {ToArray} from '@src/utils/ToArray';
+import {useExerciseModeIdx} from '@src/store/useExerciseModeIdxStore';
+import {useTimerStore} from '@src/store/useTimerStore';
 
 import TitleInput from '../../components/Exercising/ResultPage/TitleInput';
 import ContentInput from '../../components/Exercising/ResultPage/ContentInput';
 import ValuesContainer from '../../components/Exercising/ResultPage/ValuesContainer';
 import ButtonsContainer from '../../components/Exercising/ResultPage/ButtonsContainer';
 import MapImage from '../../components/MapImage';
-import {ToArray} from '@src/utils/ToArray';
-import {useExerciseModeIdx} from '@src/store/useExerciseModeIdxStore';
-import {useTimerStore} from '@src/store/useTimerStore';
 
 // TODO: 뒤로가기 핸들링
 
 export default function ResultPage() {
+  const navigation = useNavigation();
+  const navigationParent = navigation.getParent();
+  const navigationPresent = () => {
+    navigationParent?.setOptions({
+      tabBarStyle: {display: 'flex', height: BOTTOM_TAB_HEIGHT},
+    });
+  };
+  useLayoutEffect(() => {
+    navigationParent?.setOptions({tabBarStyle: {display: 'none'}});
+    return () => {
+      navigationPresent();
+    };
+  }, []);
   const {modeSelectRef, routes} = useExercisingContext();
   const setExerciseModeIdx = useExerciseModeIdx(s => s.setExerciseModeIdx);
   const startDate = useTimerStore(s => s.startDate);
@@ -29,7 +44,6 @@ export default function ResultPage() {
     type: 'LineString',
     coordinates: realGeometry,
   };
-
   const Item = ({
     title = '',
     style = {},
@@ -74,6 +88,10 @@ export default function ResultPage() {
     );
   };
 
+  useEffect(() => {
+    console.log('[ResultPage] routes.length:', routes.length);
+  }, []);
+
   return (
     <Container>
       <Title title="기록하기" goBack={false} />
@@ -92,7 +110,11 @@ export default function ResultPage() {
           </ExerciseDateText>
           {/* <MAP></MAP> */}
           <MapContainer>
-            <MapImage geometry={geometry} />
+            <MapImage
+              geometry={geometry}
+              scrollEnabled={false}
+              showEndpoints={true}
+            />
           </MapContainer>
         </View>
 

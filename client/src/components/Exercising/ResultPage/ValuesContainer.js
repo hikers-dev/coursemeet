@@ -10,6 +10,7 @@ import {useExerciseModeIdx} from '@src/store/useExerciseModeIdxStore';
 import {useTimerStore} from '@src/store/useTimerStore';
 import {useExercisingStateStore} from '@src/store/useExercisingStateStore';
 import {FormatPace} from '../../../utils/Metrics';
+import {useEffect} from 'react';
 
 const RowItem = ({value, text}) => {
   const ValueText = styled(Text7Bold)`
@@ -39,7 +40,9 @@ export default function ValuesContainer() {
   const exerciseModeIdx = useExerciseModeIdx(s => s.exerciseModeIdx);
   const pace = useExercisingStateStore(s => s.pace);
   const getDuratinon = useTimerStore(s => s.getDuration);
-
+  useEffect(() => {
+    console.log('[ValuesContainer] pace:', pace);
+  }, [pace]);
   return (
     <View style={{gap: 20}}>
       <View style={{flexDirection: 'row', alignItems: 'center', gap: 10}}>
@@ -55,7 +58,7 @@ export default function ValuesContainer() {
           </RowContainer>
           <RowContainer>
             <RowItem
-              value={pace && pace < 1200 ? FormatPace(pace) : FormatPace(0)}
+              value={pace && pace < 6000 ? FormatPace(pace) : FormatPace(0)}
               text="페이스"
             />
             <RowItem value={FormatTime(getDuratinon())} text="시간" />
