@@ -12,6 +12,7 @@ import {useWeeklyReportStore} from '@src/store/useWeeklyReportStore';
 import {useExerciseModeIdx} from '@src/store/useExerciseModeIdxStore';
 import {useTimerStore} from '@src/store/useTimerStore';
 import {useExercisingStateStore} from '@src/store/useExercisingStateStore';
+import useConfirmModal from '../../../hooks/useConfirmModal';
 
 //TODO: 파일 분리
 // useSaveActivity.ts       // 운동 기록 + 게시글 저장 로직
@@ -40,6 +41,8 @@ export default function ButtonsContainer() {
   const exerciseModeIdx = useExerciseModeIdx(s => s.exerciseModeIdx);
   const getDuration = useTimerStore(s => s.getDuration);
   const duration = getDuration();
+  const {openModal, modalComponent} = useConfirmModal();
+
   const CancelButton = ({onPress, style, children}) => {
     return (
       <StyledCancelButton onPress={onPress} style={style}>
@@ -60,8 +63,14 @@ export default function ButtonsContainer() {
   };
   const handleCancel = () => {
     console.log('취소');
-    reset();
-    navigation.reset({index: 0, routes: [{name: ExercisingScreen.READY}]});
+    openModal({
+      description: '기록이 삭제됩니다. 계속하시겠습니까?',
+      confirmText: '확인',
+      onConfirm: () => {
+        reset();
+        navigation.reset({index: 0, routes: [{name: ExercisingScreen.READY}]});
+      },
+    });
   };
   const handleSavePost = async () => {
     try {
@@ -100,6 +109,7 @@ export default function ButtonsContainer() {
         }}>
         기록 완료!
       </ConfirmButton>
+      {modalComponent}
     </ButtonContainer>
   );
 }
