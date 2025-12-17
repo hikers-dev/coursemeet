@@ -40,9 +40,6 @@ export default function ValuesContainer() {
   const exerciseModeIdx = useExerciseModeIdx(s => s.exerciseModeIdx);
   const pace = useExercisingStateStore(s => s.pace);
   const getDuratinon = useTimerStore(s => s.getDuration);
-  useEffect(() => {
-    console.log('[ValuesContainer] pace:', pace);
-  }, [pace]);
   return (
     <View style={{gap: 20}}>
       <View style={{flexDirection: 'row', alignItems: 'center', gap: 10}}>

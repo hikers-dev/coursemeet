@@ -25,17 +25,25 @@ export default function MapImage({
     return null;
   }
 
-  const getBoundsFromCoordinates = coordinates => {
-    const lats = coordinates.map(coord => coord[1]);
-    const lngs = coordinates.map(coord => coord[0]);
+  function getExpandedBounds(coords, padding = 0) {
+    let minLng = Number.POSITIVE_INFINITY;
+    let minLat = Number.POSITIVE_INFINITY;
+    let maxLng = Number.NEGATIVE_INFINITY;
+    let maxLat = Number.NEGATIVE_INFINITY;
+
+    coords.forEach(([lng, lat]) => {
+      minLng = Math.min(minLng, lng);
+      minLat = Math.min(minLat, lat);
+      maxLng = Math.max(maxLng, lng);
+      maxLat = Math.max(maxLat, lat);
+    });
+
     return {
-      ne: [Math.max(...lngs), Math.max(...lats)],
-      sw: [Math.min(...lngs), Math.min(...lats)],
+      ne: [maxLng + padding, maxLat + padding],
+      sw: [minLng - padding, minLat - padding],
     };
-  };
-
-  const bounds = getBoundsFromCoordinates(geometry.coordinates);
-
+  }
+  const expandedBounds = getExpandedBounds(geometry.coordinates, 0.0005);
   const routeJSON = {
     type: 'Feature',
     geometry,
@@ -71,7 +79,15 @@ export default function MapImage({
     <Container>
       {geometry && (
         <Mapbox.MapView
-          key={`map-${geometry.coordinates[0].join('-')}`}
+          onLayout={() => {
+            setTimeout(() => {
+              mapRef.current?.setCamera({
+                bounds: expandedBounds,
+                animationDuration: 0,
+              });
+            }, 100);
+          }}
+          // key={`map-${geometry.coordinates[0].join('-')}`}
           style={{flex: 1}}
           styleURL="mapbox://styles/adenhikerz/cly772gm800ho01r14nybaii8/draft"
           compassEnabled={false}
@@ -84,25 +100,13 @@ export default function MapImage({
           zoomEnabled={scrollEnabled}
           rotateEnabled={scrollEnabled}
           pitchEnabled={scrollEnabled}>
-          <Camera
-            ref={mapRef}
-            defaultSettings={{
-              bounds: {
-                ne: bounds.ne,
-                sw: bounds.sw,
-                paddingTop: 60,
-                paddingRight: 20,
-                paddingLeft: 20,
-                paddingBottom: 60,
-              },
-            }}
-          />
+          <Camera ref={mapRef} bounds={expandedBounds} animationMode="none" />
           <Mapbox.ShapeSource id="routeSource" shape={routeJSON}>
             <Mapbox.LineLayer
               id="routeFill"
               style={{
                 lineColor: '#FC6E02',
-                lineWidth: 8,
+                lineWidth: 2,
                 lineOpacity: 0.8,
               }}
             />
@@ -112,7 +116,7 @@ export default function MapImage({
               <Mapbox.CircleLayer
                 id="circleLayer"
                 style={{
-                  circleRadius: 4,
+                  circleRadius: 2,
                   circleColor: '#FC6E02',
                 }}
               />

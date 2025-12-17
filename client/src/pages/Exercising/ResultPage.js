@@ -1,7 +1,7 @@
-import {Pressable, ScrollView, View} from 'react-native';
+import {Pressable, ScrollView, View, BackHandler} from 'react-native';
 import styled from 'styled-components/native';
-import {useEffect, useLayoutEffect} from 'react';
-import {useNavigation} from '@react-navigation/native';
+import {useEffect, useLayoutEffect, useCallback} from 'react';
+import {useNavigation, useFocusEffect} from '@react-navigation/native';
 
 import {Text4Regular, Text5Medium, Text7Bold} from '../../components/FontText';
 import {ModeSelectModal, Title} from '../../components/ReusableComponents';
@@ -35,6 +35,22 @@ export default function ResultPage() {
       navigationPresent();
     };
   }, []);
+  useFocusEffect(
+    useCallback(() => {
+      const backAction = () => {
+        return true;
+      };
+
+      const backHandler = BackHandler.addEventListener(
+        'hardwareBackPress',
+        backAction,
+      );
+
+      return () => {
+        backHandler.remove();
+      };
+    }, []),
+  );
   const {modeSelectRef, routes} = useExercisingContext();
   const setExerciseModeIdx = useExerciseModeIdx(s => s.setExerciseModeIdx);
   const startDate = useTimerStore(s => s.startDate);
@@ -87,10 +103,6 @@ export default function ResultPage() {
       </ItemContainer>
     );
   };
-
-  useEffect(() => {
-    console.log('[ResultPage] routes.length:', routes.length);
-  }, []);
 
   return (
     <Container>

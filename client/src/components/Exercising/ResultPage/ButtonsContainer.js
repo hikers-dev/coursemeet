@@ -61,7 +61,7 @@ export default function ButtonsContainer() {
   const handleCancel = () => {
     console.log('취소');
     reset();
-    navigation.navigate(ExercisingScreen.READY);
+    navigation.reset({index: 0, routes: [{name: ExercisingScreen.READY}]});
   };
   const handleSavePost = async () => {
     try {
@@ -81,7 +81,7 @@ export default function ButtonsContainer() {
       console.error('운동 기록 저장 실패:', error);
     } finally {
       reset();
-      navigation.navigate(ExercisingScreen.READY);
+      navigation.reset({index: 0, routes: [{name: ExercisingScreen.READY}]});
       setWeeklyData();
     }
   };
