@@ -2,15 +2,19 @@ import {View} from 'react-native';
 import styled from 'styled-components/native';
 
 import {useExercisingContext} from '../../../contexts/ExercisingContext';
-import {Text7Bold, Text5Medium} from '../../FontText';
-import {getModeBadge} from '../../ReusableComponents';
+import {
+  ModeBadge,
+  Text5Medium,
+  Text7Bold,
+} from '@src/components/GlobalComponents';
 import GlobalColor from '../../../GlobalColor';
 import {FormatTime} from '../../../utils/Metrics';
-import {useExerciseModeIdx} from '@src/store/useExerciseModeIdxStore';
+import {useExerciseModeTypeStore} from '@src/store/useExerciseModeTypeStore';
 import {useTimerStore} from '@src/store/useTimerStore';
 import {useExercisingStateStore} from '@src/store/useExercisingStateStore';
 import {FormatPace} from '../../../utils/Metrics';
 import {useEffect} from 'react';
+import {ExerciseMode} from '@src/constants/Constants';
 
 const RowItem = ({value, text}) => {
   const ValueText = styled(Text7Bold)`
@@ -30,21 +34,25 @@ const RowItem = ({value, text}) => {
   );
 };
 
-const modes = [
-  {type: 'walking', text: '산책'},
-  {type: 'running', text: '러닝'},
-];
+const getModeText = type => {
+  switch (type) {
+    case ExerciseMode.WALKING:
+      return '산책';
+    case ExerciseMode.RUNNING:
+      return '러닝';
+  }
+};
 
 export default function ValuesContainer() {
   const {metrics} = useExercisingContext();
-  const exerciseModeIdx = useExerciseModeIdx(s => s.exerciseModeIdx);
+  const exerciseModeType = useExerciseModeTypeStore(s => s.exerciseModeType);
   const pace = useExercisingStateStore(s => s.pace);
   const getDuratinon = useTimerStore(s => s.getDuration);
   return (
     <View style={{gap: 20}}>
       <View style={{flexDirection: 'row', alignItems: 'center', gap: 10}}>
-        {getModeBadge(modes[exerciseModeIdx].type, 27, 32)}
-        <BadgeText>{modes[exerciseModeIdx].text}</BadgeText>
+        <ModeBadge type={exerciseModeType} ICON_SIZE={27} BADGE_SIZE={32} />
+        <BadgeText>{getModeText(exerciseModeType)}</BadgeText>
       </View>
       {metrics ? (
         <View style={{gap: 20}}>

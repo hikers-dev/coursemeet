@@ -1,6 +1,9 @@
 import styled from 'styled-components/native';
 
-import {Text4Regular, Text5Medium} from '../../../components/FontText';
+import {
+  Text4Regular,
+  Text5Medium,
+} from '../../../components/GlobalComponents/FontText';
 
 import Template from './Template';
 

@@ -28,14 +28,16 @@ export default function ExerciseButtons() {
       const backAction = () => {
         openModal({
           description: '기록을 삭제할까요?',
-          confirmText: '기록 삭제',
-          onConfirm: () => {
-            navigation.goBack();
-            stopTracking();
-            resetTimer();
-            stopTracking();
-            resetTrackingData();
-            setPace(0);
+          confirm: {
+            onConfirm: () => {
+              navigation.goBack();
+              stopTracking();
+              resetTimer();
+              stopTracking();
+              resetTrackingData();
+              setPace(0);
+            },
+            text: '기록 삭제',
           },
         });
         return true;
@@ -65,12 +67,16 @@ export default function ExerciseButtons() {
   const handleEndExercise = () => {
     openModal({
       description: '운동을 끝내시겠습니까?',
-      confirmText: '운동 종료',
-      confirmColor: GlobalColor.Orange[2],
-      onConfirm: () => {
-        setExerciseType('end');
-        pauseTimer();
-        stopTracking();
+      confirm: {
+        onConfirm: () => {
+          setExerciseType('end');
+          pauseTimer();
+          stopTracking();
+        },
+        text: '운동 종료',
+        style: {
+          backgroundColor: GlobalColor.Orange[2],
+        },
       },
     });
   };
@@ -78,8 +84,10 @@ export default function ExerciseButtons() {
   const handleExecption = () => {
     openModal({
       description: '운동 기록이 너무 짧아 저장할 수 없습니다.',
-      confirmText: '확인',
-      onConfirm: () => {},
+      confirm: {
+        onConfirm: () => {},
+        text: '확인',
+      },
     });
   };
 
@@ -95,7 +103,14 @@ export default function ExerciseButtons() {
         <>
           {/* <Animated.View> */}
           <CustomPressable
-            onPress={routes.length > 2 ? handleEndExercise : handleExecption}>
+            onPress={() => {
+              console.log(routes);
+              if (routes.length > 2) {
+                handleEndExercise();
+              } else {
+                handleExecption();
+              }
+            }}>
             <Icons.ExercisingStopIcon color={'#292929'} />
           </CustomPressable>
           {/* </Animated.View> */}

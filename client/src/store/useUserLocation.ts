@@ -1,11 +1,13 @@
 import {create} from 'zustand';
 import {combine} from 'zustand/middleware';
 
+type LocationType = [longitude: number, latitude: number] | [];
+
 type UserLocationState = {
-  userLocation: number[];
+  userLocation: LocationType;
 };
 type UserLocationActions = {
-  setUserLocation: (location: [number, number]) => void;
+  setUserLocation: (location: LocationType) => void;
 };
 
 const initialUserLocationState: UserLocationState = {
@@ -16,7 +18,7 @@ export const useUserLocationStore = create(
   combine(
     initialUserLocationState,
     (set): UserLocationActions => ({
-      setUserLocation: (location: [number, number]) =>
+      setUserLocation: (location: LocationType) =>
         set({userLocation: location}),
     }),
   ),

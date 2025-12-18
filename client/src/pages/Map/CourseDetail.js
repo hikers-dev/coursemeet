@@ -2,10 +2,9 @@ import {useState, useEffect} from 'react';
 import styled from 'styled-components/native';
 
 import {getCourseById} from '../../api/DatabaseApiController';
+import {MapImage, Title} from '@src/components/GlobalComponents';
 
 import CourseInfo from '../../components/Course/CourseInfo';
-import {Title} from '../../components/ReusableComponents';
-import MapImage from '../../components/MapImage';
 
 // TODO: 세부적인 디자인 수정필요
 function parseWKTLineString(wkt) {
@@ -28,13 +27,15 @@ export default function CourseDetail({route}) {
   const [course, setCourse] = useState(null);
 
   useEffect(() => {
-    getCourseById(courseId)
-      .then(response => {
-        setCourse(response.data);
-      })
-      .catch(error => {
+    const fetch = async () => {
+      try {
+        const response = await getCourseById(courseId);
+        setCourse(response.data.data);
+      } catch (error) {
         console.error('CourseDetail error:', error);
-      });
+      }
+    };
+    fetch();
   }, [courseId]);
   useEffect(() => {
     if (course) {

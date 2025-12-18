@@ -287,7 +287,8 @@ export const getWeeklyReport = () =>
 export const postActivitiyWithPost = (payload: {
   title: string;
   content: string;
-  activityType: string;
+  // https://github.com/HyunJong00/CourseMeet/blob/5dfaeda46cc049b2a872b7cfb93f75c728ef7985/server/cosmit/src/main/java/com/oru/cosmit/post/dto/CreateActivityWithPostRequestDto.java#L25
+  activityType: 'WALKING' | 'RUNNING' | 'CYCLING';
   time: string;
   duration: number;
   averageSpeed: number;

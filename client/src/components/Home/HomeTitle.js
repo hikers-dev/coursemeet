@@ -2,18 +2,17 @@ import {useEffect, useState} from 'react';
 import {Image, Pressable, View} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import styled from 'styled-components/native';
-
-import {BottomTabs} from '../../constants/ScreenNames';
-import GlobalColor from '../../GlobalColor';
-import {Title} from '../ReusableComponents';
-import {Text7Bold} from '../FontText';
-import Icons from '../../../assets/svg';
 import Animated, {
   interpolate,
   useAnimatedStyle,
   useSharedValue,
   withSpring,
 } from 'react-native-reanimated';
+
+import {BottomTabs} from '../../constants/ScreenNames';
+import {Text7Bold, Title} from '../GlobalComponents';
+import GlobalColor from '../../GlobalColor';
+import Icons from '../../../assets/svg';
 
 import FilterModal from './FilterModal';
 
@@ -93,11 +92,7 @@ export default function HomeTitle() {
 
   return (
     <>
-      <Title
-        goBack={false}
-        titleComponent={titleComponent}
-        buttons={titleButtons}
-      />
+      <Title goBack={false} title={titleComponent} buttons={titleButtons} />
       <FilterModal
         isFilterOpen={isFilterOpen}
         setIsFilterOpen={setIsFilterOpen}

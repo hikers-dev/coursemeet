@@ -1,12 +1,14 @@
 import {Pressable} from 'react-native';
 
+import {useUserLocationStore} from '@src/store/useUserLocation';
 import {useMapContext} from '../../contexts/MapContext';
 import GlobalColor from '../../GlobalColor';
 import Icons from '../../../assets/svg';
 
 /** 맵 화면이 현재 위치로 이동합니다 */
 export default function CurLocationButton() {
-  const {cameraRef, userLocation} = useMapContext();
+  const {cameraRef} = useMapContext();
+  const userLocation = useUserLocationStore(state => state.userLocation);
 
   return (
     <Pressable

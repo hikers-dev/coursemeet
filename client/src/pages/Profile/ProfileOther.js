@@ -2,7 +2,7 @@ import {useNavigation} from '@react-navigation/native';
 import styled from 'styled-components/native';
 import {useState, useEffect} from 'react';
 
-import {Title} from '../../components/ReusableComponents';
+import {Title} from '@src/components/GlobalComponents';
 import GlobalColor from '../../GlobalColor';
 import {getUserById} from '@src/api/DatabaseApiController';
 

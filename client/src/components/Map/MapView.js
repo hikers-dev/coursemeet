@@ -3,13 +3,20 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import Mapbox, {Camera, UserLocation} from '@rnmapbox/maps';
 import styled from 'styled-components/native';
 
-import {SCREEN_HEIGHT, SCREEN_WIDTH} from '../../constants/Constants';
+import {
+  ExerciseMode,
+  SCREEN_HEIGHT,
+  SCREEN_WIDTH,
+} from '../../constants/Constants';
 import {
   BboxFormatter,
   LineStringFormatter,
 } from '../../utils/CourseTextFomatter';
 import {getCourses} from '../../api/DatabaseApiController';
 import {useMapContext} from '../../contexts/MapContext';
+import {useMapStateStore} from '@src/store/useMapStateStore';
+import {useUserLocationStore} from '@src/store/useUserLocation';
+import {useFetchLocationOnce} from '@src/hooks/useFetchLocation';
 
 Mapbox.setAccessToken(
   'pk.eyJ1IjoiYWRlbmhpa2VyeiIsImEiOiJjbHk2d3JwajMwYTF3MmxwdTl5Mmw5OHloIn0.HvugEZDY5j1Qag2l3dxf5g',
@@ -25,19 +32,20 @@ const COLORS = [
   '#FC4C02', // orange
 ];
 
+// TODO: 아직 맵이 불러와지지 않았을 때 모드 변경 시 에러?
+
 export default function MapView() {
   const insets = useSafeAreaInsets();
-  const {
-    courses,
-    cameraRef,
-    userLocation,
-    setUserLocation,
-    setCourses,
-    carouselRef,
-  } = useMapContext();
+  const {cameraRef, carouselRef} = useMapContext();
+  const courses = useMapStateStore(state => state.courses);
+  const userLocation = useUserLocationStore(state => state.userLocation);
+  const setUserLocation = useUserLocationStore(state => state.setUserLocation);
+  const setCourses = useMapStateStore(state => state.setCourses);
   const [lineFeatures, setLineFeatures] = useState({});
   const [selectedLineId, setSelectedLineId] = useState(null);
   const [bounds, setBounds] = useState({});
+
+  useFetchLocationOnce();
 
   /**
    * courses가 변경되었을 때
@@ -105,7 +113,7 @@ export default function MapView() {
    * 2. courses를 설정
    */
   const onLayout = () => {
-    getCourses()
+    getCourses(ExerciseMode.ALL)
       .then(res => {
         const response_data = res.data;
         if (response_data.success) {

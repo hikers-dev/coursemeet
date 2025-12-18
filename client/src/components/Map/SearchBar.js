@@ -1,17 +1,19 @@
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import styled from 'styled-components/native';
 
+import {useMapStateStore} from '@src/store/useMapStateStore';
+import {Text4Regular} from '../GlobalComponents/FontText';
 import {useMapContext} from '../../contexts/MapContext';
-import {getMode} from '../ReusableComponents';
+import {GetMode} from '@src/utils/GetMode';
 import GlobalColor from '../../GlobalColor';
-import {Text4Regular} from '../FontText';
 import Icons from '../../../assets/svg';
 
 // TODO: ALL 아이콘 높이가 달라서 형태가 바뀌는거 수정
 
 export default function SearchBar() {
   const insets = useSafeAreaInsets();
-  const {modeSelectRef, modeIdx} = useMapContext();
+  const {modeSelectRef} = useMapContext();
+  const currentMode = useMapStateStore(state => state.currentMode);
 
   return (
     <Container style={{marginTop: insets.top + 10}}>
@@ -19,7 +21,7 @@ export default function SearchBar() {
         onPress={() => {
           modeSelectRef.current?.present();
         }}>
-        {getMode(modeIdx, true).icon}
+        {GetMode(currentMode, true).icon}
         {Icons.ArrowIcon({rotate: 0, color: GlobalColor.Orange[3]})}
       </Mode>
       {/* <Input

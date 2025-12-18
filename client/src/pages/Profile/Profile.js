@@ -4,7 +4,7 @@ import styled from 'styled-components/native';
 
 import {ProfileScreen} from '../../constants/ScreenNames';
 import UserInformation from '../../components/Profile/UserInformation';
-import {Title} from '../../components/ReusableComponents';
+import {Title} from '@src/components/GlobalComponents';
 import GlobalColor from '../../GlobalColor';
 import Icons from '../../../assets/svg';
 

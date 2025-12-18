@@ -2,10 +2,10 @@ import {useNavigation} from '@react-navigation/native';
 import styled from 'styled-components/native';
 
 import useConfirmModal from '../../hooks/useConfirmModal';
+import {Title} from '@src/components/GlobalComponents';
 import {logout, withdraw} from '@src/auth/AuthService';
 import GlobalColor from '../../GlobalColor';
 
-import {Title} from '../../components/ReusableComponents';
 import SettingSection from '../../components/Profile/SettingSection';
 
 export default function Setting() {
@@ -39,7 +39,7 @@ export default function Setting() {
                   openModal({
                     title: '로그아웃',
                     description: '정말로 로그아웃 하시겠습니까?',
-                    onConfirm: logout,
+                    confirm: {onConfirm: logout},
                   }),
               },
               {
@@ -48,7 +48,7 @@ export default function Setting() {
                   openModal({
                     title: '탈퇴하기',
                     description: '정말로 탈퇴 하시겠습니까?',
-                    onConfirm: withdraw,
+                    confirm: {onConfirm: withdraw},
                   });
                 },
               },

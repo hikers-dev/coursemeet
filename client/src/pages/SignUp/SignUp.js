@@ -9,7 +9,7 @@ import {SignUpScreen} from '../../constants/ScreenNames';
 import {setItemByString} from '../../api/AsyncStorage';
 import {STORAGE_KEYS} from '../../constants/Constants';
 import {userInfoStore} from '@src/store/UserInfoStore';
-import {Text7Bold} from '../../components/FontText';
+import {Text7Bold} from '../../components/GlobalComponents/FontText';
 import GlobalColor from '../../GlobalColor';
 import Icons from '@assets/svg';
 

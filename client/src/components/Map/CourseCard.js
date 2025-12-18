@@ -1,14 +1,15 @@
 import styled from 'styled-components/native';
 import {useNavigation} from '@react-navigation/native';
 
-import {Text6SemiBold, Text4Regular} from '../FontText';
 import GlobalColor from '../../GlobalColor';
 import Icons from '../../../assets/svg';
 import {MapScreen} from '../../constants/ScreenNames';
-import MapImage from '../MapImage';
-
-import {getModeBadge} from '../ReusableComponents';
-import {useEffect} from 'react';
+import {
+  MapImage,
+  ModeBadge,
+  Text4Regular,
+  Text6SemiBold,
+} from '../GlobalComponents';
 
 // TODO: 각 코스의 이미지, 정보 추가 (API 연동)
 // TODO: 코스 상세보기로 이동기능 추가
@@ -57,7 +58,7 @@ export default function CourseCard({item}) {
         <TitleText numberOfLines={1}>{item.name}</TitleText>
 
         <InnerContainer style={{gap: 8}}>
-          {getModeBadge(item.type)}
+          <ModeBadge type={item.type} />
           <InfoText>
             {item.distance / 1000}km ∙ {item.altitude}m
           </InfoText>

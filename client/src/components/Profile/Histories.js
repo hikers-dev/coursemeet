@@ -1,5 +1,5 @@
 import styled from 'styled-components/native';
-import {Text5Medium} from '../FontText';
+import {Text5Medium} from '../GlobalComponents/FontText';
 import GlobalColor from '../../GlobalColor';
 
 export default function Histories() {
