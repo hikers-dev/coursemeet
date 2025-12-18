@@ -56,7 +56,7 @@ export default function ButtonsContainer() {
       <StyledConfirmButton
         onPress={onPress}
         style={style}
-        disabled={(title && content) || isPending ? false : true}>
+        disabled={title && content && !isPending ? false : true}>
         <ConfirmText> {isPending ? '저장중...' : children}</ConfirmText>
       </StyledConfirmButton>
     );
