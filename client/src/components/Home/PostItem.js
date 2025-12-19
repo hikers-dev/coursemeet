@@ -3,12 +3,12 @@ import {View} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import styled from 'styled-components/native';
 
-import {Text5Medium, Text6SemiBold} from '../FontText';
+import {Text5Medium, Text6SemiBold} from '../GlobalComponents/FontText';
 import {HomeScreen} from '../../constants/ScreenNames';
 import GlobalColor from '../../GlobalColor';
 import Icons from '../../../assets/svg';
 
-import MapImage from '../MapImage';
+import MapImage from '../GlobalComponents/MapImage';
 // TODO: 좋아요, 댓글 갯수 api
 
 export default function PostItem({nickname, date, title, contents = false}) {

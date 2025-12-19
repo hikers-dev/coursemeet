@@ -1,6 +1,6 @@
-import {useRef} from 'react';
 import Carousel from 'react-native-reanimated-carousel';
 
+import {useMapStateStore} from '@src/store/useMapStateStore';
 import {useMapContext} from '../../contexts/MapContext';
 import {WINDOW_WIDTH} from '../../constants/Constants';
 
@@ -11,7 +11,8 @@ import CourseCard from './CourseCard';
 // TODO: 아무것도 선택되지 않았을 때 슬라이더 내리기
 
 export default function CourseInfoSlider() {
-  const {courses, carouselRef} = useMapContext();
+  const {carouselRef} = useMapContext();
+  const courses = useMapStateStore(state => state.courses);
 
   return (
     <Carousel

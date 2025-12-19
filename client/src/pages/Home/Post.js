@@ -2,14 +2,15 @@ import {useRef} from 'react';
 import {ScrollView, View} from 'react-native';
 import styled from 'styled-components/native';
 
-import {getModeBadge, Title} from '../../components/ReusableComponents';
+import GlobalColor from '../../GlobalColor';
 import {
+  ModeBadge,
   Text4Regular,
   Text5Medium,
   Text6SemiBold,
   Text7Bold,
-} from '../../components/FontText';
-import GlobalColor from '../../GlobalColor';
+  Title,
+} from '@src/components/GlobalComponents';
 
 import PostItem from '../../components/Home/PostItem';
 
@@ -75,7 +76,7 @@ export default function Post({route}) {
         <ExerciseInfoContent>
           <View>
             <TypeNTime>
-              {getModeBadge(SAMPLE_DATA.exercise_type)}
+              <ModeBadge type={SAMPLE_DATA.exercise_type} />
               <ValueText>
                 {EtoH(SAMPLE_DATA.exercise_type)}({SAMPLE_DATA.exercise_date})
               </ValueText>

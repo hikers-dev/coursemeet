@@ -4,7 +4,10 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import styled from 'styled-components/native';
 
-import {Text6SemiBold, Text7Bold} from '../../components/FontText';
+import {
+  Text6SemiBold,
+  Text7Bold,
+} from '../../components/GlobalComponents/FontText';
 import {requireAllPermissions} from '../../utils/Permissions';
 import {SignUpScreen} from '../../constants/ScreenNames';
 import GlobalColor from '../../GlobalColor';

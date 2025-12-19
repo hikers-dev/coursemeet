@@ -15,10 +15,10 @@ import {
   WINDOW_HEIGHT,
   WINDOW_WIDTH,
 } from '../../constants/Constants';
+import {useMapStateStore} from '@src/store/useMapStateStore';
 import {userInfoStore} from '@src/store/UserInfoStore';
-import {useMapContext} from '../../contexts/MapContext';
+import {Text7Bold} from '../GlobalComponents/FontText';
 import GlobalColor from '../../GlobalColor';
-import {Text7Bold} from '../FontText';
 import Icons from '../../../assets/svg';
 
 import CourseCard from './CourseCard';
@@ -32,7 +32,7 @@ import CourseCard from './CourseCard';
 
 export default function CoursesBottomSheet() {
   const insets = useSafeAreaInsets();
-  const {courses} = useMapContext();
+  const courses = useMapStateStore(state => state.courses);
   const bottomSheetRef = useRef(null);
   const nickname = useStore(userInfoStore, state => state.nickname);
 

@@ -1,8 +1,14 @@
 import styled from 'styled-components/native';
-import {Text4Regular, Text5Medium, Text7Bold} from '../FontText';
-import {getModeBadge} from '../ReusableComponents';
+
+import {
+  ModeBadge,
+  Text4Regular,
+  Text5Medium,
+  Text7Bold,
+} from '../GlobalComponents';
 
 export default function CourseInfo({item}) {
+  if (!item) return null;
   return (
     <Container>
       <CourseHeader>
@@ -18,7 +24,9 @@ export default function CourseInfo({item}) {
         <InfoRow>
           <InfoItem>
             <Label>운동 분류</Label>
-            <TypeIcon> {getModeBadge(item?.type, 30, 35)}</TypeIcon>
+            <TypeIcon>
+              <ModeBadge type={item?.type} ICON_SIZE={30} BADGE_SIZE={35} />
+            </TypeIcon>
           </InfoItem>
 
           <InfoItem>

@@ -11,15 +11,15 @@ import styled from 'styled-components/native';
 
 import {useExercisingContext} from '../../contexts/ExercisingContext';
 import {ExercisingScreen} from '../../constants/ScreenNames';
-import {BOTTOM_TAB_HEIGHT} from '../../constants/Constants';
+import {BOTTOM_TAB_HEIGHT, ExerciseMode} from '../../constants/Constants';
+import {useExerciseModeTypeStore} from '@src/store/useExerciseModeTypeStore';
+import {useExerciseTypeStore} from '@src/store/useExerciseTypeStore';
+import {useTimerStore} from '@src/store/useTimerStore';
 
 import DefaultViewPage from '../../components/Exercising/PagerView/DefaultViewPage';
 import DotIndicator from '../../components/Exercising/PagerView/DotIndicator';
 import MapViewPage from '../../components/Exercising/PagerView/MapViewPage';
 import ExerciseButtons from '../../components/Exercising/PagerView/ExerciseButtons';
-import {useExerciseModeIdx} from '@src/store/useExerciseModeIdxStore';
-import {useExerciseTypeStore} from '@src/store/useExerciseTypeStore';
-import {useTimerStore} from '@src/store/useTimerStore';
 
 const AnimatedPagerView = Animated.createAnimatedComponent(PagerView);
 
@@ -45,7 +45,7 @@ export default function Exercising() {
   const startTimer = useTimerStore(s => s.startTimer);
   const resetTimer = useTimerStore(s => s.resetTimer);
   const exerciseType = useExerciseTypeStore(s => s.exerciseState);
-  const {exerciseModeIdx} = useExerciseModeIdx(s => s.exerciseModeIdx);
+  const exerciseModeType = useExerciseModeTypeStore(s => s.exerciseModeType);
   const offset = useSharedValue(0);
   const navigation = useNavigation();
   const navigationParent = navigation.getParent();
@@ -72,9 +72,9 @@ export default function Exercising() {
   useEffect(() => {
     let exerciseType = 'walk';
 
-    if (exerciseModeIdx === 1) {
+    if (exerciseModeType === ExerciseMode.RUNNING) {
       exerciseType = 'run';
-    } else if (exerciseModeIdx === 0) {
+    } else if (exerciseModeType === ExerciseMode.WALKING) {
       exerciseType = 'walk';
     }
 

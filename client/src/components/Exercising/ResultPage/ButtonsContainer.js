@@ -2,14 +2,14 @@ import styled from 'styled-components/native';
 
 import {usePostActivitiyWithPost} from '../../../queries/usePostActivitiyWithPost';
 import {useExercisingContext} from '../../../contexts/ExercisingContext';
-import {Text6SemiBold, Text7Bold} from '../../FontText';
+import {Text6SemiBold, Text7Bold} from '../../GlobalComponents/FontText';
 import GlobalColor from '../../../GlobalColor';
 import {ToLineString} from '../../../utils/ToLineString';
 import {useNavigation} from '@react-navigation/native';
 import {ExercisingScreen} from '../../../constants/ScreenNames';
 import {usePostInputStore} from '@src/store/usePostInputStore';
 import {useWeeklyReportStore} from '@src/store/useWeeklyReportStore';
-import {useExerciseModeIdx} from '@src/store/useExerciseModeIdxStore';
+import {useExerciseModeTypeStore} from '@src/store/useExerciseModeTypeStore';
 import {useTimerStore} from '@src/store/useTimerStore';
 import {useExercisingStateStore} from '@src/store/useExercisingStateStore';
 import useConfirmModal from '../../../hooks/useConfirmModal';
@@ -38,7 +38,10 @@ export default function ButtonsContainer() {
   };
   const navigation = useNavigation();
   const {resetTrackingData, routes, metrics} = useExercisingContext();
-  const exerciseModeIdx = useExerciseModeIdx(s => s.exerciseModeIdx);
+  const exerciseModeType = useExerciseModeTypeStore(s => s.exerciseModeType);
+  const getPostActivityType = useExerciseModeTypeStore(
+    s => s.getPostActivityType,
+  );
   const getDuration = useTimerStore(s => s.getDuration);
   const duration = getDuration();
   const {openModal, modalComponent} = useConfirmModal();
@@ -65,10 +68,15 @@ export default function ButtonsContainer() {
     console.log('취소');
     openModal({
       description: '기록이 삭제됩니다. 계속하시겠습니까?',
-      confirmText: '확인',
-      onConfirm: () => {
-        reset();
-        navigation.reset({index: 0, routes: [{name: ExercisingScreen.READY}]});
+      confirm: {
+        onConfirm: () => {
+          reset();
+          navigation.reset({
+            index: 0,
+            routes: [{name: ExercisingScreen.READY}],
+          });
+        },
+        text: '확인',
       },
     });
   };
@@ -77,7 +85,7 @@ export default function ButtonsContainer() {
       await mutateAsync({
         title: title,
         content: content,
-        activityType: exerciseModeIdx === 0 ? 'WALKING' : 'RUNNING',
+        activityType: getPostActivityType(exerciseModeType),
         time: startDate.toISOString(),
         duration: duration,
         averageSpeed: (metrics.distance * 1000) / duration, // 평균 속도 = 거리 / 시간

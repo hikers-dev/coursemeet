@@ -9,7 +9,7 @@ import Animated, {
 import styled from 'styled-components/native';
 
 import GlobalColor from '../../GlobalColor';
-import {Text5Medium} from '../FontText';
+import {Text5Medium} from '../GlobalComponents/FontText';
 import Icons from '../../../assets/svg';
 
 export default function FilterModal({isFilterOpen, setIsFilterOpen}) {

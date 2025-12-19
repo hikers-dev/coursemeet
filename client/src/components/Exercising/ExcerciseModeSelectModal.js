@@ -1,15 +1,18 @@
 import {useNavigation} from '@react-navigation/native';
 
 import {useExercisingContext} from '../../contexts/ExercisingContext';
-import {getMode, ModeSelectModal} from '../ReusableComponents';
 import {ExercisingScreen} from '../../constants/ScreenNames';
-import {useExerciseModeIdx} from '@src/store/useExerciseModeIdxStore';
+import {useExerciseModeTypeStore} from '@src/store/useExerciseModeTypeStore';
 import {useExerciseTypeStore} from '@src/store/useExerciseTypeStore';
+import {ModeSelectModal} from '../GlobalComponents';
+import {GetMode} from '@src/utils/GetMode';
 
 export default function ExcerciseModeSelectModal() {
   const {modeSelectRef} = useExercisingContext();
   const setExerciseType = useExerciseTypeStore(s => s.setExerciseState);
-  const setExerciseModeIdx = useExerciseModeIdx(s => s.setExerciseModeIdx);
+  const setExerciseModeType = useExerciseModeTypeStore(
+    s => s.setExerciseModeType,
+  );
   const navigation = useNavigation();
 
   return (
@@ -17,13 +20,13 @@ export default function ExcerciseModeSelectModal() {
       ref={modeSelectRef}
       title="운동 종류 선택"
       containAll={false}
-      onSelected={idx => {
+      onSelected={type => {
         console.log(
-          `[ExcerciseModeSelectModal] idx: ${idx} name: ${
-            getMode(idx, false).name
+          `[ExcerciseModeSelectModal] type: ${type} name: ${
+            GetMode(type, false).name
           }`,
         );
-        setExerciseModeIdx(idx);
+        setExerciseModeType(type);
         setExerciseType('running');
         navigation.navigate(ExercisingScreen.EXERCISING);
       }}

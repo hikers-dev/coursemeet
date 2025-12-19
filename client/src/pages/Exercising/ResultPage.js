@@ -3,21 +3,26 @@ import styled from 'styled-components/native';
 import {useEffect, useLayoutEffect, useCallback} from 'react';
 import {useNavigation, useFocusEffect} from '@react-navigation/native';
 
-import {Text4Regular, Text5Medium, Text7Bold} from '../../components/FontText';
-import {ModeSelectModal, Title} from '../../components/ReusableComponents';
+import {
+  MapImage,
+  ModeSelectModal,
+  Text4Regular,
+  Text5Medium,
+  Text7Bold,
+  Title,
+} from '@src/components/GlobalComponents';
 import {useExercisingContext} from '../../contexts/ExercisingContext';
 import GlobalColor from '../../GlobalColor';
 import Icons from '../../../assets/svg';
 import {BOTTOM_TAB_HEIGHT} from '../../constants/Constants';
 import {ToArray} from '@src/utils/ToArray';
-import {useExerciseModeIdx} from '@src/store/useExerciseModeIdxStore';
+import {useExerciseModeTypeStore} from '@src/store/useExerciseModeTypeStore';
 import {useTimerStore} from '@src/store/useTimerStore';
 
 import TitleInput from '../../components/Exercising/ResultPage/TitleInput';
 import ContentInput from '../../components/Exercising/ResultPage/ContentInput';
 import ValuesContainer from '../../components/Exercising/ResultPage/ValuesContainer';
 import ButtonsContainer from '../../components/Exercising/ResultPage/ButtonsContainer';
-import MapImage from '../../components/MapImage';
 
 // TODO: 뒤로가기 핸들링
 
@@ -52,7 +57,9 @@ export default function ResultPage() {
     }, []),
   );
   const {modeSelectRef, routes} = useExercisingContext();
-  const setExerciseModeIdx = useExerciseModeIdx(s => s.setExerciseModeIdx);
+  const setExerciseModeType = useExerciseModeTypeStore(
+    s => s.setExerciseModeType,
+  );
   const startDate = useTimerStore(s => s.startDate);
 
   const realGeometry = ToArray(routes);
@@ -165,7 +172,7 @@ export default function ResultPage() {
         ref={modeSelectRef}
         title="운동 종류 선택"
         containAll={false}
-        onSelected={idx => setExerciseModeIdx(idx)}
+        onSelected={type => setExerciseModeType(type)}
       />
     </Container>
   );

@@ -1,5 +1,5 @@
 import styled from 'styled-components/native';
-import {Text4Regular, Text6SemiBold} from '../FontText';
+import {Text4Regular, Text6SemiBold} from '../GlobalComponents/FontText';
 import GlobalColor from '../../GlobalColor';
 import {View} from 'react-native';
 import Icons from '../../../assets/svg';
@@ -7,7 +7,7 @@ import {useEffect, useState} from 'react';
 
 import {getWeeklyReport} from '../../api/DatabaseApiController';
 import {useWeeklyReportStore} from '@src/store/useWeeklyReportStore';
-import {getTime} from '../../utils/getTime';
+import {getTime} from '../../utils/GetTime';
 
 export default function WeeklyReport() {
   const weeklyData = useWeeklyReportStore(state => state.weeklyData);

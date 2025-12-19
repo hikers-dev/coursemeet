@@ -1,12 +1,12 @@
 import {createStore} from 'zustand';
 import {combine} from 'zustand/middleware';
 
-type UserInfo = {
+interface UserInfo {
   nickname: string;
   email: string;
   accessToken: string;
   refreshToken: string;
-};
+}
 
 const initialUserInfo: UserInfo = {
   nickname: '',

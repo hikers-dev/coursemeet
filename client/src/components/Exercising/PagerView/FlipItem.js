@@ -6,7 +6,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import styled from 'styled-components/native';
 
-import {Text6SemiBold, Text7Bold} from '../../FontText';
+import {Text6SemiBold, Text7Bold} from '../../GlobalComponents/FontText';
 import GlobalColor from '../../../GlobalColor';
 import {View} from 'react-native';
 

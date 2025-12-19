@@ -3,7 +3,7 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {useNavigation} from '@react-navigation/native';
 import styled from 'styled-components/native';
 
-import {Text7Bold} from '../../../components/FontText';
+import {Text7Bold} from '../../../components/GlobalComponents/FontText';
 import GlobalColor from '../../../GlobalColor';
 import Icons from '../../../../assets/svg';
 

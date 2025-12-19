@@ -11,7 +11,11 @@ import Animated, {
 } from 'react-native-reanimated';
 import {useStore} from 'zustand';
 
-import {Text4Regular, Text5Medium, Text7Bold} from '../../components/FontText';
+import {
+  Text4Regular,
+  Text5Medium,
+  Text7Bold,
+} from '../../components/GlobalComponents/FontText';
 import {postNicknameDuplicate} from '../../api/DatabaseApiController';
 import {userInfoStore} from '@src/store/UserInfoStore';
 import {secondSignUp} from '@src/auth/AuthService';

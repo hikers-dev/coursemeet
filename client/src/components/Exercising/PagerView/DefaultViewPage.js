@@ -10,7 +10,7 @@ import Animated, {
 import styled from 'styled-components/native';
 
 import {useExercisingContext} from '../../../contexts/ExercisingContext';
-import {Text6SemiBold, Text8ExtraBold} from '../../FontText';
+import {Text6SemiBold, Text8ExtraBold} from '../../GlobalComponents/FontText';
 import GlobalColor from '../../../GlobalColor';
 
 import FlipItem from './FlipItem';
