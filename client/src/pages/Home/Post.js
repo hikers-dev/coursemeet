@@ -2,7 +2,7 @@ import {useRef} from 'react';
 import {ScrollView, View} from 'react-native';
 import styled from 'styled-components/native';
 
-import GlobalColor from '../../GlobalColor';
+import GlobalColor from '../../constants/globalColor';
 import {
   ModeBadge,
   Text4Regular,
@@ -116,10 +116,10 @@ export default function Post({route}) {
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      background-color: ${GlobalColor.GrayScale[20]};
+      background-color: ${GlobalColor.GRAY[20]};
     `;
     const Nickname = styled(Text6SemiBold)`
-      color: ${GlobalColor.GrayScale[110]};
+      color: ${GlobalColor.GRAY[110]};
       font-size: 14px;
     `;
     const Date = styled(Text5Medium)`
@@ -127,7 +127,7 @@ export default function Post({route}) {
       font-size: 11px;
     `;
     const Content = styled(Text4Regular)`
-      color: ${GlobalColor.GrayScale[110]};
+      color: ${GlobalColor.GRAY[110]};
       font-size: 15px;
     `;
     return (
@@ -155,7 +155,7 @@ export default function Post({route}) {
         />
 
         <CommentsContainer>
-          <Text7Bold style={{color: GlobalColor.GrayScale[130], fontSize: 15}}>
+          <Text7Bold style={{color: GlobalColor.GRAY[130], fontSize: 15}}>
             댓글
           </Text7Bold>
           <Comment
@@ -187,7 +187,7 @@ const Container = styled.KeyboardAvoidingView`
 `;
 
 const Content = styled(Text4Regular)`
-  color: ${GlobalColor.GrayScale[110]};
+  color: ${GlobalColor.GRAY[110]};
   font-size: 15px;
   margin-bottom: 20px;
 `;
@@ -212,7 +212,7 @@ const RowContainer = styled.View`
 `;
 
 const ValueText = styled(Text6SemiBold)`
-  color: ${GlobalColor.GrayScale[110]};
+  color: ${GlobalColor.GRAY[110]};
   font-size: 16px;
 `;
 
@@ -220,7 +220,7 @@ const CommentsContainer = styled.View`
   margin: 0 20px;
   padding: 11px 0;
   border-top-width: 1px;
-  border-color: ${GlobalColor.GrayScale.border};
+  border-color: ${GlobalColor.GRAY.BORDER};
   gap: 20px;
 `;
 
@@ -228,17 +228,17 @@ const CommentInputContainer = styled.Pressable`
   padding: 16px 24px;
   border-radius: 8px 8px 0 0;
   border-width: 1px;
-  border-color: ${GlobalColor.GrayScale.border};
+  border-color: ${GlobalColor.GRAY.BORDER};
 `;
 
 const CommentInput = styled.TextInput.attrs({
   placeholder: '댓글 입력...',
-  placeholderTextColor: GlobalColor.GrayScale[70],
+  placeholderTextColor: GlobalColor.GRAY[70],
 })`
   border-radius: 4px;
   background-color: #f6f6f8;
   font-family: 'Pretendard-Regular';
   font-size: 13px;
   font-weight: 400;
-  color: ${GlobalColor.GrayScale[125]};
+  color: ${GlobalColor.GRAY[125]};
 `;

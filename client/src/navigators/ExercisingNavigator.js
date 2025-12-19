@@ -1,6 +1,6 @@
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 
-import {ExercisingScreen} from '../constants/ScreenNames';
+import {exercisingScreen} from '../constants/screenNames';
 
 import {ExercisingProvider} from '../contexts/ExercisingContext';
 import ReadyPage from '../pages/Exercising/ReadyPage';
@@ -14,13 +14,13 @@ export default function ExercisingNavigator() {
     <ExercisingProvider>
       <Stack.Navigator
         screenOptions={{headerShown: false}}
-        initialRouteName={ExercisingScreen.READY}>
-        <Stack.Screen name={ExercisingScreen.READY} component={ReadyPage} />
+        initialRouteName={exercisingScreen.READY}>
+        <Stack.Screen name={exercisingScreen.READY} component={ReadyPage} />
         <Stack.Screen
-          name={ExercisingScreen.EXERCISING}
+          name={exercisingScreen.EXERCISING}
           component={Exercising}
         />
-        <Stack.Screen name={ExercisingScreen.RESULT} component={ResultPage} />
+        <Stack.Screen name={exercisingScreen.RESULT} component={ResultPage} />
       </Stack.Navigator>
     </ExercisingProvider>
   );

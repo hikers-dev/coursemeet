@@ -11,14 +11,14 @@ import styled from 'styled-components/native';
 
 import {useExercisingContext} from '../../../contexts/ExercisingContext';
 import {Text6SemiBold, Text8ExtraBold} from '../../GlobalComponents/FontText';
-import GlobalColor from '../../../GlobalColor';
+import GlobalColor from '../../../constants/globalColor';
 
 import FlipItem from './FlipItem';
-import {CalculatePace, FormatTime} from '../../../utils/Metrics';
+import {calculatePace, formatTime} from '../../../utils/metrics';
 import {useExerciseTypeStore} from '@src/store/useExerciseTypeStore';
 import {useTimerStore} from '../../../store/useTimerStore';
 import {useExercisingStateStore} from '@src/store/useExercisingStateStore';
-import {FormatPace} from '../../../utils/Metrics';
+import {formatPace} from '../../../utils/metrics';
 
 export default function DefaultViewPage() {
   const {cadence, metrics} = useExercisingContext();
@@ -48,7 +48,7 @@ export default function DefaultViewPage() {
   //pace 계산
   useEffect(() => {
     if (metrics && duration > 0) {
-      setPace(CalculatePace(metrics.distance, duration));
+      setPace(calculatePace(metrics.distance, duration));
     }
   }, [metrics, duration]);
 
@@ -63,7 +63,7 @@ export default function DefaultViewPage() {
     },
     PACE: {
       text: '페이스',
-      value: pace && pace < 6000 ? FormatPace(pace) : FormatPace(0),
+      value: pace && pace < 6000 ? formatPace(pace) : formatPace(0),
     },
     CADENCE: {
       text: '케이던스',
@@ -79,7 +79,7 @@ export default function DefaultViewPage() {
     const colorValue = interpolateColor(
       isRunning.value,
       [true, false],
-      [GlobalColor.Orange[0], GlobalColor.white],
+      [GlobalColor.ORANGE[0], GlobalColor.WHITE],
     );
     const backgroundColor = withTiming(colorValue, {
       duration: 500,
@@ -99,7 +99,7 @@ export default function DefaultViewPage() {
       </TopInfoContainer>
       <CenterContainer>
         <TotalTimeContainer>
-          <TotalTimeText>{FormatTime(duration)}</TotalTimeText>
+          <TotalTimeText>{formatTime(duration)}</TotalTimeText>
           <InfoText>소요 시간</InfoText>
         </TotalTimeContainer>
         <Image
@@ -114,7 +114,7 @@ export default function DefaultViewPage() {
 const Container = styled(Animated.View)`
   flex: 1;
   align-items: center;
-  background-color: ${GlobalColor.Orange[0]};
+  background-color: ${GlobalColor.ORANGE[0]};
 `;
 
 const TopInfoContainer = styled.View`
@@ -137,10 +137,10 @@ const TotalTimeContainer = styled.View`
 `;
 
 const TotalTimeText = styled(Text8ExtraBold)`
-  color: ${GlobalColor.GrayScale[130]};
+  color: ${GlobalColor.GRAY[130]};
   font-size: 80px;
 `;
 const InfoText = styled(Text6SemiBold)`
-  color: ${GlobalColor.GrayScale[90]};
+  color: ${GlobalColor.GRAY[90]};
   font-size: 16px;
 `;

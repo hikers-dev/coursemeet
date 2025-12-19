@@ -15,10 +15,10 @@ import {
   BottomSheetView,
 } from '@gorhom/bottom-sheet';
 
-import GlobalColor from '@src/GlobalColor';
+import GlobalColor from '@src/constants/globalColor';
 import {Text7Bold} from './FontText';
-import {GetMode} from '@src/utils/GetMode';
-import {ExerciseMode, ExerciseType} from '@src/constants/Constants';
+import {getMode} from '@src/utils/getMode';
+import {EXERCISE_MODE, ExerciseType} from '@src/constants/constants';
 
 interface ModeSelectModalProps {
   // 제목
@@ -39,8 +39,8 @@ export const ModeSelectModal = forwardRef(
   ) => {
     const isModalOpen = useSharedValue(1);
     const modeList = containAll
-      ? [ExerciseMode.WALKING, ExerciseMode.RUNNING, ExerciseMode.ALL]
-      : [ExerciseMode.WALKING, ExerciseMode.RUNNING];
+      ? [EXERCISE_MODE.WALKING, EXERCISE_MODE.RUNNING, EXERCISE_MODE.ALL]
+      : [EXERCISE_MODE.WALKING, EXERCISE_MODE.RUNNING];
 
     // 뒤로가기 버튼으로 모달 닫기
     useFocusEffect(
@@ -122,7 +122,7 @@ export const ModeSelectModal = forwardRef(
 
     const TitleText = styled(Text7Bold)`
       font-size: 18px;
-      color: ${GlobalColor.GrayScale[110]};
+      color: ${GlobalColor.GRAY[110]};
     `;
 
     const ModeSelectItem = styled.Pressable`
@@ -145,18 +145,18 @@ export const ModeSelectModal = forwardRef(
         <ModeSelectItem
           style={{
             backgroundColor: isHighlighted
-              ? GlobalColor.Orange[3]
-              : GlobalColor.white,
+              ? GlobalColor.ORANGE[3]
+              : GlobalColor.WHITE,
           }}
           onPressIn={() => setIsHighlighted(true)}
           onPressOut={() => setIsHighlighted(false)}
           onPress={() => handlePress(type)}>
-          {GetMode(type, !isHighlighted)?.icon}
+          {getMode(type, !isHighlighted)?.icon}
           <ModeSelectItemText
             style={{
-              color: isHighlighted ? GlobalColor.white : GlobalColor.Orange[3],
+              color: isHighlighted ? GlobalColor.WHITE : GlobalColor.ORANGE[3],
             }}>
-            {GetMode(type, isHighlighted)?.name}
+            {getMode(type, isHighlighted)?.name}
           </ModeSelectItemText>
         </ModeSelectItem>
       );
@@ -168,7 +168,7 @@ export const ModeSelectModal = forwardRef(
           <BottomSheetModal
             ref={ref}
             handleIndicatorStyle={{
-              backgroundColor: GlobalColor.GrayScale[50],
+              backgroundColor: GlobalColor.GRAY[50],
             }}
             enableOverDrag={false}
             enablePanDownToClose={false}

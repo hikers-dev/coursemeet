@@ -1,7 +1,7 @@
 import {useState, useEffect} from 'react';
 import styled from 'styled-components/native';
 
-import {getCourseById} from '../../api/DatabaseApiController';
+import {getCourseById} from '../../api/databaseApiController';
 import {MapImage, Title} from '@src/components/GlobalComponents';
 
 import CourseInfo from '../../components/Course/CourseInfo';

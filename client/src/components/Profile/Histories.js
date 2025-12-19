@@ -1,6 +1,6 @@
 import styled from 'styled-components/native';
 import {Text5Medium} from '../GlobalComponents/FontText';
-import GlobalColor from '../../GlobalColor';
+import GlobalColor from '../../constants/globalColor';
 
 export default function Histories() {
   return (
@@ -16,6 +16,6 @@ const Container = styled.View`
 `;
 
 const SectionTitle = styled(Text5Medium)`
-  color: ${GlobalColor.GrayScale[80]};
+  color: ${GlobalColor.GRAY[80]};
   font-size: 14px;
 `;

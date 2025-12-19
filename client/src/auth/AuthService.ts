@@ -6,16 +6,16 @@ import {
   postLogout,
   postSignUp,
   updateToken,
-} from '@src/api/DatabaseApiController';
+} from '@src/api/databaseApiController';
 import {kakaoLogout, kakaoUnlink} from '@src/api/kakaoApi';
-import {STORAGE_KEYS} from '@src/constants/Constants';
+import {STORAGE_KEYS} from '@src/constants/constants';
 import {
   getItemByString,
   removeItem,
   setItemByString,
-} from '@src/api/AsyncStorage';
-import {userInfoStore} from '@src/store/UserInfoStore';
-import {isLoginStore} from '@src/store/IsLoginStore';
+} from '@src/api/asyncStorage';
+import {userInfoStore} from '@src/store/userInfoStore';
+import {isLoginStore} from '@src/store/isLoginStore';
 
 export const firstSignUp = async () => {
   const email = userInfoStore.getState().email;

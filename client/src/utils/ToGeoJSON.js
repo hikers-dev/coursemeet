@@ -1,4 +1,4 @@
-export function ToGeoJSON(coords) {
+export function toGeoJSON(coords) {
   if (!Array.isArray(coords) || coords.length < 2) {
     return {
       type: 'Feature',

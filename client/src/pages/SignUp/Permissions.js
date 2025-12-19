@@ -8,9 +8,9 @@ import {
   Text6SemiBold,
   Text7Bold,
 } from '../../components/GlobalComponents/FontText';
-import {requireAllPermissions} from '../../utils/Permissions';
-import {SignUpScreen} from '../../constants/ScreenNames';
-import GlobalColor from '../../GlobalColor';
+import {requireAllPermissions} from '../../utils/permissions';
+import {signUpScreen} from '../../constants/screenNames';
+import GlobalColor from '../../constants/globalColor';
 
 export default function Permissions() {
   const insets = useSafeAreaInsets();
@@ -41,7 +41,7 @@ export default function Permissions() {
     if (!isGranted) return;
 
     // 다음 화면으로 이동
-    navigation.navigate(SignUpScreen.NICKNAME);
+    navigation.navigate(signUpScreen.NICKNAME);
   };
 
   const contentItem = (title, description) => {
@@ -49,7 +49,7 @@ export default function Permissions() {
       gap: 17px;
     `;
     const ItemTitle = styled(Text7Bold)`
-      color: ${GlobalColor.Orange[1]};
+      color: ${GlobalColor.ORANGE[1]};
       font-size: 18px;
     `;
 
@@ -128,12 +128,12 @@ const TitleContainer = styled.View`
   /* margin-top: 65px; */
 
   border-bottom-width: 2px;
-  border-color: ${GlobalColor.GrayScale[45]};
+  border-color: ${GlobalColor.GRAY[45]};
 `;
 const TitleText = styled(Text7Bold)`
   font-size: 23px;
   text-align: center;
-  color: ${GlobalColor.GrayScale[125]};
+  color: ${GlobalColor.GRAY[125]};
 `;
 
 const Bottom = styled.View`
@@ -147,7 +147,7 @@ const ContinueButton = styled.Pressable`
   align-items: center;
 
   border-radius: 100px;
-  background-color: ${GlobalColor.Orange[1]};
+  background-color: ${GlobalColor.ORANGE[1]};
 `;
 const ButtonText = styled(Text7Bold)`
   font-size: 17px;

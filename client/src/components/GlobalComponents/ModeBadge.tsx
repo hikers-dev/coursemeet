@@ -1,8 +1,8 @@
 import {View} from 'react-native';
 
-import GlobalColor from '@src/GlobalColor';
+import GlobalColor from '@src/constants/globalColor';
 import Icons from '@assets/svg';
-import {ExerciseMode, ExerciseType} from '@src/constants/Constants';
+import {EXERCISE_MODE, ExerciseType} from '@src/constants/constants';
 
 /**
  * 코스 타입에 따른 배지 생성
@@ -16,7 +16,7 @@ export default function ModeBadge({
   ICON_SIZE?: number;
   BADGE_SIZE?: number;
 }) {
-  const ICON_COLOR = GlobalColor.white;
+  const ICON_COLOR = GlobalColor.WHITE;
   const badgeColor = {
     walking: '#A9BCD0',
     running: '#E07A5F',
@@ -40,17 +40,17 @@ export default function ModeBadge({
   };
 
   switch (type) {
-    case ExerciseMode.WALKING:
+    case EXERCISE_MODE.WALKING:
       return badgeCreator(
         badgeColor.walking,
         <Icons.MapWalkingIcon size={ICON_SIZE} color={ICON_COLOR} />,
       );
-    case ExerciseMode.RUNNING:
+    case EXERCISE_MODE.RUNNING:
       return badgeCreator(
         badgeColor.running,
         <Icons.MapRunningIcon size={ICON_SIZE} color={ICON_COLOR} />,
       );
-    case ExerciseMode.HIKING:
+    case EXERCISE_MODE.HIKING:
       return badgeCreator(
         badgeColor.hiking,
         <Icons.MapClimbingIcon size={ICON_SIZE} color={ICON_COLOR} />,

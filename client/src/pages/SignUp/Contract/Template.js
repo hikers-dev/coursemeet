@@ -4,7 +4,7 @@ import {useNavigation} from '@react-navigation/native';
 import styled from 'styled-components/native';
 
 import {Text7Bold} from '../../../components/GlobalComponents/FontText';
-import GlobalColor from '../../../GlobalColor';
+import GlobalColor from '../../../constants/globalColor';
 import Icons from '../../../../assets/svg';
 
 export default function Template({title, content}) {
@@ -43,9 +43,9 @@ const Header = styled.View`
   gap: 8px;
 
   border-bottom-width: 1px;
-  border-bottom-color: ${GlobalColor.GrayScale[20]};
+  border-bottom-color: ${GlobalColor.GRAY[20]};
 `;
 const HeaderText = styled(Text7Bold)`
   font-size: 20px;
-  color: ${GlobalColor.GrayScale[130]};
+  color: ${GlobalColor.GRAY[130]};
 `;

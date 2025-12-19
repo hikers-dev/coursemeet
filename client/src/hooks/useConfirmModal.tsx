@@ -7,7 +7,7 @@ import {
   Text6SemiBold,
   Text7Bold,
 } from '@src/components/GlobalComponents';
-import GlobalColor from '@src/GlobalColor';
+import GlobalColor from '@src/constants/globalColor';
 
 interface ConfirmModalProps {
   visible: boolean;
@@ -48,7 +48,7 @@ function ConfirmModal({
 
   const ModalBox = styled.View`
     width: 80%;
-    background-color: ${GlobalColor.white};
+    background-color: ${GlobalColor.WHITE};
     border-radius: 16px;
     padding: 20px 30px;
     elevation: 5;
@@ -62,7 +62,7 @@ function ConfirmModal({
 
   const Description = styled(Text5Medium)`
     font-size: 15px;
-    color: ${GlobalColor.GrayScale[110]};
+    color: ${GlobalColor.GRAY[110]};
     text-align: center;
     margin-bottom: 28px;
   `;
@@ -77,26 +77,26 @@ function ConfirmModal({
     flex: 1;
     padding: 10px;
     border-radius: 6px;
-    background-color: ${GlobalColor.white};
+    background-color: ${GlobalColor.WHITE};
     border-width: 1px;
-    border-color: ${GlobalColor.GrayScale[60]};
+    border-color: ${GlobalColor.GRAY[60]};
   `;
 
   const ConfirmButton = styled.TouchableOpacity`
     flex: 1;
     padding: 10px;
     border-radius: 6px;
-    background-color: ${GlobalColor.red};
+    background-color: ${GlobalColor.RED};
   `;
 
   const CancelButtonText = styled(Text6SemiBold)`
-    color: ${GlobalColor.GrayScale[100]};
+    color: ${GlobalColor.GRAY[100]};
     font-size: 15px;
     text-align: center;
   `;
 
   const ConfirmButtonText = styled(Text7Bold)`
-    color: ${GlobalColor.white};
+    color: ${GlobalColor.WHITE};
     font-size: 15px;
     text-align: center;
   `;
@@ -137,7 +137,7 @@ export default function useConfirmModal() {
   const [onConfirm, setOnConfirm] = useState<() => void>(() => () => {});
   const [confirmText, setConfirmText] = useState('확인');
   const [confirmStyle, setConfirmStyle] = useState<ViewStyle>({
-    backgroundColor: GlobalColor.red,
+    backgroundColor: GlobalColor.RED,
   });
 
   const [onCancel, setOnCancel] = useState<() => void>(() => () => {
@@ -145,7 +145,7 @@ export default function useConfirmModal() {
   });
   const [cancelText, setCancelText] = useState('취소');
   const [cancelStyle, setCancelStyle] = useState<ViewStyle>({
-    backgroundColor: GlobalColor.white,
+    backgroundColor: GlobalColor.WHITE,
   });
 
   const [customCancelButton, setCustomCancelButton] = useState(null);

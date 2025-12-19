@@ -9,9 +9,9 @@ import {
   Text6SemiBold,
   Text7Bold,
 } from '../../components/GlobalComponents/FontText';
-import GlobalColor from '../../GlobalColor';
+import GlobalColor from '../../constants/globalColor';
 import Icons from '../../../assets/svg';
-import {SignUpScreen} from '../../constants/ScreenNames';
+import {signUpScreen} from '../../constants/screenNames';
 
 export default function Contract() {
   const insets = useSafeAreaInsets();
@@ -63,7 +63,7 @@ export default function Contract() {
   };
   // 다음 버튼 핸들러
   const handleContinue = () => {
-    navigation.navigate(SignUpScreen.PERMISSIONS);
+    navigation.navigate(signUpScreen.PERMISSIONS);
   };
 
   // 약관항목 컴포넌트
@@ -78,14 +78,14 @@ export default function Contract() {
       <ItemContainer>
         <AgreeItem onPress={onPress}>
           <Icons.CheckCircleIcon
-            color={value ? GlobalColor.Orange[1] : GlobalColor.GrayScale[45]}
+            color={value ? GlobalColor.ORANGE[1] : GlobalColor.GRAY[45]}
           />
           <AgreeText>{title}</AgreeText>
         </AgreeItem>
         <Pressable onPress={readMore}>
           <Icons.ArrowIcon
             size={16}
-            color={GlobalColor.GrayScale[65]}
+            color={GlobalColor.GRAY[65]}
             rotate={-90}
           />
         </Pressable>
@@ -106,9 +106,7 @@ export default function Contract() {
         <AgreementContainer>
           <AgreeItem onPress={() => handleAllAgree(isAllAgree)}>
             <Icons.CheckCircleIcon
-              color={
-                isAllAgree ? GlobalColor.Orange[1] : GlobalColor.GrayScale[45]
-              }
+              color={isAllAgree ? GlobalColor.ORANGE[1] : GlobalColor.GRAY[45]}
             />
             <AllAgreeText>전체동의</AllAgreeText>
           </AgreeItem>
@@ -120,14 +118,14 @@ export default function Contract() {
               title="(필수) 서비스 이용약관"
               onPress={() => setIsTOS(!isTOS)}
               value={isTOS}
-              readMore={() => navigation.navigate(SignUpScreen.CONTRACT_TOS)}
+              readMore={() => navigation.navigate(signUpScreen.CONTRACT_TOS)}
             />
             <AgreementItem
               title="(필수) 개인정보 처리방침"
               onPress={() => setIsPrivacyPolicy(!isPrivacyPolicy)}
               value={isPrivacyPolicy}
               readMore={() =>
-                navigation.navigate(SignUpScreen.CONTRACT_PRIVACY_POLICY)
+                navigation.navigate(signUpScreen.CONTRACT_PRIVACY_POLICY)
               }
             />
             <AgreementItem
@@ -135,7 +133,7 @@ export default function Contract() {
               onPress={() => setIsLocation(!isLocation)}
               value={isLocation}
               readMore={() =>
-                navigation.navigate(SignUpScreen.CONTRACT_LOCATION)
+                navigation.navigate(signUpScreen.CONTRACT_LOCATION)
               }
             />
             <AgreementItem
@@ -143,7 +141,7 @@ export default function Contract() {
               onPress={() => setIsMarketing(!isMarketing)}
               value={isMarketing}
               readMore={() =>
-                navigation.navigate(SignUpScreen.CONTRACT_MARKETING)
+                navigation.navigate(signUpScreen.CONTRACT_MARKETING)
               }
             />
           </AgreementItemContainer>
@@ -153,8 +151,8 @@ export default function Contract() {
           onPress={handleContinue}
           style={{
             backgroundColor: isContinue
-              ? GlobalColor.Orange[1]
-              : GlobalColor.GrayScale[50],
+              ? GlobalColor.ORANGE[1]
+              : GlobalColor.GRAY[50],
           }}
           disabled={!isContinue}>
           <ButtonText>다음</ButtonText>
@@ -177,12 +175,12 @@ const TitleContainer = styled.View`
 const TitleText = styled(Text7Bold)`
   font-size: 23px;
   text-align: center;
-  color: ${GlobalColor.GrayScale[125]};
+  color: ${GlobalColor.GRAY[125]};
 `;
 const SummaryText = styled(Text5Medium)`
   font-size: 15px;
   text-align: center;
-  color: ${GlobalColor.GrayScale[105]};
+  color: ${GlobalColor.GRAY[105]};
 `;
 
 const Bottom = styled.View`
@@ -201,17 +199,17 @@ const AgreeItem = styled.Pressable`
   gap: 10px;
 `;
 const AllAgreeText = styled(Text6SemiBold)`
-  color: ${GlobalColor.GrayScale[100]};
+  color: ${GlobalColor.GRAY[100]};
   font-size: 18px;
 `;
 const AgreeText = styled(Text6SemiBold)`
-  color: ${GlobalColor.GrayScale[100]};
+  color: ${GlobalColor.GRAY[100]};
   font-size: 15px;
 `;
 
 const Line = styled.View`
   height: 2px;
-  background-color: ${GlobalColor.GrayScale[45]};
+  background-color: ${GlobalColor.GRAY[45]};
 `;
 
 const AgreementItemContainer = styled.View`

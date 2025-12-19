@@ -1,6 +1,6 @@
 import styled from 'styled-components/native';
 
-import {requireLocationPermission} from '../../utils/Permissions';
+import {requireLocationPermission} from '../../utils/permissions';
 import {MapProvider} from '../../contexts/MapContext';
 
 import MapView from '../../components/Map/MapView';

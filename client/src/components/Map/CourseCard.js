@@ -1,9 +1,9 @@
 import styled from 'styled-components/native';
 import {useNavigation} from '@react-navigation/native';
 
-import GlobalColor from '../../GlobalColor';
+import GlobalColor from '../../constants/globalColor';
 import Icons from '../../../assets/svg';
-import {MapScreen} from '../../constants/ScreenNames';
+import {mapScreen} from '../../constants/screenNames';
 import {
   MapImage,
   ModeBadge,
@@ -31,7 +31,7 @@ function parseWKTLineString(wkt) {
 export default function CourseCard({item}) {
   const navigation = useNavigation();
   const navigationToCourseDetail = () => {
-    navigation.navigate(MapScreen.COURSE_DETAIL, {courseId: item.id});
+    navigation.navigate(mapScreen.COURSE_DETAIL, {courseId: item.id});
   };
   const geoJsonRoute = parseWKTLineString(item?.route);
 
@@ -80,8 +80,8 @@ const ItemContainer = styled.Pressable`
 
   border-radius: 12px;
   border-width: 1px;
-  border-color: ${GlobalColor.GrayScale[20]};
-  background-color: ${GlobalColor.white};
+  border-color: ${GlobalColor.GRAY[20]};
+  background-color: ${GlobalColor.WHITE};
 
   /* android only box shadow */
   elevation: 2;
@@ -91,7 +91,7 @@ const ItemContainer = styled.Pressable`
 const ImgContainer = styled.View`
   width: 100px;
   height: 100px;
-  background-color: ${GlobalColor.GrayScale[10]};
+  background-color: ${GlobalColor.GRAY[10]};
 `;
 
 const InfoContainer = styled.View`
@@ -102,7 +102,7 @@ const InfoContainer = styled.View`
 
 const TitleText = styled(Text6SemiBold)`
   font-size: 16px;
-  color: ${GlobalColor.GrayScale[130]};
+  color: ${GlobalColor.GRAY[130]};
 
   /* overflow: hidden;
   text-overflow: ellipsis;
@@ -116,5 +116,5 @@ const InnerContainer = styled.View`
 
 const InfoText = styled(Text4Regular)`
   font-size: 12px;
-  color: ${GlobalColor.GrayScale[90]};
+  color: ${GlobalColor.GRAY[90]};
 `;

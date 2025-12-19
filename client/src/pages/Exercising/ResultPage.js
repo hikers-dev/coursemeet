@@ -12,10 +12,10 @@ import {
   Title,
 } from '@src/components/GlobalComponents';
 import {useExercisingContext} from '../../contexts/ExercisingContext';
-import GlobalColor from '../../GlobalColor';
+import GlobalColor from '../../constants/globalColor';
 import Icons from '../../../assets/svg';
-import {BOTTOM_TAB_HEIGHT} from '../../constants/Constants';
-import {ToArray} from '@src/utils/ToArray';
+import {BOTTOM_TAB_HEIGHT} from '../../constants/constants';
+import {toArray} from '@src/utils/toArray';
 import {useExerciseModeTypeStore} from '@src/store/useExerciseModeTypeStore';
 import {useTimerStore} from '@src/store/useTimerStore';
 
@@ -62,7 +62,7 @@ export default function ResultPage() {
   );
   const startDate = useTimerStore(s => s.startDate);
 
-  const realGeometry = ToArray(routes);
+  const realGeometry = toArray(routes);
   const geometry = {
     type: 'LineString',
     coordinates: realGeometry,
@@ -87,7 +87,7 @@ export default function ResultPage() {
     `;
     const InfoText = styled(Text4Regular)`
       font-size: 12px;
-      color: ${GlobalColor.GrayScale[60]};
+      color: ${GlobalColor.GRAY[60]};
     `;
 
     return (
@@ -96,10 +96,7 @@ export default function ResultPage() {
           <TitleText>{title}</TitleText>
           {infoText ? (
             <View style={{flexDirection: 'row', alignItems: 'center'}}>
-              <Icons.InformationIcon
-                size={12}
-                color={GlobalColor.GrayScale[60]}
-              />
+              <Icons.InformationIcon size={12} color={GlobalColor.GRAY[60]} />
               <InfoText>{infoText}</InfoText>
             </View>
           ) : customInfo ? (
@@ -189,7 +186,7 @@ const ExerciseDateText = styled(Text5Medium)`
 `;
 const EditText = styled(Text5Medium)`
   font-size: 11px;
-  color: ${GlobalColor.blue};
+  color: ${GlobalColor.BLUE};
 `;
 const MapContainer = styled.View`
   height: 200px;

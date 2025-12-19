@@ -9,9 +9,9 @@ import Animated, {
   withSpring,
 } from 'react-native-reanimated';
 
-import {BottomTabs} from '../../constants/ScreenNames';
+import {bottomTabs} from '../../constants/screenNames';
 import {Text7Bold, Title} from '../GlobalComponents';
-import GlobalColor from '../../GlobalColor';
+import GlobalColor from '../../constants/globalColor';
 import Icons from '../../../assets/svg';
 
 import FilterModal from './FilterModal';
@@ -47,7 +47,7 @@ export default function HomeTitle() {
   };
 
   const handleProfilePress = () => {
-    navigation.navigate(BottomTabs.PROFILE);
+    navigation.navigate(bottomTabs.PROFILE);
   };
 
   const titleComponent = (
@@ -61,7 +61,7 @@ export default function HomeTitle() {
         style={{flexDirection: 'row', alignItems: 'center', gap: 4}}>
         <TitleText>코스밋</TitleText>
         <Animated.View style={animRotate}>
-          <Icons.ArrowIcon size={24} color={GlobalColor.GrayScale[130]} />
+          <Icons.ArrowIcon size={24} color={GlobalColor.GRAY[130]} />
         </Animated.View>
       </Pressable>
     </>
@@ -69,11 +69,7 @@ export default function HomeTitle() {
 
   const titleButtons = [
     <Pressable onPress={handleNotificationPress}>
-      <Icons.NotificationIcon
-        size={24}
-        color={GlobalColor.GrayScale[130]}
-        redDot
-      />
+      <Icons.NotificationIcon size={24} color={GlobalColor.GRAY[130]} redDot />
     </Pressable>,
     <Pressable onPress={handleProfilePress}>
       <View
@@ -81,11 +77,11 @@ export default function HomeTitle() {
           width: 24,
           height: 24,
           borderRadius: 12,
-          backgroundColor: GlobalColor.GrayScale[30],
+          backgroundColor: GlobalColor.GRAY[30],
           alignItems: 'center',
           justifyContent: 'center',
         }}>
-        <Icons.SingleUserIcon size={20} color={GlobalColor.GrayScale[50]} />
+        <Icons.SingleUserIcon size={20} color={GlobalColor.GRAY[50]} />
       </View>
     </Pressable>,
   ];
@@ -102,6 +98,6 @@ export default function HomeTitle() {
 }
 
 const TitleText = styled(Text7Bold)`
-  color: ${GlobalColor.Orange[1]};
+  color: ${GlobalColor.ORANGE[1]};
   font-size: 24px;
 `;

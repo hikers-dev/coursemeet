@@ -1,6 +1,6 @@
 import ReactNativeForegroundService from '@supersami/rn-foreground-service';
 import Geolocation from 'react-native-geolocation-service';
-import {CalculateCalories, HaversineDistance} from '../utils/Metrics';
+import {calculateCalories, haversineDistance} from '../utils/metrics';
 export const startForegroundService = () => {
   ReactNativeForegroundService.start({
     id: 1,
@@ -62,14 +62,14 @@ export const startWatchingPosition = (
       const prev = localRoutes[len - 2];
       const curr = localRoutes[len - 1];
 
-      const calories = CalculateCalories(distance, activityType); // 'run' 또는 'walk'로 가능
+      const calories = calculateCalories(distance, activityType); // 'run' 또는 'walk'로 가능
 
       // 고도 차이 계산
       if (curr.altitude > prev.altitude) {
         elevation += curr.altitude - prev.altitude;
       }
       // 거리 계산
-      distance += HaversineDistance(curr, prev) / 1000;
+      distance += haversineDistance(curr, prev) / 1000;
       const metrics = {
         distance,
         calories,

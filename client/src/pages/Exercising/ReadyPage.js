@@ -1,8 +1,8 @@
 import styled from 'styled-components/native';
 
-import {requireLocationPermission} from '../../utils/Permissions';
+import {requireLocationPermission} from '../../utils/permissions';
 import LinearGradient from 'react-native-linear-gradient';
-import {SCREEN_HEIGHT} from '../../constants/Constants';
+import {SCREEN_HEIGHT} from '../../constants/constants';
 
 import MapView from '../../components/Exercising/MapView';
 import {ExcercisingStartButton} from '../../components/Exercising/ExcercisingStartButton';

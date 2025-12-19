@@ -4,7 +4,7 @@ import {
   stopForegroundService,
   stopWatchingPosition,
   addLocationTrackingTask,
-} from '../services/LocationTracker';
+} from '../services/locationTracker';
 
 export default function useLocationTracker(setRoutes) {
   const [metrics, setMetrics] = useState({

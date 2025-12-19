@@ -1,7 +1,7 @@
 import styled from 'styled-components/native';
 
 import {usePostInputStore} from '@src/store/usePostInputStore';
-import GlobalColor from '../../../GlobalColor';
+import GlobalColor from '../../../constants/globalColor';
 
 export default function ContentInput() {
   const content = usePostInputStore(state => state.content);
@@ -10,7 +10,7 @@ export default function ContentInput() {
     <ContentContainer>
       <InputContent
         placeholder="ex) 산책길은 평탄한 편. 포장마차 줄이 엄청 길다."
-        placeholderTextColor={GlobalColor.GrayScale[50]}
+        placeholderTextColor={GlobalColor.GRAY[50]}
         multiline={true}
         value={content}
         onChangeText={text => {
@@ -30,7 +30,7 @@ const ContentContainer = styled.View`
 const InputContent = styled.TextInput`
   padding-bottom: 40px;
   text-align-vertical: top;
-  color: ${GlobalColor.GrayScale[125]};
+  color: ${GlobalColor.GRAY[125]};
   font-family: 'Pretendard-Regular';
   font-size: 14px;
   font-weight: 400;

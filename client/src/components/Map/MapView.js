@@ -4,15 +4,15 @@ import Mapbox, {Camera, UserLocation} from '@rnmapbox/maps';
 import styled from 'styled-components/native';
 
 import {
-  ExerciseMode,
+  EXERCISE_MODE,
   SCREEN_HEIGHT,
   SCREEN_WIDTH,
-} from '../../constants/Constants';
+} from '../../constants/constants';
 import {
-  BboxFormatter,
-  LineStringFormatter,
-} from '../../utils/CourseTextFomatter';
-import {getCourses} from '../../api/DatabaseApiController';
+  bboxFormatter,
+  lineStringFormatter,
+} from '../../utils/courseTextFomatter';
+import {getCourses} from '../../api/databaseApiController';
 import {useMapContext} from '../../contexts/MapContext';
 import {useMapStateStore} from '@src/store/useMapStateStore';
 import {useUserLocationStore} from '@src/store/useUserLocation';
@@ -61,8 +61,8 @@ export default function MapView() {
     let lineFeatures = [];
 
     courses.forEach((course, index) => {
-      const coordinates = LineStringFormatter(course.route);
-      const bbox = BboxFormatter(course.bbox);
+      const coordinates = lineStringFormatter(course.route);
+      const bbox = bboxFormatter(course.bbox);
 
       if (east === 0 || bbox[2][0] > east) east = bbox[2][0];
       if (west === 0 || bbox[0][0] < west) west = bbox[0][0];
@@ -113,7 +113,7 @@ export default function MapView() {
    * 2. courses를 설정
    */
   const onLayout = () => {
-    getCourses(ExerciseMode.ALL)
+    getCourses(EXERCISE_MODE.ALL)
       .then(res => {
         const response_data = res.data;
         if (response_data.success) {

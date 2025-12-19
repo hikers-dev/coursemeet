@@ -1,10 +1,10 @@
 import {NavigationContainer} from '@react-navigation/native';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 
-import {BOTTOM_TAB_HEIGHT} from '../constants/Constants';
-import {BottomTabs} from '../constants/ScreenNames';
+import {BOTTOM_TAB_HEIGHT} from '../constants/constants';
+import {bottomTabs} from '../constants/screenNames';
 import {Host} from 'react-native-portalize';
-import GlobalColor from '../GlobalColor';
+import GlobalColor from '../constants/globalColor';
 import Icons from '../../assets/svg';
 
 import HomeNavigator from './HomeNavigator';
@@ -20,7 +20,7 @@ const Tab = createBottomTabNavigator();
 
 const MyTabs = () => {
   const CustomLabel = ({focused, children}) => {
-    const color = focused ? GlobalColor.Orange[1] : GlobalColor.GrayScale[50];
+    const color = focused ? GlobalColor.ORANGE[1] : GlobalColor.GRAY[50];
     const LabelText = focused ? Text7Bold : Text4Regular;
 
     return (
@@ -40,9 +40,9 @@ const MyTabs = () => {
         tabBarStyle: {height: BOTTOM_TAB_HEIGHT},
         headerShown: false,
       }}
-      initialRouteName={BottomTabs.HOME}>
+      initialRouteName={bottomTabs.HOME}>
       <Tab.Screen
-        name={BottomTabs.HOME}
+        name={bottomTabs.HOME}
         component={HomeNavigator}
         options={{
           tabBarLabel: ({focused}) => {
@@ -53,7 +53,7 @@ const MyTabs = () => {
         }}
       />
       <Tab.Screen
-        name={BottomTabs.MAP}
+        name={bottomTabs.MAP}
         component={MapNavigator}
         options={{
           tabBarLabel: ({focused}) => {
@@ -63,7 +63,7 @@ const MyTabs = () => {
         }}
       />
       <Tab.Screen
-        name={BottomTabs.EXERCISING}
+        name={bottomTabs.EXERCISING}
         component={ExercisingNavigator}
         options={{
           tabBarLabel: ({focused}) => {
@@ -84,7 +84,7 @@ const MyTabs = () => {
         }}
       /> */}
       <Tab.Screen
-        name={BottomTabs.PROFILE}
+        name={bottomTabs.PROFILE}
         component={ProfileNavigator}
         options={{
           tabBarLabel: ({focused}) => {

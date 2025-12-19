@@ -8,7 +8,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import styled from 'styled-components/native';
 
-import GlobalColor from '../../GlobalColor';
+import GlobalColor from '../../constants/globalColor';
 import {Text5Medium} from '../GlobalComponents/FontText';
 import Icons from '../../../assets/svg';
 
@@ -52,14 +52,14 @@ export default function FilterModal({isFilterOpen, setIsFilterOpen}) {
       <ContentItem
         onPress={onPress}
         style={{
-          backgroundColor: isSelected ? GlobalColor.Orange[1] : 'transparent',
+          backgroundColor: isSelected ? GlobalColor.ORANGE[1] : 'transparent',
         }}
         onPressIn={() => setIsSelected(true)}
         onPressOut={() => setIsSelected(false)}>
         <Icon selected={isSelected} />
         <ItemText
           style={{
-            color: isSelected ? GlobalColor.white : GlobalColor.GrayScale[100],
+            color: isSelected ? GlobalColor.WHITE : GlobalColor.GRAY[100],
           }}>
           {text}
         </ItemText>
@@ -79,7 +79,7 @@ export default function FilterModal({isFilterOpen, setIsFilterOpen}) {
 
           <View
             style={{
-              backgroundColor: GlobalColor.GrayScale.border,
+              backgroundColor: GlobalColor.GRAY.BORDER,
               height: 1,
               marginHorizontal: 12,
             }}
@@ -103,7 +103,7 @@ const ModalContent = styled(Animated.View)`
   left: 50px;
   padding: 2px;
   border-width: 1px;
-  border-color: ${GlobalColor.GrayScale.border};
+  border-color: ${GlobalColor.GRAY.BORDER};
   border-radius: 8px;
   overflow: hidden;
 `;
@@ -117,6 +117,6 @@ const ContentItem = styled.Pressable`
 `;
 
 const ItemText = styled(Text5Medium)`
-  color: ${GlobalColor.GrayScale[100]};
+  color: ${GlobalColor.GRAY[100]};
   font-size: 16px;
 `;

@@ -2,7 +2,7 @@ import {StatusBar} from 'react-native';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {createStaticNavigation} from '@react-navigation/native';
 
-import {SignUpScreen} from '../constants/ScreenNames';
+import {signUpScreen} from '../constants/screenNames';
 
 import SignUp from '../pages/SignUp/SignUp';
 import Contract from '../pages/SignUp/Contract';
@@ -15,35 +15,35 @@ import Nickname from '../pages/SignUp/Nickname';
 
 const SignUpNavigator = createNativeStackNavigator({
   screens: {
-    [SignUpScreen.SIGNUP]: {
+    [signUpScreen.SIGNUP]: {
       screen: SignUp,
     },
-    [SignUpScreen.CONTRACT]: {
+    [signUpScreen.CONTRACT]: {
       screen: Contract,
     },
-    [SignUpScreen.CONTRACT_TOS]: {
+    [signUpScreen.CONTRACT_TOS]: {
       screen: TOS,
     },
-    [SignUpScreen.CONTRACT_PRIVACY_POLICY]: {
+    [signUpScreen.CONTRACT_PRIVACY_POLICY]: {
       screen: PrivacyPolicy,
     },
-    [SignUpScreen.CONTRACT_LOCATION]: {
+    [signUpScreen.CONTRACT_LOCATION]: {
       screen: LocationService,
     },
-    [SignUpScreen.CONTRACT_MARKETING]: {
+    [signUpScreen.CONTRACT_MARKETING]: {
       screen: Marketing,
     },
-    [SignUpScreen.PERMISSIONS]: {
+    [signUpScreen.PERMISSIONS]: {
       screen: Permissions,
     },
-    [SignUpScreen.NICKNAME]: {
+    [signUpScreen.NICKNAME]: {
       screen: Nickname,
     },
   },
   screenOptions: {
     headerShown: false,
   },
-  initialRouteName: SignUpScreen.SIGNUP,
+  initialRouteName: signUpScreen.SIGNUP,
 });
 
 const Navigation = createStaticNavigation(SignUpNavigator);

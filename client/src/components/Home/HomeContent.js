@@ -2,7 +2,7 @@ import {FlashList} from '@shopify/flash-list';
 
 import PostItem from './PostItem';
 import WeeklyReport from './WeeklyReport';
-import GlobalColor from '../../GlobalColor';
+import GlobalColor from '../../constants/globalColor';
 import {View} from 'react-native';
 
 const SAMPLE_DATA = [
@@ -72,7 +72,7 @@ export default function HomeContent() {
         <View
           style={{
             height: 1,
-            backgroundColor: GlobalColor.GrayScale[20],
+            backgroundColor: GlobalColor.GRAY[20],
             marginHorizontal: 20,
           }}
         />

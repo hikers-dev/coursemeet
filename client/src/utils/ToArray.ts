@@ -17,7 +17,7 @@
 //       [126.9789, 37.567],
 //     ]
 
-export function ToArray(
+export function toArray(
   coordinates: {latitude: number; longitude: number}[],
 ): number[][] {
   const arr = coordinates.map(coord => {

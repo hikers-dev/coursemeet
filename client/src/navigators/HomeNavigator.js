@@ -1,6 +1,6 @@
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 
-import {HomeScreen} from '../constants/ScreenNames';
+import {homeScreen} from '../constants/screenNames';
 
 import Home from '../pages/Home/Home';
 import Post from '../pages/Home/Post';
@@ -11,13 +11,13 @@ export default function HomeNavigator() {
   return (
     <Stack.Navigator
       screenOptions={{headerShown: false}}
-      initialRouteName={HomeScreen.HOME}>
+      initialRouteName={homeScreen.HOME}>
       <Stack.Screen
-        name={HomeScreen.HOME}
+        name={homeScreen.HOME}
         component={Home}
         // options={{gestureEnabled: false}}
       />
-      <Stack.Screen name={HomeScreen.POST} component={Post} />
+      <Stack.Screen name={homeScreen.POST} component={Post} />
     </Stack.Navigator>
   );
 }

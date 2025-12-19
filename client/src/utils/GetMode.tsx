@@ -1,7 +1,7 @@
 import Icons from '@assets/svg';
 import {Text6SemiBold} from '@src/components/GlobalComponents';
-import {ExerciseMode, ExerciseType} from '@src/constants/Constants';
-import GlobalColor from '@src/GlobalColor';
+import {EXERCISE_MODE, ExerciseType} from '@src/constants/constants';
+import GlobalColor from '@src/constants/globalColor';
 
 /**
  * type에 따른 object(모드) 반환
@@ -11,41 +11,41 @@ import GlobalColor from '@src/GlobalColor';
  * @param {ExerciseType} type 인덱스
  * @param {boolean} isColored 활성화 여부
  */
-export const GetMode = (
+export const getMode = (
   type: Exclude<ExerciseType, 'hiking'>,
   isColored: boolean,
 ) => {
   switch (type) {
-    case ExerciseMode.ALL:
+    case EXERCISE_MODE.ALL:
       return {
         name: '전체',
         icon: (
           <Text6SemiBold
             style={{
               fontSize: 18,
-              color: isColored ? GlobalColor.Orange[3] : GlobalColor.white,
+              color: isColored ? GlobalColor.ORANGE[3] : GlobalColor.WHITE,
             }}>
             ALL
           </Text6SemiBold>
         ),
       };
-    case ExerciseMode.WALKING:
+    case EXERCISE_MODE.WALKING:
       return {
         name: '산책',
         icon: (
           <Icons.MapWalkingIcon
             size={30}
-            color={isColored ? GlobalColor.Orange[3] : GlobalColor.white}
+            color={isColored ? GlobalColor.ORANGE[3] : GlobalColor.WHITE}
           />
         ),
       };
-    case ExerciseMode.RUNNING:
+    case EXERCISE_MODE.RUNNING:
       return {
         name: '런닝',
         icon: (
           <Icons.MapRunningIcon
             size={30}
-            color={isColored ? GlobalColor.Orange[3] : GlobalColor.white}
+            color={isColored ? GlobalColor.ORANGE[3] : GlobalColor.WHITE}
           />
         ),
       };

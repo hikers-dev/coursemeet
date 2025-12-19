@@ -10,8 +10,8 @@ import Animated, {
 import styled from 'styled-components/native';
 
 import {useExercisingContext} from '../../contexts/ExercisingContext';
-import {ExercisingScreen} from '../../constants/ScreenNames';
-import {BOTTOM_TAB_HEIGHT, ExerciseMode} from '../../constants/Constants';
+import {exercisingScreen} from '../../constants/screenNames';
+import {BOTTOM_TAB_HEIGHT, EXERCISE_MODE} from '../../constants/constants';
 import {useExerciseModeTypeStore} from '@src/store/useExerciseModeTypeStore';
 import {useExerciseTypeStore} from '@src/store/useExerciseTypeStore';
 import {useTimerStore} from '@src/store/useTimerStore';
@@ -72,9 +72,9 @@ export default function Exercising() {
   useEffect(() => {
     let exerciseType = 'walk';
 
-    if (exerciseModeType === ExerciseMode.RUNNING) {
+    if (exerciseModeType === EXERCISE_MODE.RUNNING) {
       exerciseType = 'run';
-    } else if (exerciseModeType === ExerciseMode.WALKING) {
+    } else if (exerciseModeType === EXERCISE_MODE.WALKING) {
       exerciseType = 'walk';
     }
 
@@ -89,7 +89,7 @@ export default function Exercising() {
   useEffect(() => {
     if (exerciseType === 'end') {
       navigationPresent();
-      navigation.navigate(ExercisingScreen.RESULT);
+      navigation.navigate(exercisingScreen.RESULT);
     }
   }, [exerciseType]);
   return (

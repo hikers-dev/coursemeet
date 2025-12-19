@@ -7,7 +7,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
-import GlobalColor from '../../GlobalColor';
+import GlobalColor from '../../constants/globalColor';
 
 // TODO: 2D, 3D 모드 구현
 
@@ -19,7 +19,7 @@ export default function DimensionToggleButton() {
     const colorValue = interpolateColor(
       isOn.value,
       [false, true],
-      ['white', GlobalColor.GrayScale[60]],
+      ['white', GlobalColor.GRAY[60]],
     );
 
     return {
@@ -33,7 +33,7 @@ export default function DimensionToggleButton() {
     const colorValue = interpolateColor(
       isOn.value,
       [false, true],
-      [GlobalColor.GrayScale[60], 'white'],
+      [GlobalColor.GRAY[60], 'white'],
     );
 
     return {
@@ -74,7 +74,7 @@ const Container = styled.Pressable`
   background-color: white;
   border-radius: 100px;
   border-width: 1px;
-  border-color: ${GlobalColor.GrayScale[40]};
+  border-color: ${GlobalColor.GRAY[40]};
 `;
 
 const ButtonText = styled(Animated.Text)`
@@ -95,5 +95,5 @@ const ActiveMode = styled(Animated.View)`
   height: 36px;
 
   border-radius: 16px;
-  background-color: ${GlobalColor.GrayScale[130]};
+  background-color: ${GlobalColor.GRAY[130]};
 `;

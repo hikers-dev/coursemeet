@@ -2,10 +2,10 @@ import {Pressable} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import styled from 'styled-components/native';
 
-import {ProfileScreen} from '../../constants/ScreenNames';
+import {profileScreen} from '../../constants/screenNames';
 import UserInformation from '../../components/Profile/UserInformation';
 import {Title} from '@src/components/GlobalComponents';
-import GlobalColor from '../../GlobalColor';
+import GlobalColor from '../../constants/globalColor';
 import Icons from '../../../assets/svg';
 
 import Histories from '../../components/Profile/Histories';
@@ -16,7 +16,7 @@ export default function Profile() {
   const navigation = useNavigation();
   const goToOtherProfile = userId => {
     try {
-      navigation.navigate(ProfileScreen.PROFILE_OTHER, {
+      navigation.navigate(profileScreen.PROFILE_OTHER, {
         userId: parseInt(userId),
       });
     } catch (error) {
@@ -25,7 +25,7 @@ export default function Profile() {
   };
   const settingButton = () => {
     return (
-      <Pressable onPress={() => navigation.navigate(ProfileScreen.SETTING)}>
+      <Pressable onPress={() => navigation.navigate(profileScreen.SETTING)}>
         <Icons.SettingIcon />
       </Pressable>
     );
@@ -76,12 +76,12 @@ const SearchBar = styled.Pressable`
   padding: 10px;
   margin: 20px;
   border-radius: 10px;
-  background-color: ${GlobalColor.GrayScale[10]};
+  background-color: ${GlobalColor.GRAY[10]};
 `;
 const Input = styled.TextInput`
-  color: ${GlobalColor.GrayScale[90]};
+  color: ${GlobalColor.GRAY[90]};
 `;
 const ContentContainer = styled.ScrollView`
   flex: 1;
-  background-color: ${GlobalColor.GrayScale[10]};
+  background-color: ${GlobalColor.GRAY[10]};
 `;

@@ -1,6 +1,6 @@
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 
-import {ProfileScreen} from '../constants/ScreenNames';
+import {profileScreen} from '../constants/screenNames';
 
 import Profile from '../pages/Profile/Profile';
 import ProfileOther from '../pages/Profile/ProfileOther';
@@ -14,16 +14,16 @@ export default function ProfileNavigator() {
   return (
     <Stack.Navigator
       screenOptions={{headerShown: false}}
-      initialRouteName={ProfileScreen.PROFILE}>
-      <Stack.Screen name={ProfileScreen.PROFILE} component={Profile} />
+      initialRouteName={profileScreen.PROFILE}>
+      <Stack.Screen name={profileScreen.PROFILE} component={Profile} />
       <Stack.Screen
-        name={ProfileScreen.PROFILE_OTHER}
+        name={profileScreen.PROFILE_OTHER}
         component={ProfileOther}
       />
-      <Stack.Screen name={ProfileScreen.SETTING} component={Setting} />
-      <Stack.Screen name={ProfileScreen.TERMS_OF_SERVICE} component={TOS} />
+      <Stack.Screen name={profileScreen.SETTING} component={Setting} />
+      <Stack.Screen name={profileScreen.TERMS_OF_SERVICE} component={TOS} />
       <Stack.Screen
-        name={ProfileScreen.PRIVACY_POLICY}
+        name={profileScreen.PRIVACY_POLICY}
         component={PrivacyPolicy}
       />
     </Stack.Navigator>

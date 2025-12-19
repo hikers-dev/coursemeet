@@ -7,23 +7,23 @@ import {
   Text5Medium,
   Text7Bold,
 } from '@src/components/GlobalComponents';
-import GlobalColor from '../../../GlobalColor';
-import {FormatTime} from '../../../utils/Metrics';
+import GlobalColor from '../../../constants/globalColor';
+import {formatTime} from '../../../utils/metrics';
 import {useExerciseModeTypeStore} from '@src/store/useExerciseModeTypeStore';
 import {useTimerStore} from '@src/store/useTimerStore';
 import {useExercisingStateStore} from '@src/store/useExercisingStateStore';
-import {FormatPace} from '../../../utils/Metrics';
+import {formatPace} from '../../../utils/metrics';
 import {useEffect} from 'react';
-import {ExerciseMode} from '@src/constants/Constants';
+import {EXERCISE_MODE} from '@src/constants/constants';
 
 const RowItem = ({value, text}) => {
   const ValueText = styled(Text7Bold)`
     font-size: 20px;
-    color: ${GlobalColor.GrayScale[130]};
+    color: ${GlobalColor.GRAY[130]};
   `;
   const ValueInfoText = styled(Text5Medium)`
     font-size: 16px;
-    color: ${GlobalColor.GrayScale[90]};
+    color: ${GlobalColor.GRAY[90]};
   `;
 
   return (
@@ -36,9 +36,9 @@ const RowItem = ({value, text}) => {
 
 const getModeText = type => {
   switch (type) {
-    case ExerciseMode.WALKING:
+    case EXERCISE_MODE.WALKING:
       return '산책';
-    case ExerciseMode.RUNNING:
+    case EXERCISE_MODE.RUNNING:
       return '러닝';
   }
 };
@@ -63,10 +63,10 @@ export default function ValuesContainer() {
           </RowContainer>
           <RowContainer>
             <RowItem
-              value={pace && pace < 6000 ? FormatPace(pace) : FormatPace(0)}
+              value={pace && pace < 6000 ? formatPace(pace) : formatPace(0)}
               text="페이스"
             />
-            <RowItem value={FormatTime(getDuratinon())} text="시간" />
+            <RowItem value={formatTime(getDuratinon())} text="시간" />
             <View style={{flex: 1}} />
           </RowContainer>
         </View>
@@ -77,7 +77,7 @@ export default function ValuesContainer() {
 
 const BadgeText = styled(Text7Bold)`
   font-size: 14px;
-  color: ${GlobalColor.GrayScale[100]};
+  color: ${GlobalColor.GRAY[100]};
 `;
 
 const RowContainer = styled.View`

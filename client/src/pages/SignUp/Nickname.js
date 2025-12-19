@@ -16,10 +16,10 @@ import {
   Text5Medium,
   Text7Bold,
 } from '../../components/GlobalComponents/FontText';
-import {postNicknameDuplicate} from '../../api/DatabaseApiController';
-import {userInfoStore} from '@src/store/UserInfoStore';
-import {secondSignUp} from '@src/auth/AuthService';
-import GlobalColor from '../../GlobalColor';
+import {postNicknameDuplicate} from '../../api/databaseApiController';
+import {userInfoStore} from '@src/store/userInfoStore';
+import {secondSignUp} from '@src/auth/authService';
+import GlobalColor from '../../constants/globalColor';
 import Icons from '../../../assets/svg';
 
 export default function Nickname() {
@@ -93,13 +93,13 @@ export default function Nickname() {
               borderColor: isDuplicated
                 ? '#EE434E' // RED
                 : nickName
-                ? GlobalColor.Orange[1]
-                : GlobalColor.GrayScale[45],
+                ? GlobalColor.ORANGE[1]
+                : GlobalColor.GRAY[45],
             },
           ]}>
           <InputNickname
             placeholder="최대 10글자"
-            placeholderTextColor={GlobalColor.GrayScale[45]}
+            placeholderTextColor={GlobalColor.GRAY[45]}
             maxLength={10}
             value={nickName}
             onChangeText={text => {
@@ -128,8 +128,8 @@ export default function Nickname() {
           style={{
             backgroundColor:
               nickName && !isDuplicated
-                ? GlobalColor.Orange[1]
-                : GlobalColor.GrayScale[50],
+                ? GlobalColor.ORANGE[1]
+                : GlobalColor.GRAY[50],
           }}
           disabled={!nickName || isDuplicated}>
           <ButtonText>계속하기</ButtonText>
@@ -156,11 +156,11 @@ const TitleContainer = styled.View`
 `;
 const TitleText = styled(Text7Bold)`
   font-size: 23px;
-  color: ${GlobalColor.GrayScale[125]};
+  color: ${GlobalColor.GRAY[125]};
 `;
 const SummaryText = styled(Text5Medium)`
   font-size: 15px;
-  color: ${GlobalColor.GrayScale[105]};
+  color: ${GlobalColor.GRAY[105]};
 `;
 
 const InputContainer = styled(Animated.View)`
@@ -173,7 +173,7 @@ const InputContainer = styled(Animated.View)`
 `;
 const InputNickname = styled.TextInput`
   flex: 1;
-  color: ${GlobalColor.GrayScale[125]};
+  color: ${GlobalColor.GRAY[125]};
   font-family: 'Pretendard-Medium';
   font-size: 19px;
   font-weight: 500;
@@ -181,7 +181,7 @@ const InputNickname = styled.TextInput`
 
 const DuplicatedText = styled(Text4Regular)`
   font-size: 12px;
-  color: ${GlobalColor.red};
+  color: ${GlobalColor.RED};
 `;
 
 const Bottom = styled.View`
@@ -195,7 +195,7 @@ const ContinueButton = styled.Pressable`
   align-items: center;
 
   border-radius: 100px;
-  background-color: ${GlobalColor.Orange[1]};
+  background-color: ${GlobalColor.ORANGE[1]};
 `;
 const ButtonText = styled(Text7Bold)`
   font-size: 17px;

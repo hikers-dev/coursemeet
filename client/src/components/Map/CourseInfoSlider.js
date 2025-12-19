@@ -2,7 +2,7 @@ import Carousel from 'react-native-reanimated-carousel';
 
 import {useMapStateStore} from '@src/store/useMapStateStore';
 import {useMapContext} from '../../contexts/MapContext';
-import {WINDOW_WIDTH} from '../../constants/Constants';
+import {WINDOW_WIDTH} from '../../constants/constants';
 
 import CourseCard from './CourseCard';
 

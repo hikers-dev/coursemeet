@@ -4,7 +4,7 @@
  * @returns {string} - 페이스 문자열 (예: "5'30\"")
  */
 // 페이스 계산 함수 (거리: km, 시간: 초)
-export function CalculatePace(distanceKm, durationSec) {
+export function calculatePace(distanceKm, durationSec) {
   if (distanceKm === 0 || durationSec === 0) return 0; // pace 불가
   return durationSec / distanceKm; // sec/km
 }
@@ -12,7 +12,7 @@ export function CalculatePace(distanceKm, durationSec) {
 /* @param {number} paceSec - 페이스 (초 단위)
  * @returns {string} - 포맷된 페이스 문자열 (예: "5'30\"")
  */
-export function FormatPace(paceSec) {
+export function formatPace(paceSec) {
   if (!paceSec || paceSec === 0) return `0'00"`; // 표시용 기본값
 
   const minutes = Math.floor(paceSec / 60);
@@ -22,7 +22,7 @@ export function FormatPace(paceSec) {
 }
 
 // 칼로리 계산 함수 (거리: km, 운동 종류: 'walk' 또는 'run')
-export function CalculateCalories(distanceKm, type) {
+export function calculateCalories(distanceKm, type) {
   const CALORIES_PER_KM = {
     walk: 50, // 걷기 기준 kcal/km
     run: 70, // 러닝 기준 kcal/km
@@ -33,7 +33,7 @@ export function CalculateCalories(distanceKm, type) {
 }
 
 // 거리 계산 함수 (위도, 경도 단위: 도)
-export function HaversineDistance(coord1, coord2) {
+export function haversineDistance(coord1, coord2) {
   const toRad = value => (value * Math.PI) / 180;
 
   const R = 6371000; // 지구 반지름 (m)
@@ -53,7 +53,7 @@ export function HaversineDistance(coord1, coord2) {
   return distance;
 }
 
-export function CalculateElevateGain(coords) {
+export function calculateElevateGain(coords) {
   if (!coords || coords.length < 2) return 0;
 
   let totalGain = 0;
@@ -72,7 +72,7 @@ export function CalculateElevateGain(coords) {
  @param {number} time - 시간 (초 단위)
  @returns {string} - 포맷된 시간 문자열(분:초) (예: "05:30")
  */
-export const FormatTime = time => {
+export const formatTime = time => {
   const minutes = Math.floor(time / 60);
   const seconds = time % 60;
   return `${minutes < 10 ? '0' : ''}${minutes}:${

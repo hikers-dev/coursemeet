@@ -1,4 +1,4 @@
-import {ExerciseMode, ExerciseType} from '@src/constants/Constants';
+import {EXERCISE_MODE, ExerciseType} from '@src/constants/constants';
 import {create} from 'zustand';
 import {combine} from 'zustand/middleware';
 
@@ -15,7 +15,7 @@ type ExerciseModeTypeActions = {
 };
 
 const initalExerciseModeTypeState: ExerciseModeTypeState = {
-  exerciseModeType: ExerciseMode.WALKING,
+  exerciseModeType: EXERCISE_MODE.WALKING,
 };
 export const useExerciseModeTypeStore = create(
   combine(

@@ -1,5 +1,5 @@
 import {create} from 'zustand';
-import {getWeeklyReport} from '../api/DatabaseApiController';
+import {getWeeklyReport} from '../api/databaseApiController';
 import {combine} from 'zustand/middleware';
 
 type WeeklyReportState = {

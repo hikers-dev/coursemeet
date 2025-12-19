@@ -5,7 +5,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import styled from 'styled-components/native';
 
-import GlobalColor from '../../../GlobalColor';
+import GlobalColor from '../../../constants/globalColor';
 
 export default function DotIndicator({offset}) {
   const animatedDotStyle = useAnimatedStyle(() => {
@@ -20,7 +20,7 @@ export default function DotIndicator({offset}) {
     const colorValue = interpolateColor(
       offset.value,
       [0, 1],
-      [GlobalColor.GrayScale[20], GlobalColor.GrayScale[40]],
+      [GlobalColor.GRAY[20], GlobalColor.GRAY[40]],
     );
     return {
       backgroundColor: colorValue,
@@ -49,7 +49,7 @@ const Dot = styled(Animated.View)`
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: ${GlobalColor.GrayScale[20]};
+  background-color: ${GlobalColor.GRAY[20]};
 `;
 
 const AnimatedDot = styled(Animated.View)`
@@ -58,6 +58,6 @@ const AnimatedDot = styled(Animated.View)`
   height: 14px;
   border-radius: 50%;
   left: 1px;
-  background-color: ${GlobalColor.black};
+  background-color: ${GlobalColor.BLACK};
   /* background-color: rgba(0, 0, 0, 0.4); */
 `;

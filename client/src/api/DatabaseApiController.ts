@@ -1,7 +1,7 @@
 import axios from 'axios';
 
-import {userInfoStore} from '@src/store/UserInfoStore';
-import {ExerciseMode, ExerciseType} from '@src/constants/Constants';
+import {userInfoStore} from '@src/store/userInfoStore';
+import {EXERCISE_MODE, ExerciseType} from '@src/constants/constants';
 
 const TOKEN_URL = 'https://course-meet.com/api';
 
@@ -145,7 +145,7 @@ export const delWithdraw = () =>
  * 코스 타입에 따른 코스 리스트 조회
  */
 export const getCourses = (type: ExerciseType) =>
-  type == ExerciseMode.ALL
+  type == EXERCISE_MODE.ALL
     ? axios.get(`${TOKEN_URL}/courses`, {
         headers: x_www_form_header,
       })

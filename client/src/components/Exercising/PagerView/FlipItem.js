@@ -7,7 +7,7 @@ import Animated, {
 import styled from 'styled-components/native';
 
 import {Text6SemiBold, Text7Bold} from '../../GlobalComponents/FontText';
-import GlobalColor from '../../../GlobalColor';
+import GlobalColor from '../../../constants/globalColor';
 import {View} from 'react-native';
 
 export default function FlipItem({item1, item2}) {
@@ -89,10 +89,10 @@ const Back = styled(Animated.View)`
 `;
 
 const TopItemText = styled(Text7Bold)`
-  color: ${GlobalColor.GrayScale[130]};
+  color: ${GlobalColor.GRAY[130]};
   font-size: 20px;
 `;
 const InfoText = styled(Text6SemiBold)`
-  color: ${GlobalColor.GrayScale[90]};
+  color: ${GlobalColor.GRAY[90]};
   font-size: 16px;
 `;

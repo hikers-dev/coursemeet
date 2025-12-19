@@ -4,13 +4,13 @@ import styled from 'styled-components/native';
 import {useStore} from 'zustand';
 
 import {getKakaoProfile, kakaoLogin} from '../../api/kakaoApi';
-import {firstSignUp, login} from '@src/auth/AuthService';
-import {SignUpScreen} from '../../constants/ScreenNames';
-import {setItemByString} from '../../api/AsyncStorage';
-import {STORAGE_KEYS} from '../../constants/Constants';
-import {userInfoStore} from '@src/store/UserInfoStore';
+import {firstSignUp, login} from '@src/auth/authService';
+import {signUpScreen} from '../../constants/screenNames';
+import {setItemByString} from '../../api/asyncStorage';
+import {STORAGE_KEYS} from '../../constants/constants';
+import {userInfoStore} from '@src/store/userInfoStore';
 import {Text7Bold} from '../../components/GlobalComponents/FontText';
-import GlobalColor from '../../GlobalColor';
+import GlobalColor from '../../constants/globalColor';
 import Icons from '@assets/svg';
 
 export default function SignUp() {
@@ -46,7 +46,7 @@ export default function SignUp() {
           const isSuccess = await firstSignUp();
           if (isSuccess) {
             console.log('[SignUp] postKakaoLogin SUCCESS');
-            navigation.navigate(SignUpScreen.CONTRACT);
+            navigation.navigate(signUpScreen.CONTRACT);
           }
         }
       }
@@ -112,7 +112,7 @@ const TextStyle = styled(Text7Bold)`
   margin: 0 auto;
 `;
 const KakaoText = styled(TextStyle)`
-  color: ${GlobalColor.GrayScale[130]};
+  color: ${GlobalColor.GRAY[130]};
 `;
 const NaverText = styled(TextStyle)`
   color: white;

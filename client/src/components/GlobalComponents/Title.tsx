@@ -4,7 +4,7 @@ import {useNavigation} from '@react-navigation/native';
 import {Pressable} from 'react-native';
 import styled from 'styled-components/native';
 
-import GlobalColor from '@src/GlobalColor';
+import GlobalColor from '@src/constants/globalColor';
 import {Text7Bold} from './FontText';
 import Icons from '@assets/svg';
 
@@ -67,5 +67,5 @@ const Right = styled.View`
 
 const TitleText = styled(Text7Bold)`
   font-size: 20px;
-  color: ${GlobalColor.GrayScale[130]};
+  color: ${GlobalColor.GRAY[130]};
 `;

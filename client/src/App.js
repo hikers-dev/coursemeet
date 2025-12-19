@@ -8,10 +8,10 @@ import {QueryClient, QueryClientProvider} from '@tanstack/react-query';
 
 import BottomTab from './navigators/BottomTab';
 import SignUpNavigator from './navigators/SignUpNavigator';
-import {setItemByString} from './api/AsyncStorage';
-import {STORAGE_KEYS} from './constants/Constants';
-import {isLoginStore} from './store/IsLoginStore';
-import {loginCheck} from './auth/AuthService';
+import {setItemByString} from './api/asyncStorage';
+import {STORAGE_KEYS} from './constants/constants';
+import {isLoginStore} from './store/isLoginStore';
+import {loginCheck} from './auth/authService';
 
 export default function App() {
   const queryClient = new QueryClient();

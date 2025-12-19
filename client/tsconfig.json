@@ -5,8 +5,9 @@
     "baseUrl": ".",
     "paths": {
       "@assets/*": ["assets/*"],
-      "@src/*": ["src/*"],
-      "@components/*": ["src/components/*"]
+      "@components/*": ["src/components/*"],
+      "@constants": ["src/constants"],
+      "@src/*": ["src/*"]
     }
   }
 }

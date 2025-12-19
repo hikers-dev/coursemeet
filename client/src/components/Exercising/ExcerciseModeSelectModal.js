@@ -1,11 +1,11 @@
 import {useNavigation} from '@react-navigation/native';
 
 import {useExercisingContext} from '../../contexts/ExercisingContext';
-import {ExercisingScreen} from '../../constants/ScreenNames';
+import {exercisingScreen} from '../../constants/screenNames';
 import {useExerciseModeTypeStore} from '@src/store/useExerciseModeTypeStore';
 import {useExerciseTypeStore} from '@src/store/useExerciseTypeStore';
 import {ModeSelectModal} from '../GlobalComponents';
-import {GetMode} from '@src/utils/GetMode';
+import {getMode} from '@src/utils/getMode';
 
 export default function ExcerciseModeSelectModal() {
   const {modeSelectRef} = useExercisingContext();
@@ -23,12 +23,12 @@ export default function ExcerciseModeSelectModal() {
       onSelected={type => {
         console.log(
           `[ExcerciseModeSelectModal] type: ${type} name: ${
-            GetMode(type, false).name
+            getMode(type, false).name
           }`,
         );
         setExerciseModeType(type);
         setExerciseType('running');
-        navigation.navigate(ExercisingScreen.EXERCISING);
+        navigation.navigate(exercisingScreen.EXERCISING);
       }}
     />
   );

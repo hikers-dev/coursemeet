@@ -3,8 +3,8 @@ import styled from 'styled-components/native';
 
 import useConfirmModal from '../../hooks/useConfirmModal';
 import {Title} from '@src/components/GlobalComponents';
-import {logout, withdraw} from '@src/auth/AuthService';
-import GlobalColor from '../../GlobalColor';
+import {logout, withdraw} from '@src/auth/authService';
+import GlobalColor from '../../constants/globalColor';
 
 import SettingSection from '../../components/Profile/SettingSection';
 
@@ -75,5 +75,5 @@ const Container = styled.View`
 `;
 const ContentContainer = styled.ScrollView`
   flex: 1;
-  background-color: ${GlobalColor.GrayScale[10]};
+  background-color: ${GlobalColor.GRAY[10]};
 `;

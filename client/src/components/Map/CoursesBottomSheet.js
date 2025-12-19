@@ -14,11 +14,11 @@ import {
   SCREEN_HEIGHT,
   WINDOW_HEIGHT,
   WINDOW_WIDTH,
-} from '../../constants/Constants';
+  GLOBAL_COLOR,
+} from '@constants';
 import {useMapStateStore} from '@src/store/useMapStateStore';
-import {userInfoStore} from '@src/store/UserInfoStore';
+import {userInfoStore} from '@src/store/userInfoStore';
 import {Text7Bold} from '../GlobalComponents/FontText';
-import GlobalColor from '../../GlobalColor';
 import Icons from '../../../assets/svg';
 
 import CourseCard from './CourseCard';
@@ -41,7 +41,7 @@ export default function CoursesBottomSheet() {
       <BottomSheet
         ref={bottomSheetRef}
         handleIndicatorStyle={{
-          backgroundColor: GlobalColor.GrayScale[50],
+          backgroundColor: GlobalColor.GRAY[50],
         }}
         snapPoints={[
           '20%',
@@ -52,7 +52,7 @@ export default function CoursesBottomSheet() {
         enableOverDrag={false}>
         <Header>
           <HeaderLeft>
-            <Icons.PinIcon color={GlobalColor.Orange[3]} />
+            <Icons.PinIcon color={GLOBAL_COLOR.ORANGE[3]} />
             <Title>{nickname ? nickname : '사용자'}님만을 위한 코스</Title>
           </HeaderLeft>
           <Icons.InformationIcon />
@@ -99,5 +99,5 @@ const HeaderLeft = styled.View`
 `;
 const Title = styled(Text7Bold)`
   font-size: 22px;
-  color: ${GlobalColor.GrayScale[130]};
+  color: ${GlobalColor.GRAY[130]};
 `;

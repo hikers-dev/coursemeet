@@ -4,8 +4,8 @@ import {useNavigation} from '@react-navigation/native';
 import styled from 'styled-components/native';
 
 import {Text5Medium, Text6SemiBold} from '../GlobalComponents/FontText';
-import {HomeScreen} from '../../constants/ScreenNames';
-import GlobalColor from '../../GlobalColor';
+import {homeScreen} from '../../constants/screenNames';
+import GlobalColor from '../../constants/globalColor';
 import Icons from '../../../assets/svg';
 
 import MapImage from '../GlobalComponents/MapImage';
@@ -24,7 +24,7 @@ export default function PostItem({nickname, date, title, contents = false}) {
   };
 
   const handlePostPress = () => {
-    navigation.navigate(HomeScreen.POST, {
+    navigation.navigate(homeScreen.POST, {
       postId: 1,
       titleText: '게시물 피드',
     });
@@ -39,11 +39,11 @@ export default function PostItem({nickname, date, title, contents = false}) {
               width: 40,
               height: 40,
               borderRadius: 20,
-              backgroundColor: GlobalColor.GrayScale[20],
+              backgroundColor: GlobalColor.GRAY[20],
               alignItems: 'center',
               justifyContent: 'center',
             }}>
-            <Icons.SingleUserIcon size={36} color={GlobalColor.GrayScale[50]} />
+            <Icons.SingleUserIcon size={36} color={GlobalColor.GRAY[50]} />
           </View>
           <View>
             <Nickname>{nickname}</Nickname>
@@ -94,19 +94,19 @@ const ProfileImage = styled.View`
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background-color: ${GlobalColor.GrayScale[20]};
+  background-color: ${GlobalColor.GRAY[20]};
 `;
 const Nickname = styled(Text5Medium)`
-  color: ${GlobalColor.GrayScale[130]};
+  color: ${GlobalColor.GRAY[130]};
   font-size: 14px;
 `;
 const Date = styled(Text5Medium)`
-  color: ${GlobalColor.GrayScale[130]};
+  color: ${GlobalColor.GRAY[130]};
   font-size: 11px;
 `;
 
 const Title = styled(Text6SemiBold)`
-  color: ${GlobalColor.GrayScale[130]};
+  color: ${GlobalColor.GRAY[130]};
   font-size: 20px;
   margin-bottom: 10px;
 `;
@@ -115,7 +115,7 @@ const ImageContent = styled.View`
   width: 100%;
   height: 200px;
   border-radius: 8px;
-  background-color: ${GlobalColor.GrayScale[20]};
+  background-color: ${GlobalColor.GRAY[20]};
   margin-bottom: 16px;
   overflow: hidden;
 `;
@@ -131,6 +131,6 @@ const FooterItem = styled.Pressable`
   gap: 4px;
 `;
 const FooterText = styled(Text6SemiBold)`
-  color: ${GlobalColor.GrayScale[130]};
+  color: ${GlobalColor.GRAY[130]};
   font-size: 20px;
 `;

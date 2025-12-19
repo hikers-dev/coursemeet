@@ -8,8 +8,9 @@ module.exports = {
         root: ['./src'],
         alias: {
           '@assets': './assets',
-          '@src': './src',
           '@components': './src/components',
+          '@constants': './src/constants',
+          '@src': './src',
         },
       },
     ],

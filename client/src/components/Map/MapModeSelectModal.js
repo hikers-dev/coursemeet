@@ -1,5 +1,5 @@
 import {useMapStateStore} from '@src/store/useMapStateStore';
-import {getCourses} from '../../api/DatabaseApiController';
+import {getCourses} from '../../api/databaseApiController';
 import {useMapContext} from '../../contexts/MapContext';
 import {ModeSelectModal} from '../GlobalComponents';
 

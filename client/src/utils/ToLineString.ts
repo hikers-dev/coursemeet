@@ -1,4 +1,4 @@
-export function ToLineString(
+export function toLineString(
   coordinates: {latitude: number; longitude: number}[],
 ): string {
   const line = coordinates

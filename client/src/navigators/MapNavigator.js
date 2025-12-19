@@ -1,6 +1,6 @@
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 
-import {MapScreen} from '../constants/ScreenNames';
+import {mapScreen} from '../constants/screenNames';
 
 import Map from '../pages/Map/Map';
 import CourseDetail from '../pages/Map/CourseDetail';
@@ -11,9 +11,9 @@ export default function MapNavigator() {
   return (
     <Stack.Navigator
       screenOptions={{headerShown: false}}
-      initialRouteName={MapScreen.MAP}>
-      <Stack.Screen name={MapScreen.MAP} component={Map} />
-      <Stack.Screen name={MapScreen.COURSE_DETAIL} component={CourseDetail} />
+      initialRouteName={mapScreen.MAP}>
+      <Stack.Screen name={mapScreen.MAP} component={Map} />
+      <Stack.Screen name={mapScreen.COURSE_DETAIL} component={CourseDetail} />
     </Stack.Navigator>
   );
 }

@@ -1,5 +1,5 @@
 export default GlobalColor = {
-  Orange: {
+  ORANGE: {
     0: '#FFA856',
     1: '#FF9756',
     2: '#FC8702',
@@ -7,9 +7,9 @@ export default GlobalColor = {
     4: '#FC5E02',
     5: '#FC4D02',
   },
-  GrayScale: {
+  GRAY: {
     130: '#011327', // main
-    main: '#011327',
+    MAIN: '#011327',
     125: '#222222',
     120: '#292e41',
     115: '#6D6D6D',
@@ -27,19 +27,19 @@ export default GlobalColor = {
     40: '#d7dce5',
     35: '#D6D6D6',
     30: '#eaedf4', // border
-    border: '#eaedf4',
+    BORDER: '#eaedf4',
     25: '#F0F0F0',
     20: '#f4f6fa',
     10: '#f8fafc',
   },
-  System: {
+  SYSTEM: {
     ERROR: '#F04452',
     SUCCESS: '#5AC563',
     INFO: '#4A7FF7',
   },
-  black: '#000000',
-  white: '#ffffff',
-  red: '#F04452',
-  green: '#F04452',
-  blue: '#4A7FF7',
+  BLACK: '#000000',
+  WHITE: '#ffffff',
+  RED: '#F04452',
+  GREEN: '#F04452',
+  BLUE: '#4A7FF7',
 };

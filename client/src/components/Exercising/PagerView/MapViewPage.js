@@ -4,7 +4,7 @@ import styled from 'styled-components/native';
 import MapView from '../MapView';
 import CurLocationButton from '../CurLocationButton';
 import LinearGradient from 'react-native-linear-gradient';
-import {SCREEN_HEIGHT} from '../../../constants/Constants';
+import {SCREEN_HEIGHT} from '../../../constants/constants';
 
 export default function MapViewPage() {
   const inset = useSafeAreaInsets();

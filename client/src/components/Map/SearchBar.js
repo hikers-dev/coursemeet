@@ -4,8 +4,8 @@ import styled from 'styled-components/native';
 import {useMapStateStore} from '@src/store/useMapStateStore';
 import {Text4Regular} from '../GlobalComponents/FontText';
 import {useMapContext} from '../../contexts/MapContext';
-import {GetMode} from '@src/utils/GetMode';
-import GlobalColor from '../../GlobalColor';
+import {getMode} from '@src/utils/getMode';
+import GlobalColor from '../../constants/globalColor';
 import Icons from '../../../assets/svg';
 
 // TODO: ALL 아이콘 높이가 달라서 형태가 바뀌는거 수정
@@ -21,8 +21,8 @@ export default function SearchBar() {
         onPress={() => {
           modeSelectRef.current?.present();
         }}>
-        {GetMode(currentMode, true).icon}
-        {Icons.ArrowIcon({rotate: 0, color: GlobalColor.Orange[3]})}
+        {getMode(currentMode, true).icon}
+        {Icons.ArrowIcon({rotate: 0, color: GlobalColor.ORANGE[3]})}
       </Mode>
       {/* <Input
         onPress={() => {}}>
@@ -43,8 +43,8 @@ const Container = styled.View`
 
   border-radius: 24px;
   border-width: 1.5px;
-  border-color: ${GlobalColor.Orange[3]};
-  background-color: ${GlobalColor.white};
+  border-color: ${GlobalColor.ORANGE[3]};
+  background-color: ${GlobalColor.WHITE};
 `;
 
 const Mode = styled.Pressable`
@@ -55,7 +55,7 @@ const Mode = styled.Pressable`
 
   /* 임시 주석
   border-right-width: 2px;
-  border-right-color: ${GlobalColor.GrayScale[20]};
+  border-right-color: ${GlobalColor.GRAY[20]};
   */
 `;
 
@@ -65,5 +65,5 @@ const Input = styled.Pressable`
 `;
 const InnerText = styled(Text4Regular)`
   font-size: 16px;
-  color: ${GlobalColor.GrayScale[60]};
+  color: ${GlobalColor.GRAY[60]};
 `;

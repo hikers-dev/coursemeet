@@ -1,7 +1,7 @@
 import styled from 'styled-components/native';
 import {useStore} from 'zustand';
 
-import {userInfoStore} from '@src/store/UserInfoStore';
+import {userInfoStore} from '@src/store/userInfoStore';
 
 export default function UserInformation() {
   const nickname = useStore(userInfoStore, state => state.nickname);

@@ -3,10 +3,10 @@ import styled from 'styled-components/native';
 import {usePostActivitiyWithPost} from '../../../queries/usePostActivitiyWithPost';
 import {useExercisingContext} from '../../../contexts/ExercisingContext';
 import {Text6SemiBold, Text7Bold} from '../../GlobalComponents/FontText';
-import GlobalColor from '../../../GlobalColor';
-import {ToLineString} from '../../../utils/ToLineString';
+import GlobalColor from '../../../constants/globalColor';
+import {toLineString} from '../../../utils/toLineString';
 import {useNavigation} from '@react-navigation/native';
-import {ExercisingScreen} from '../../../constants/ScreenNames';
+import {exercisingScreen} from '../../../constants/screenNames';
 import {usePostInputStore} from '@src/store/usePostInputStore';
 import {useWeeklyReportStore} from '@src/store/useWeeklyReportStore';
 import {useExerciseModeTypeStore} from '@src/store/useExerciseModeTypeStore';
@@ -73,7 +73,7 @@ export default function ButtonsContainer() {
           reset();
           navigation.reset({
             index: 0,
-            routes: [{name: ExercisingScreen.READY}],
+            routes: [{name: exercisingScreen.READY}],
           });
         },
         text: '확인',
@@ -91,14 +91,14 @@ export default function ButtonsContainer() {
         averageSpeed: (metrics.distance * 1000) / duration, // 평균 속도 = 거리 / 시간
         distance: metrics.distance,
         calorie: metrics.calories,
-        routeWKT: ToLineString(routes), // 운동기록 저장과 순서 바뀜
+        routeWKT: toLineString(routes), // 운동기록 저장과 순서 바뀜
         altitude: metrics.elevation * 10, // TODO: 기본 m에서 소수점 저장 안되는 듯. *10 으로 저장
       });
     } catch (error) {
       console.error('운동 기록 저장 실패:', error);
     } finally {
       reset();
-      navigation.reset({index: 0, routes: [{name: ExercisingScreen.READY}]});
+      navigation.reset({index: 0, routes: [{name: exercisingScreen.READY}]});
       setWeeklyData();
     }
   };
@@ -110,9 +110,7 @@ export default function ButtonsContainer() {
         onPress={handleSavePost}
         style={{
           backgroundColor:
-            title && content
-              ? GlobalColor.Orange[2]
-              : GlobalColor.GrayScale[50],
+            title && content ? GlobalColor.ORANGE[2] : GlobalColor.GRAY[50],
           borderWidth: title && content ? 1 : 0,
         }}>
         기록 완료!
@@ -128,20 +126,20 @@ const ButtonContainer = styled.View`
   align-items: center;
   padding: 10px;
   gap: 10px;
-  background-color: ${GlobalColor.white};
+  background-color: ${GlobalColor.WHITE};
   elevation: 20;
 `;
 const StyledCancelButton = styled.Pressable`
   flex: 1;
   padding: 10px;
   border-radius: 6px;
-  background-color: ${GlobalColor.white};
+  background-color: ${GlobalColor.WHITE};
   border-width: 1px;
-  border-color: ${GlobalColor.GrayScale[60]};
+  border-color: ${GlobalColor.GRAY[60]};
 `;
 
 const CancelText = styled(Text6SemiBold)`
-  color: ${GlobalColor.GrayScale[100]};
+  color: ${GlobalColor.GRAY[100]};
   font-size: 15px;
   text-align: center;
 `;
@@ -149,12 +147,12 @@ const StyledConfirmButton = styled.Pressable`
   flex: 1;
   padding: 10px;
   border-radius: 6px;
-  background-color: ${GlobalColor.GrayScale[50]};
-  border-color: ${GlobalColor.Orange[3]};
+  background-color: ${GlobalColor.GRAY[50]};
+  border-color: ${GlobalColor.ORANGE[3]};
 `;
 
 const ConfirmText = styled(Text7Bold)`
-  color: ${GlobalColor.white};
+  color: ${GlobalColor.WHITE};
   font-size: 15px;
   text-align: center;
 `;

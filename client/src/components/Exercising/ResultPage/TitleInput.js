@@ -7,7 +7,7 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import {usePostInputStore} from '@src/store/usePostInputStore';
-import GlobalColor from '../../../GlobalColor';
+import GlobalColor from '../../../constants/globalColor';
 
 export default function TitleInput() {
   const title = usePostInputStore(state => state.title);
@@ -32,7 +32,7 @@ export default function TitleInput() {
     <InputContainer style={animatedBorder}>
       <InputTitle
         placeholder="ex) 성동구 자전거길 이악물고 완주하기!"
-        placeholderTextColor={GlobalColor.GrayScale[45]}
+        placeholderTextColor={GlobalColor.GRAY[45]}
         maxLength={10}
         value={title}
         onChangeText={text => {
@@ -52,11 +52,11 @@ const InputContainer = styled(Animated.View)`
   border-bottom-width: 2px;
   background-color: white;
   margin-bottom: 12px;
-  border-color: ${GlobalColor.GrayScale[45]};
+  border-color: ${GlobalColor.GRAY[45]};
 `;
 const InputTitle = styled.TextInput`
   flex: 1;
-  color: ${GlobalColor.GrayScale[125]};
+  color: ${GlobalColor.GRAY[125]};
   font-family: 'Pretendard-Medium';
   font-size: 14px;
   font-weight: 700;

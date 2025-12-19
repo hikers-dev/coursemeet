@@ -1,7 +1,7 @@
 import styled from 'styled-components/native';
 
 import {useExercisingContext} from '../../contexts/ExercisingContext';
-import GlobalColor from '../../GlobalColor';
+import GlobalColor from '../../constants/globalColor';
 import Icons from '../../../assets/svg';
 import {useUserLocationStore} from '@src/store/useUserLocation';
 
@@ -36,6 +36,6 @@ const Container = styled.Pressable`
   background-color: white;
   border-radius: 100px;
   border-width: 1.25px;
-  border-color: ${GlobalColor.GrayScale[40]};
+  border-color: ${GlobalColor.GRAY[40]};
   elevation: 4;
 `;

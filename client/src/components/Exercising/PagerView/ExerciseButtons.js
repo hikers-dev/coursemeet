@@ -5,7 +5,7 @@ import styled from 'styled-components/native';
 
 import {useExercisingContext} from '../../../contexts/ExercisingContext';
 import useConfirmModal from '../../../hooks/useConfirmModal';
-import GlobalColor from '../../../GlobalColor';
+import GlobalColor from '../../../constants/globalColor';
 import Icons from '../../../../assets/svg';
 import {useExerciseTypeStore} from '@src/store/useExerciseTypeStore';
 import {useTimerStore} from '@src/store/useTimerStore';
@@ -75,7 +75,7 @@ export default function ExerciseButtons() {
         },
         text: '운동 종료',
         style: {
-          backgroundColor: GlobalColor.Orange[2],
+          backgroundColor: GlobalColor.ORANGE[2],
         },
       },
     });
@@ -115,7 +115,7 @@ export default function ExerciseButtons() {
           </CustomPressable>
           {/* </Animated.View> */}
           <CustomPressable onPress={handleResume}>
-            <Icons.ExercisingStartIcon color={GlobalColor.Orange[3]} />
+            <Icons.ExercisingStartIcon color={GlobalColor.ORANGE[3]} />
           </CustomPressable>
         </>
       )}

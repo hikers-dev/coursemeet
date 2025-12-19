@@ -1,4 +1,4 @@
-export const LineStringFormatter = lineString => {
+export const lineStringFormatter = lineString => {
   const coordinates = lineString
     .slice('LINESTRING ('.length, -1)
     .split(', ')
@@ -8,7 +8,7 @@ export const LineStringFormatter = lineString => {
   return coordinates;
 };
 
-export const BboxFormatter = polygon => {
+export const bboxFormatter = polygon => {
   const coordinates = polygon
     .slice('POLYGON (('.length, -2)
     .split(', ')

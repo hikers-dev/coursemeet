@@ -1,13 +1,13 @@
 import styled from 'styled-components/native';
 import {Text4Regular, Text6SemiBold} from '../GlobalComponents/FontText';
-import GlobalColor from '../../GlobalColor';
+import GlobalColor from '../../constants/globalColor';
 import {View} from 'react-native';
 import Icons from '../../../assets/svg';
 import {useEffect, useState} from 'react';
 
-import {getWeeklyReport} from '../../api/DatabaseApiController';
+import {getWeeklyReport} from '../../api/databaseApiController';
 import {useWeeklyReportStore} from '@src/store/useWeeklyReportStore';
-import {getTime} from '../../utils/GetTime';
+import {getTime} from '../../utils/getTime';
 
 export default function WeeklyReport() {
   const weeklyData = useWeeklyReportStore(state => state.weeklyData);
@@ -31,7 +31,7 @@ export default function WeeklyReport() {
     return (
       <ChangedBoxContainer>
         <Icons.WeeklyReportIcon />
-        <Text4Regular style={{color: GlobalColor.GrayScale[130], fontSize: 11}}>
+        <Text4Regular style={{color: GlobalColor.GRAY[130], fontSize: 11}}>
           {value}
         </Text4Regular>
       </ChangedBoxContainer>
@@ -41,11 +41,10 @@ export default function WeeklyReport() {
   const Item = ({name, value, changed}) => {
     return (
       <View style={{gap: 6}}>
-        <Text4Regular style={{color: GlobalColor.GrayScale[130], fontSize: 14}}>
+        <Text4Regular style={{color: GlobalColor.GRAY[130], fontSize: 14}}>
           {name}
         </Text4Regular>
-        <Text6SemiBold
-          style={{color: GlobalColor.GrayScale[130], fontSize: 20}}>
+        <Text6SemiBold style={{color: GlobalColor.GRAY[130], fontSize: 20}}>
           {value}
         </Text6SemiBold>
         {/* TODO: 변화량 api 필요 */}
@@ -79,6 +78,6 @@ const Container = styled.View`
   gap: 20px;
 `;
 const Title = styled(Text6SemiBold)`
-  color: ${GlobalColor.GrayScale[130]};
+  color: ${GlobalColor.GRAY[130]};
   font-size: 20px;
 `;

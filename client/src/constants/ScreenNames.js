@@ -1,4 +1,4 @@
-export const SignUpScreen = {
+export const signUpScreen = {
   SIGNUP: 'SignUp',
   CONTRACT: 'Contract',
   CONTRACT_TOS: 'ContractTOS',
@@ -9,30 +9,30 @@ export const SignUpScreen = {
   NICKNAME: 'Nickname',
 };
 
-export const BottomTabs = {
+export const bottomTabs = {
   HOME: 'HomeTab',
   MAP: 'MapTab',
   EXERCISING: 'ExercisingTab',
   PROFILE: 'ProfileTab',
 };
 
-export const HomeScreen = {
+export const homeScreen = {
   HOME: 'Home',
   POST: 'Post',
 };
 
-export const MapScreen = {
+export const mapScreen = {
   MAP: 'Map',
   COURSE_DETAIL: 'CourseDetail',
 };
 
-export const ExercisingScreen = {
+export const exercisingScreen = {
   READY: 'ReadyPage',
   EXERCISING: 'Exercising',
   RESULT: 'ResultPage',
 };
 
-export const ProfileScreen = {
+export const profileScreen = {
   PROFILE: 'Profile',
   SETTING: 'Setting',
   TERMS_OF_SERVICE: 'TermsOfService',

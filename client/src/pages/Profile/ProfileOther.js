@@ -3,8 +3,8 @@ import styled from 'styled-components/native';
 import {useState, useEffect} from 'react';
 
 import {Title} from '@src/components/GlobalComponents';
-import GlobalColor from '../../GlobalColor';
-import {getUserById} from '@src/api/DatabaseApiController';
+import GlobalColor from '../../constants/globalColor';
+import {getUserById} from '@src/api/databaseApiController';
 
 import Histories from '../../components/Profile/Histories';
 import UserInformationOther from '@src/components/Profile/UserInformationOther';
@@ -76,5 +76,5 @@ const Header = styled.View`
 `;
 const ContentContainer = styled.ScrollView`
   flex: 1;
-  background-color: ${GlobalColor.GrayScale[10]};
+  background-color: ${GlobalColor.GRAY[10]};
 `;

@@ -1,10 +1,10 @@
 import styled from 'styled-components/native';
 import Mapbox, {Camera, UserLocation} from '@rnmapbox/maps';
 
-import {WINDOW_HEIGHT, WINDOW_WIDTH} from '../../constants/Constants';
+import {WINDOW_HEIGHT, WINDOW_WIDTH} from '../../constants/constants';
 import {useExercisingContext} from '../../contexts/ExercisingContext';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {ToGeoJSON} from '../../utils/ToGeoJSON';
+import {toGeoJSON} from '../../utils/toGeoJSON';
 import {useUserLocationStore} from '@src/store/useUserLocation';
 import {useFetchLocationOnce} from '@src/hooks/useFetchLocation';
 
@@ -17,7 +17,7 @@ export default function MapView({scrollEnabled = true}) {
   const userLocation = useUserLocationStore(state => state.userLocation);
   const setUserLocation = useUserLocationStore(state => state.setUserLocation);
   const insets = useSafeAreaInsets();
-  const routeJSON = ToGeoJSON(routes);
+  const routeJSON = toGeoJSON(routes);
 
   useFetchLocationOnce();
 

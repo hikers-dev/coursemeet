@@ -1,6 +1,6 @@
 import {create} from 'zustand';
 
-import {ExerciseMode, ExerciseType} from '@src/constants/Constants';
+import {EXERCISE_MODE, ExerciseType} from '@src/constants/constants';
 
 type CoursesType = [number, number][] | [];
 
@@ -14,7 +14,7 @@ interface MapStatesActions {
 }
 
 const initialMapState: MapStates = {
-  currentMode: ExerciseMode.ALL,
+  currentMode: EXERCISE_MODE.ALL,
   courses: [],
 };
 
