@@ -14,13 +14,14 @@ export default function MapModeSelectModal() {
       ref={modeSelectRef}
       title="운동 종류 선택"
       containAll={true}
-      onSelected={type => {
+      onSelected={async type => {
         if (type !== currentMode) {
           // NOTE: hiking은 현재 지원하지 않음
-          getCourses(type)
-            .then(res => setCourses(res.data))
-            .catch(err => console.log(`[ModSelectModal] ${err}`));
-          setCurrentMode(type);
+          const response = await getCourses(type);
+          if (response.status === 200) {
+            setCourses(response.data.data);
+            setCurrentMode(type);
+          }
         }
       }}
     />
