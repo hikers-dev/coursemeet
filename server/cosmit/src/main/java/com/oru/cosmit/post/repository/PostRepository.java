@@ -12,6 +12,17 @@ import java.util.List;
 
 @Repository
 public interface PostRepository extends JpaRepository<Post, Long> {
+    /**
+     * 댓글 개수 조회 (게시글 여러 개)
+     */
+    @Query("""
+    SELECT p.id AS postId, COUNT(c) AS commentCount
+    FROM Post p
+    LEFT JOIN Comment c ON c.post.id = p.id
+    WHERE p.id IN :postIds
+    GROUP BY p.id
+""")
+    List<CommentCountProjection> getCommentCounts(@Param("postIds") List<Long> postIds);
 
     /**
      * 전체 게시글 목록 조회 (N+1 쿼리 최적화)

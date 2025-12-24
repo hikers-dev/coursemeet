@@ -15,9 +15,10 @@ public class PostListResponseDto {
     private String nickname;
     private LocalDateTime createdAt;
     private String routeGeoJson;
+    private Long commentCount;
 
 
-    public static PostListResponseDto from(Post post) {
+    public static PostListResponseDto from(Post post, Long commentCount) {
         String routeGeoJson = (post.getActivityLog() != null)
                 ? GeoJsonUtils.toGeoJson(post.getActivityLog().getRoute())
                 : null;
@@ -27,6 +28,7 @@ public class PostListResponseDto {
                 .nickname(post.getUser().getName())
                 .createdAt(post.getCreatedAt())
                 .routeGeoJson(routeGeoJson)
+                .commentCount(commentCount)
                 .build();
     }
 }
