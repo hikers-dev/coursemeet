@@ -11,7 +11,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="Git.Settings">
-    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
   </component>
   <component name="GitHubPullRequestSearchHistory">{
   &quot;lastFilter&quot;: {
@@ -22,7 +22,7 @@
   <component name="GithubPullRequestsUISettings"><![CDATA[{
   "selectedUrlAndAccountId": {
     "url": "https://github.com/HyunJong00/CourseMeet.git",
-    "accountId": "9de3121f-73df-41dd-96df-acae8fbac48f"
+    "accountId": "6d7181b3-bd9f-4a6b-9c98-11bce3b25af5"
   }
 }]]></component>
   <component name="HighlightingSettingsPerFile">
@@ -42,7 +42,7 @@
     "RunOnceActivity.git.unshallow": "true",
     "git-widget-placeholder": "main",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/Users/hyunjong/Desktop/jong/hikers/project2/CourseMeet/server",
+    "last_opened_file_path": "/Users/user/Documents/개인/2026/하이커스/server",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -58,8 +58,8 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-9823dce3aa75-fdfe4dae3a2d-intellij.indexing.shared.core-IU-243.21565.193" />
-        <option value="bundled-js-predefined-d6986cc7102b-e768b9ed790e-JavaScript-IU-243.21565.193" />
+        <option value="bundled-jdk-9823dce3aa75-28b599e66164-intellij.indexing.shared.core-IU-242.23726.103" />
+        <option value="bundled-js-predefined-d6986cc7102b-5c90d61e3bab-JavaScript-IU-242.23726.103" />
       </set>
     </attachedChunks>
   </component>
@@ -79,6 +79,7 @@
       <workItem from="1755482996850" duration="2887000" />
       <workItem from="1755503132747" duration="40000" />
       <workItem from="1758515797756" duration="2097000" />
+      <workItem from="1765874294732" duration="55000" />
     </task>
     <servers />
   </component>

@@ -183,11 +183,33 @@ const result = await response.json();
 카카오 로그인 1단계 후 추가 정보를 입력하여 회원가입을 완료합니다.
 
 #### Request Body
+
+**필수 필드:**
+- `email` (string): 사용자 이메일 (유효한 이메일 형식)
+- `name` (string): 사용자 닉네임 (2~20자, 한글/영문/숫자만)
+
+**선택 필드:**
+- `birth` (string): 생년월일 (YYYY-MM-DD 형식, 과거 날짜만 가능)
+- `height` (number): 키 (cm, 50.0~250.0)
+- `weight` (number): 몸무게 (kg, 20.0~300.0)
+- `gender` (string): 성별 ("남성" 또는 "여성")
+
 ```json
 {
   "email": "user@example.com",
-  "accessToken": "kakao_access_token_from_frontend",
-  "name": "사용자명"
+  "name": "운동러버",
+  "birth": "2000-01-01",
+  "height": 170.0,
+  "weight": 65.0,
+  "gender": "남성"
+}
+```
+
+**최소 요청 예시 (필수 필드만):**
+```json
+{
+  "email": "user@example.com",
+  "name": "운동러버"
 }
 ```
 
@@ -199,7 +221,9 @@ const result = await response.json();
   "message": "회원가입이 완료되었습니다.",
   "data": {
     "accessToken": "eyJhbGciOiJIUzI1NiJ9...",
-    "refreshToken": "eyJhbGciOiJIUzI1NiJ9..."
+    "refreshToken": "eyJhbGciOiJIUzI1NiJ9...",
+    "email": "user@example.com",
+    "nickname": "운동러버"
   }
 }
 ```
@@ -209,8 +233,11 @@ const result = await response.json();
 // Axios 사용
 const response = await api.post('/auth/kakao/signup', {
   email: userEmail,
-  accessToken: kakaoAccessToken,
-  name: userName
+  name: userName,
+  birth: "2000-01-01",  // 선택
+  height: 170.0,        // 선택
+  weight: 65.0,         // 선택
+  gender: "남성"        // 선택
 });
 
 // 토큰 저장
@@ -224,13 +251,24 @@ const response = await fetch('http://localhost:8080/api/auth/kakao/signup', {
   },
   body: JSON.stringify({
     email: userEmail,
-    accessToken: kakaoAccessToken,
-    name: userName
+    name: userName,
+    birth: "2000-01-01",
+    height: 170.0,
+    weight: 65.0,
+    gender: "남성"
   })
 });
 const result = await response.json();
 await saveTokens(result.data.accessToken, result.data.refreshToken);
 ```
+
+#### 주의사항
+- 선택 필드를 전달하지 않아도 회원가입은 정상적으로 완료됩니다.
+- 선택 필드를 전달할 경우, 반드시 validation 규칙을 만족해야 합니다.
+  - `birth`: 과거 날짜만 가능
+  - `height`: 50.0~250.0 사이
+  - `weight`: 20.0~300.0 사이
+  - `gender`: "남성" 또는 "여성"만 가능
 
 ---
 

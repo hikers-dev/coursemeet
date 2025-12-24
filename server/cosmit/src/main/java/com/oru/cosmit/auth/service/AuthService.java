@@ -9,6 +9,7 @@ import com.oru.cosmit.auth.repository.UserRepository;
 import com.oru.cosmit.auth.security.JwtProvider;
 import com.oru.cosmit.common.exception.CustomException;
 import com.oru.cosmit.common.exception.ErrorCode;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -32,6 +33,7 @@ public class AuthService {
     }
     
     // 1단계: 카카오 사용자 정보만 저장 (최초 로그인 시)
+    @CacheEvict(value = "users", allEntries = true)
     public UserEntity handleKakaoUser(KakaoUserInfo kakaoUserInfo) {
         // 먼저 삭제되지 않은 사용자 확인
         return userRepository.findByEmailAndIsDeletedFalse(kakaoUserInfo.getEmail())
@@ -56,6 +58,7 @@ public class AuthService {
     }
 
     // 2단계: 추가 정보 입력 → 사용자 정보 완성 + 토큰 발급
+    @CacheEvict(value = "users", allEntries = true)
     public AuthResponseDto completeSignup(KakaoSignUpRequestDto dto) {
         UserEntity user = userRepository.findByEmailAndIsDeletedFalse(dto.getEmail())
                 .orElseThrow(() -> new CustomException(ErrorCode.USER_NOT_FOUND));
@@ -65,6 +68,24 @@ public class AuthService {
         user.setAgreedTermsAt(LocalDateTime.now());
         user.setAgreedPrivacyAt(LocalDateTime.now());
         user.setAgreedMarketingAt(LocalDateTime.now());
+        
+        // 추가 정보 저장
+        if (dto.getBirth() != null) {
+            user.setBirth(dto.getBirth());
+        }
+        if (dto.getHeight() != null) {
+            user.setHeight(dto.getHeight());
+        }
+        if (dto.getWeight() != null) {
+            user.setWeight(dto.getWeight());
+        }
+        if (dto.getGender() != null) {
+            // '남성' → 'male', '여성' → 'female' 변환
+            String genderValue = dto.getGender().equals("남성") ? "male" : 
+                                dto.getGender().equals("여성") ? "female" : dto.getGender();
+            user.setGender(genderValue);
+        }
+        
         userRepository.save(user);
 
         // ✅ accessToken 생성 (JWT)
@@ -87,6 +108,7 @@ public class AuthService {
     }
 
     // 탈퇴 api
+    @CacheEvict(value = "users", allEntries = true)
     public void withdrawUser(UserEntity user) {
         user.setIsDeleted(true);
         userRepository.save(user);

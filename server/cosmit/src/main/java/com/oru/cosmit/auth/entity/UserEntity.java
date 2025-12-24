@@ -42,5 +42,12 @@ public class UserEntity {
     @Column(name = "is_deleted")
     private Boolean isDeleted = false;
 
+    private LocalDate birth;
+
+    private Double height;
+
+    private Double weight;
+
+    private String gender;
 
 }
