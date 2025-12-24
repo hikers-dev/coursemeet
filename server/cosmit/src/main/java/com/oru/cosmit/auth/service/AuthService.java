@@ -110,6 +110,7 @@ public class AuthService {
     // 탈퇴 api
     @CacheEvict(value = "users", allEntries = true)
     public void withdrawUser(UserEntity user) {
+        refreshTokenRepository.deleteByUser(user);
         user.setIsDeleted(true);
         userRepository.save(user);
     }
