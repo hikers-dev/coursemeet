@@ -4,6 +4,8 @@ import PostItem from './PostItem';
 import WeeklyReport from './WeeklyReport';
 import GlobalColor from '../../constants/globalColor';
 import {View} from 'react-native';
+import {useEffect, useState} from 'react';
+import {getPosts} from '@src/api/databaseApiController';
 
 const SAMPLE_DATA = [
   {
@@ -63,10 +65,21 @@ const SAMPLE_DATA = [
 ];
 
 export default function HomeContent() {
+  const [contentOnlyForTest, setContentOnlyForTest] = useState([]);
+
+  useEffect(() => {
+    const fetchPosts = async () => {
+      const response = await getPosts();
+      setContentOnlyForTest(response.data.data.content);
+      console.log('route :', response.data.data.content[0].route);
+    };
+    fetchPosts();
+  }, []);
+
   return (
     <FlashList
       ListHeaderComponent={<WeeklyReport />}
-      data={SAMPLE_DATA}
+      data={contentOnlyForTest}
       renderItem={({item}) => <PostItem {...item} />}
       ItemSeparatorComponent={() => (
         <View
