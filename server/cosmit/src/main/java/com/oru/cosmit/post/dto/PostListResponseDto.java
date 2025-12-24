@@ -1,5 +1,6 @@
 package com.oru.cosmit.post.dto;
 
+import com.oru.cosmit.common.geo.GeoJsonUtils;
 import com.oru.cosmit.post.entity.Post;
 import lombok.Builder;
 import lombok.Getter;
@@ -11,15 +12,23 @@ import java.time.LocalDateTime;
 public class PostListResponseDto {
     private Long postId;
     private String title;
-    private String authorname;
-    private LocalDateTime createAt;
+    private String nickname;
+    private LocalDateTime createdAt;
+    private String routeGeoJson;
+    private Long commentCount;
 
-    public static PostListResponseDto from(Post post) {
+
+    public static PostListResponseDto from(Post post, Long commentCount) {
+        String routeGeoJson = (post.getActivityLog() != null)
+                ? GeoJsonUtils.toGeoJson(post.getActivityLog().getRoute())
+                : null;
         return PostListResponseDto.builder()
                 .postId(post.getId())
                 .title(post.getTitle())
-                .authorname(post.getUser().getName())
-                .createAt(post.getCreatedAt())
+                .nickname(post.getUser().getName())
+                .createdAt(post.getCreatedAt())
+                .routeGeoJson(routeGeoJson)
+                .commentCount(commentCount)
                 .build();
     }
 }

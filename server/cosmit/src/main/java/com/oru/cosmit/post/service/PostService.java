@@ -77,13 +77,31 @@ public class PostService {
         // 최적화된 쿼리 사용
         List<Post> posts = postRepository.findAllWithUserAndActivityLog();
         
+        // 댓글 수 조회 추가
+        List<Long> postIds = posts.stream()
+                .map(Post::getId)
+                .collect(Collectors.toList());
+
+        var commentCounts = postRepository.getCommentCounts(postIds);
+
+        var commentCountMap = commentCounts.stream()
+                .collect(Collectors.toMap(
+                        c -> c.getPostId(),
+                        c -> c.getCommentCount()
+                ));
+
         // 페이징 처리
         int start = (int) pageable.getOffset();
         int end = Math.min((start + pageable.getPageSize()), posts.size());
         List<Post> pagedPosts = posts.subList(start, end);
-        
+
         return new PageImpl<>(
-            pagedPosts.stream().map(PostListResponseDto::from).collect(Collectors.toList()),
+            pagedPosts.stream()
+                .map(post -> PostListResponseDto.from(
+                        post,
+                        commentCountMap.getOrDefault(post.getId(), 0L)
+                ))
+                .collect(Collectors.toList()),
             pageable,
             posts.size()
         );
@@ -93,17 +111,35 @@ public class PostService {
     @Cacheable(value = "posts", key = "'user:' + #userId + ':page:' + #page")
     public Page<PostListResponseDto> getPostsByUser(Long userId, int page) {
         Pageable pageable = PageRequest.of(page, 10, Sort.by("createdAt").descending());
-        
+
         // 최적화된 쿼리 사용
         List<Post> posts = postRepository.findByUserIdWithUserAndActivityLog(userId);
-        
+
+        // 댓글 수 조회 추가
+        List<Long> postIds = posts.stream()
+                .map(Post::getId)
+                .collect(Collectors.toList());
+
+        var commentCounts = postRepository.getCommentCounts(postIds);
+
+        var commentCountMap = commentCounts.stream()
+                .collect(Collectors.toMap(
+                        c -> c.getPostId(),
+                        c -> c.getCommentCount()
+                ));
+
         // 페이징 처리
         int start = (int) pageable.getOffset();
         int end = Math.min((start + pageable.getPageSize()), posts.size());
         List<Post> pagedPosts = posts.subList(start, end);
-        
+
         return new PageImpl<>(
-            pagedPosts.stream().map(PostListResponseDto::from).collect(Collectors.toList()),
+            pagedPosts.stream()
+                .map(post -> PostListResponseDto.from(
+                        post,
+                        commentCountMap.getOrDefault(post.getId(), 0L)
+                ))
+                .collect(Collectors.toList()),
             pageable,
             posts.size()
         );
@@ -123,5 +159,3 @@ public class PostService {
         postRepository.save(post);
     }
 }
-
-
