@@ -68,8 +68,10 @@ const Container = styled.View`
   background-color: #ffffff;
   flex: 1;
 `;
-const StyledScrollView = styled.ScrollView`
-  padding: 10px;
+const StyledScrollView = styled.ScrollView.attrs({
+  contentContainerStyle: {padding: 10},
+})`
+  /* padding: 10px; */
 `;
 const MapImageContainer = styled.View`
   height: 300px;
