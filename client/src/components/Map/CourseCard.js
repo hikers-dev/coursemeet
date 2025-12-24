@@ -1,9 +1,9 @@
 import styled from 'styled-components/native';
 import {useNavigation} from '@react-navigation/native';
 
-import GlobalColor from '../../constants/globalColor';
+import {lineStringFormatter} from '@src/utils/courseTextFomatter';
+import {GLOBAL_COLOR, mapScreen} from '@constants';
 import Icons from '../../../assets/svg';
-import {mapScreen} from '../../constants/screenNames';
 import {
   MapImage,
   ModeBadge,
@@ -11,29 +11,15 @@ import {
   Text6SemiBold,
 } from '../GlobalComponents';
 
-// TODO: 각 코스의 이미지, 정보 추가 (API 연동)
-// TODO: 코스 상세보기로 이동기능 추가
-function parseWKTLineString(wkt) {
-  if (typeof wkt !== 'string') return null;
-
-  const matches = wkt.match(/^LINESTRING\s*\((.*)\)$/);
-  if (!matches) return null;
-
-  const coords = matches[1]
-    .split(',')
-    .map(pair => pair.trim().split(' ').map(Number));
-
-  return {
-    type: 'LineString',
-    coordinates: coords,
-  };
-}
 export default function CourseCard({item}) {
   const navigation = useNavigation();
   const navigationToCourseDetail = () => {
     navigation.navigate(mapScreen.COURSE_DETAIL, {courseId: item.id});
   };
-  const geoJsonRoute = parseWKTLineString(item?.route);
+  const geoJsonRoute = {
+    type: 'LineString',
+    coordinates: lineStringFormatter(item?.route),
+  };
 
   return (
     // 카드 선택시 상세페이지로 해당 정보 전달(id 전달)
@@ -80,8 +66,8 @@ const ItemContainer = styled.Pressable`
 
   border-radius: 12px;
   border-width: 1px;
-  border-color: ${GlobalColor.GRAY[20]};
-  background-color: ${GlobalColor.WHITE};
+  border-color: ${GLOBAL_COLOR.GRAY[20]};
+  background-color: ${GLOBAL_COLOR.WHITE};
 
   /* android only box shadow */
   elevation: 2;
@@ -91,7 +77,7 @@ const ItemContainer = styled.Pressable`
 const ImgContainer = styled.View`
   width: 100px;
   height: 100px;
-  background-color: ${GlobalColor.GRAY[10]};
+  background-color: ${GLOBAL_COLOR.GRAY[10]};
 `;
 
 const InfoContainer = styled.View`
@@ -102,7 +88,7 @@ const InfoContainer = styled.View`
 
 const TitleText = styled(Text6SemiBold)`
   font-size: 16px;
-  color: ${GlobalColor.GRAY[130]};
+  color: ${GLOBAL_COLOR.GRAY[130]};
 
   /* overflow: hidden;
   text-overflow: ellipsis;
@@ -116,5 +102,5 @@ const InnerContainer = styled.View`
 
 const InfoText = styled(Text4Regular)`
   font-size: 12px;
-  color: ${GlobalColor.GRAY[90]};
+  color: ${GLOBAL_COLOR.GRAY[90]};
 `;
