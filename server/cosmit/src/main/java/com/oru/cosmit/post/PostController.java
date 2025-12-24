@@ -5,6 +5,7 @@ import com.oru.cosmit.auth.entity.UserEntity;
 import com.oru.cosmit.common.dto.ApiResponse;
 import com.oru.cosmit.post.dto.CreateActivityWithPostRequestDto;
 import com.oru.cosmit.post.dto.PostListResponseDto;
+import com.oru.cosmit.post.dto.PostDetailResponseDto;
 import com.oru.cosmit.post.service.PostService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -42,7 +43,7 @@ public class PostController {
         postService.createPostWithActivity(dto, user);
         return ResponseEntity.ok(ApiResponse.success("운동기록 + 게시글 저장 완료"));
     }
-    
+
     @Operation(
         summary = "전체 게시글 목록 조회",
         description = "모든 사용자의 게시글을 최신순으로 조회합니다. 페이징을 지원합니다."
@@ -67,6 +68,19 @@ public class PostController {
         @RequestParam(defaultValue = "0") int page) {
         Page<PostListResponseDto> posts = postService.getPostsByUser(userId, page);
         return ResponseEntity.ok(ApiResponse.success(posts));
+    }
+
+    @Operation(
+        summary = "단일 게시글 상세 조회",
+        description = "게시글 ID를 이용해 해당 게시글의 상세 정보를 조회합니다."
+    )
+    @GetMapping("/{postId}")
+    public ResponseEntity<ApiResponse<PostDetailResponseDto>> getPostDetail(
+        @Parameter(description = "조회할 게시글 ID", example = "1")
+        @PathVariable Long postId
+    ) {
+        PostDetailResponseDto dto = postService.getPostDetail(postId);
+        return ResponseEntity.ok(ApiResponse.success(dto));
     }
 
     @Operation(

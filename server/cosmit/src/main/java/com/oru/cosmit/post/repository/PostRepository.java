@@ -9,9 +9,25 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface PostRepository extends JpaRepository<Post, Long> {
+    /**
+     * 개별 게시글 조회
+     */
+    @Query("""
+    SELECT p FROM Post p
+    JOIN FETCH p.user
+    JOIN FETCH p.activityLog
+    WHERE p.id = :postId AND p.deletedAt IS NULL
+""")
+    Optional<Post> findDetailById(@Param("postId") Long postId);
+    /**
+     * 개별 게시글 댓글 개수 조회
+     */
+    @Query("SELECT COUNT(c.id) FROM Comment c WHERE c.post.id = :postId")
+    int countComments(@Param("postId") Long postId);
     /**
      * 댓글 개수 조회 (게시글 여러 개)
      */

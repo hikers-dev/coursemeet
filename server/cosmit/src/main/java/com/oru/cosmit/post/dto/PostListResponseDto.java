@@ -14,7 +14,7 @@ public class PostListResponseDto {
     private String title;
     private String nickname;
     private LocalDateTime createdAt;
-    private String routeGeoJson;
+    private String route;
     private Long commentCount;
 
 
@@ -27,7 +27,7 @@ public class PostListResponseDto {
                 .title(post.getTitle())
                 .nickname(post.getUser().getName())
                 .createdAt(post.getCreatedAt())
-                .routeGeoJson(routeGeoJson)
+                .route(routeGeoJson)
                 .commentCount(commentCount)
                 .build();
     }

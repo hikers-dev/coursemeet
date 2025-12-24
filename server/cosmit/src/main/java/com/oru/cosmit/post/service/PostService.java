@@ -3,10 +3,12 @@ package com.oru.cosmit.post.service;
 import com.oru.cosmit.activity.entity.ActivityLog;
 import com.oru.cosmit.activity.repository.ActivityLogRepository;
 import com.oru.cosmit.auth.entity.UserEntity;
+import com.oru.cosmit.common.geo.GeoJsonUtils;
 import com.oru.cosmit.post.dto.CreateActivityWithPostRequestDto;
 import com.oru.cosmit.post.dto.PostListResponseDto;
 import com.oru.cosmit.post.entity.Post;
 import com.oru.cosmit.post.repository.PostRepository;
+import com.oru.cosmit.post.dto.PostDetailResponseDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
@@ -157,5 +159,39 @@ public class PostService {
 
         post.setDeletedAt(LocalDateTime.now());
         postRepository.save(post);
+    }
+    @Transactional(readOnly = true)
+    public PostDetailResponseDto getPostDetail(Long postId) {
+
+        Post post = postRepository.findDetailById(postId)
+                .orElseThrow(() -> new IllegalArgumentException("게시글이 존재하지 않습니다."));
+
+        int commentCount = postRepository.countComments(postId);
+
+        return PostDetailResponseDto.builder()
+                .id(post.getId())
+                .title(post.getTitle())
+                .nickname(post.getUser().getName())
+                .createAt(post.getCreatedAt())
+                .route(GeoJsonUtils.toGeoJson(post.getActivityLog().getRoute()))
+                .content(post.getContent())
+
+                .exerciseType(post.getActivityLog().getActivityType())
+                .exerciseDate(post.getActivityLog().getStartedAt())
+                .exerciseDistance(
+                        post.getActivityLog().getDistance() != null
+                                ? post.getActivityLog().getDistance().doubleValue()
+                                : null
+                )
+                .exerciseSpeed(
+                        post.getActivityLog().getAverageSpeed() != null
+                                ? post.getActivityLog().getAverageSpeed().doubleValue()
+                                : null
+                )
+                .exerciseDuration(post.getActivityLog().getDuration())
+                .exerciseCalories(post.getActivityLog().getCalorie())
+                .exerciseAltitude(post.getActivityLog().getAltitude())
+                .commentCount(commentCount)
+                .build();
     }
 }
