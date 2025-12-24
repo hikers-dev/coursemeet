@@ -32,7 +32,7 @@ public class SecurityConfig {
                         // 인증 관련 API 허용
                         .requestMatchers("/api/auth/kakao", "/api/auth/kakao/signup", "/api/auth/kakao/login", "/api/auth/refresh", "/api/auth/check-nickname").permitAll()
                         // 공개 API 허용
-                        .requestMatchers("/api/courses", "/api/courses/{id}", "/api/courses/{id}/comments", "/api/posts", "/api/comments/posts/{postId}").permitAll()
+                        .requestMatchers("/api/courses", "/api/courses/{id}", "/api/courses/{id}/comments", "/api/comments/posts/{postId}","api/posts/**").permitAll()
                         .requestMatchers("/actuator/health").permitAll()
                         // 나머지는 인증 필요
                         .anyRequest().authenticated()
