@@ -87,17 +87,18 @@ export const postNicknameDuplicate = (nickname: string) =>
     },
   );
 
-/*
+/**
  * 2차 추가정보 회원가입
  */
+// TODO: 추후에 형식 지정 해주기 ( birth, height, weight )
 export const postSignUp = (
   email: string,
   name: string,
-  phoneNumber: string = '010-0000-0000',
-  birth: string = '1999-01-01',
-  age: number = 25,
-  height: number = 175.0,
-  weight: number = 70.2,
+  // phoneNumber: string = '010-0000-0000',
+  birth: string = '1999-01-01', // (YYYY-MM-DD)
+  // age: number = 25,
+  height: number = 175.0, // (50.0~250.0)
+  weight: number = 70.2, // (20.0~300.0)
   gender: '남성' | '여성' = '남성',
 ) =>
   axios.post(
@@ -105,9 +106,9 @@ export const postSignUp = (
     {
       email,
       name,
-      phoneNumber,
+      // phoneNumber,
       birth,
-      age,
+      // age,
       height,
       weight,
       gender,
