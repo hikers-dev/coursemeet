@@ -14,8 +14,6 @@ import Chart from '../pages/Chart/Chart';
 import ProfileNavigator from './ProfileNavigator';
 import {Text4Regular, Text7Bold} from '../components/GlobalComponents/FontText';
 
-// TODO: Active된 탭의 라벨 텍스트 굵기 변경
-
 const Tab = createBottomTabNavigator();
 
 const MyTabs = () => {
