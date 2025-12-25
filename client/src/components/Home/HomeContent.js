@@ -1,11 +1,13 @@
+import {useEffect, useRef, useState} from 'react';
+import {View} from 'react-native';
+import {useScrollToTop} from '@react-navigation/native';
 import {FlashList} from '@shopify/flash-list';
 
-import PostItem from './PostItem';
-import WeeklyReport from './WeeklyReport';
-import GlobalColor from '../../constants/globalColor';
-import {View} from 'react-native';
-import {useEffect, useState} from 'react';
 import {getPosts} from '@src/api/databaseApiController';
+import GlobalColor from '../../constants/globalColor';
+
+import WeeklyReport from './WeeklyReport';
+import PostItem from './PostItem';
 
 const SAMPLE_DATA = [
   {
@@ -65,19 +67,22 @@ const SAMPLE_DATA = [
 ];
 
 export default function HomeContent() {
+  const flashListRef = useRef(null);
   const [contentOnlyForTest, setContentOnlyForTest] = useState([]);
 
   useEffect(() => {
     const fetchPosts = async () => {
       const response = await getPosts();
       setContentOnlyForTest(response.data.data.content);
-      console.log('route :', response.data.data.content[0].route);
     };
     fetchPosts();
   }, []);
 
+  useScrollToTop(flashListRef);
+
   return (
     <FlashList
+      ref={flashListRef}
       ListHeaderComponent={<WeeklyReport />}
       data={contentOnlyForTest}
       renderItem={({item}) => <PostItem {...item} />}
