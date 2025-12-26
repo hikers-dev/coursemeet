@@ -12,6 +12,26 @@ import {
 } from '@components/GlobalComponents';
 import {lineStringFormatter} from '@src/utils/courseTextFomatter';
 
+const formatDate = isoString => {
+  if (!isoString) return '';
+
+  const cleaned = isoString.replace(/(\.\d{0,3})\d+$/, '$1');
+  const date = new Date(cleaned);
+
+  if (isNaN(date.getTime())) return '';
+
+  // Force KST (UTC+9)
+  const kst = new Date(date.getTime() + 9 * 60 * 60 * 1000);
+
+  return kst.toLocaleString('ko-KR', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+};
+
 export default function PostItem({
   postId,
   title,
@@ -23,7 +43,7 @@ export default function PostItem({
 }) {
   // const [isGreat, setIsGreat] = useState(false);
   const navigation = useNavigation();
-
+  const formattedDate = formatDate(createdAt);
   const handleGreatPress = () => {
     setIsGreat(!isGreat);
   };
@@ -34,8 +54,7 @@ export default function PostItem({
 
   const handlePostPress = () => {
     navigation.navigate(homeScreen.POST, {
-      postId: 1,
-      titleText: '게시물 피드',
+      postId: postId,
     });
   };
 
@@ -56,14 +75,14 @@ export default function PostItem({
           </View>
           <View>
             <Nickname>{nickname}</Nickname>
-            <Date>{createdAt}</Date>
+            <DateText>{formattedDate}</DateText>
           </View>
         </View>
         <Icons.PostMoreIcon />
       </Header>
 
       <Title>{title}</Title>
-
+      {contents}
       <ImageContent>
         {/* TODO
           {
@@ -73,14 +92,16 @@ export default function PostItem({
           이 코드 반복됨. [ PostItem.js, MapView.js, CourseDetail.js ]
           courseTextFomatter.js에서 함수로 만들어 사용해야하나?
         */}
-        <MapImage
-          geometry={{
-            type: 'LineString',
-            coordinates: lineStringFormatter(route),
-          }}
-          scrollEnabled={false}
-          showEndpoints={false}
-        />
+        {route ? (
+          <MapImage
+            geometry={{
+              type: 'LineString',
+              coordinates: lineStringFormatter(route),
+            }}
+            scrollEnabled={false}
+            showEndpoints={true}
+          />
+        ) : null}
       </ImageContent>
 
       <Footer>
@@ -118,7 +139,7 @@ const Nickname = styled(Text5Medium)`
   color: ${GLOBAL_COLOR.GRAY[130]};
   font-size: 14px;
 `;
-const Date = styled(Text5Medium)`
+const DateText = styled(Text5Medium)`
   color: ${GLOBAL_COLOR.GRAY[130]};
   font-size: 11px;
 `;

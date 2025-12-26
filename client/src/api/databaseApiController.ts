@@ -31,7 +31,10 @@ export const getPosts = (page: number = 0) =>
     params: {page},
     headers: x_www_form_header,
   });
-
+export const getPostByPostId = (postId: number) =>
+  axios.get(`${TOKEN_URL}/posts/${postId}`, {
+    headers: x_www_form_header,
+  });
 /**
  * 사용자 ID에 따른 게시글 목록 조회
  */

@@ -1,4 +1,4 @@
-import {useRef} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {ScrollView, View} from 'react-native';
 import styled from 'styled-components/native';
 
@@ -11,44 +11,57 @@ import {
   Text7Bold,
   Title,
 } from '@src/components/GlobalComponents';
+import {getPostByPostId} from '@src/api/databaseApiController';
+import {getTime} from '@src/utils/getTime';
 
 import PostItem from '../../components/Home/PostItem';
 
-// TODO: ID 받아와서 게시물 정보 가져오기
+const formatAmPm = isoString => {
+  if (!isoString) return '';
 
-const SAMPLE_DATA = {
-  id: 1,
-  nickname: '하이커즈',
-  upload_date: '오전 8:20, 2025년 7월 18일',
-  title: '안녕하세요! 코스밋 팀입니다 👋',
-  content: `코스밋은 이제 막 걸음을 뗀 아가앱이에요.
-피드 기능은 아직 개발 초기 단계지만, 앞으로 여러분의 루트와 기록들이 자연스럽게 공유되는 공간이 될 예정입니다.
-여기서 곧 여러분 또한 만나길 기대하며, 저희가 직접 다녀온 코스 하나 남기고 가겠습니다!`,
-  image: '',
-  exercise_type: 'running',
-  exercise_date: '오전',
-  exercise_distance: '0.0km',
-  exercise_speed: '0.0km/h',
-  exercise_time: '0h 0m',
-  exercise_calories: '0kcal',
-  exercise_altitude: '0m',
-  greatCount: 2,
-  commentCount: 2,
+  const cleaned = isoString.replace(/(\.\d{0,3})\d+$/, '$1');
+  const date = new Date(cleaned);
+
+  if (isNaN(date.getTime())) return '';
+
+  const kstHour = date.getUTCHours() + 9; // KST 보정
+  const hour = (kstHour + 24) % 24; // 음수 보정
+
+  return hour < 12 ? '오전' : '오후';
 };
 
 const EtoH = exercise_type => {
   switch (exercise_type) {
-    case 'running':
+    case 'RUNNING':
       return '러닝';
-    case 'walking':
+    case 'WALKING':
       return '산책';
   }
 };
 
 export default function Post({route}) {
-  const {postId, titleText} = route.params;
+  const {postId} = route.params;
   const commentInputRef = useRef(null);
+  const [postData, setPostData] = useState(null);
+  useEffect(() => {
+    const fetchPostData = async () => {
+      try {
+        const response = await getPostByPostId(postId);
+        const raw = response.data.data;
 
+        const formatted = {
+          ...raw,
+          exerciseDateFormatted: formatAmPm(raw.exerciseDate),
+        };
+
+        setPostData(formatted);
+      } catch (error) {
+        console.error('Error fetching post data:', error.message);
+      }
+    };
+
+    fetchPostData();
+  }, [postId]);
   const RowItem = ({value, text}) => {
     const ValueInfoText = styled(Text4Regular)`
       color: #767676;
@@ -71,14 +84,14 @@ export default function Post({route}) {
   const PostContent = () => {
     return (
       <>
-        <Content>{SAMPLE_DATA.content}</Content>
+        <Content>{postData.content}</Content>
 
         <ExerciseInfoContent>
           <View>
             <TypeNTime>
-              <ModeBadge type={SAMPLE_DATA.exercise_type} />
+              <ModeBadge type={postData.exerciseType.toLowerCase()} />
               <ValueText>
-                {EtoH(SAMPLE_DATA.exercise_type)}({SAMPLE_DATA.exercise_date})
+                {EtoH(postData.exerciseType)}({postData.exerciseDateFormatted})
               </ValueText>
             </TypeNTime>
             <View style={{flex: 1}} />
@@ -90,13 +103,22 @@ export default function Post({route}) {
               gap: 12,
             }}>
             <RowContainer>
-              <RowItem value={SAMPLE_DATA.exercise_distance} text="거리" />
-              <RowItem value={SAMPLE_DATA.exercise_speed} text="속도" />
-              <RowItem value={SAMPLE_DATA.exercise_time} text="소요시간" />
+              <RowItem value={postData.exerciseDistance + 'km'} text="거리" />
+              <RowItem value={postData.exerciseSpeed + 'km/h'} text="속도" />
+              <RowItem
+                value={getTime(postData.exerciseDuration)}
+                text="소요시간"
+              />
             </RowContainer>
             <RowContainer>
-              <RowItem value={SAMPLE_DATA.exercise_calories} text="칼로리" />
-              <RowItem value={SAMPLE_DATA.exercise_altitude} text="누적고도" />
+              <RowItem
+                value={postData.exerciseCalories + 'kcal'}
+                text="칼로리"
+              />
+              <RowItem
+                value={postData.exerciseAltitude + 'm'}
+                text="누적고도"
+              />
               {/* <View style={{flex: 1}} /> */}
             </RowContainer>
           </View>
@@ -143,41 +165,47 @@ export default function Post({route}) {
   };
 
   return (
-    <Container>
-      <Title title={titleText} />
+    <>
+      {postData ? (
+        <Container>
+          <Title title={'게시물 피드'} />
 
-      <ScrollView>
-        <PostItem
-          nickname={SAMPLE_DATA.nickname}
-          date={SAMPLE_DATA.upload_date}
-          title={SAMPLE_DATA.title}
-          contents={<PostContent />}
-        />
+          <ScrollView>
+            <PostItem
+              title={postData.title}
+              nickname={postData.nickname}
+              createdAt={postData.createAt}
+              contents={<PostContent />}
+              route={postData.route}
+            />
 
-        <CommentsContainer>
-          <Text7Bold style={{color: GlobalColor.GRAY[130], fontSize: 15}}>
-            댓글
-          </Text7Bold>
-          <Comment
-            nickname="에이든"
-            date="05/06 12:20"
-            comment="초보자라면 절대로 가지말아야 하는 곳"
-          />
-          <Comment
-            nickname="에이든"
-            date="05/06 12:20"
-            comment="초보자라면 절대로 가지말아야 하는 곳"
-          />
-        </CommentsContainer>
-      </ScrollView>
+            <CommentsContainer>
+              <Text7Bold style={{color: GlobalColor.GRAY[130], fontSize: 15}}>
+                댓글
+              </Text7Bold>
+              <Comment
+                nickname="에이든"
+                date="05/06 12:20"
+                comment="초보자라면 절대로 가지말아야 하는 곳"
+              />
+              <Comment
+                nickname="에이든"
+                date="05/06 12:20"
+                comment="초보자라면 절대로 가지말아야 하는 곳"
+              />
+            </CommentsContainer>
+          </ScrollView>
 
-      <CommentInputContainer onPress={() => commentInputRef.current.focus()}>
-        <CommentInput
-          ref={commentInputRef}
-          style={{paddingVertical: 8, paddingHorizontal: 16}}
-        />
-      </CommentInputContainer>
-    </Container>
+          <CommentInputContainer
+            onPress={() => commentInputRef.current.focus()}>
+            <CommentInput
+              ref={commentInputRef}
+              style={{paddingVertical: 8, paddingHorizontal: 16}}
+            />
+          </CommentInputContainer>
+        </Container>
+      ) : null}
+    </>
   );
 }
 
