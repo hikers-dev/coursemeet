@@ -6,15 +6,15 @@ import GlobalColor from '../../constants/globalColor';
 import {
   ModeBadge,
   Text4Regular,
-  Text5Medium,
   Text6SemiBold,
   Text7Bold,
   Title,
 } from '@src/components/GlobalComponents';
-import {getPostByPostId} from '@src/api/databaseApiController';
+import {getPostByPostId, getPostComments} from '@src/api/databaseApiController';
 import {getTime} from '@src/utils/getTime';
 
 import PostItem from '../../components/Home/PostItem';
+import {Comment} from '../../components/Home/Comment';
 
 const formatAmPm = isoString => {
   if (!isoString) return '';
@@ -43,24 +43,32 @@ export default function Post({route}) {
   const {postId} = route.params;
   const commentInputRef = useRef(null);
   const [postData, setPostData] = useState(null);
+  const [comments, setComments] = useState([]);
+  const fetchComments = async () => {
+    try {
+      const response = await getPostComments(postId);
+      const rawComments = response.data.data;
+      setComments(rawComments);
+    } catch (error) {
+      console.error('Error fetching comments:', error.message);
+    }
+  };
+  const fetchPosts = async () => {
+    try {
+      const response = await getPostByPostId(postId);
+      const rawPosts = response.data.data;
+      const formatted = {
+        ...rawPosts,
+        exerciseDateFormatted: formatAmPm(rawPosts.exerciseDate),
+      };
+      setPostData(formatted);
+    } catch (error) {
+      console.error('Error fetching post data:', error.message);
+    }
+  };
   useEffect(() => {
-    const fetchPostData = async () => {
-      try {
-        const response = await getPostByPostId(postId);
-        const raw = response.data.data;
-
-        const formatted = {
-          ...raw,
-          exerciseDateFormatted: formatAmPm(raw.exerciseDate),
-        };
-
-        setPostData(formatted);
-      } catch (error) {
-        console.error('Error fetching post data:', error.message);
-      }
-    };
-
-    fetchPostData();
+    fetchPosts();
+    fetchComments();
   }, [postId]);
   const RowItem = ({value, text}) => {
     const ValueInfoText = styled(Text4Regular)`
@@ -92,6 +100,7 @@ export default function Post({route}) {
               <ModeBadge type={postData.exerciseType.toLowerCase()} />
               <ValueText>
                 {EtoH(postData.exerciseType)}({postData.exerciseDateFormatted})
+                {console.log(comments)}
               </ValueText>
             </TypeNTime>
             <View style={{flex: 1}} />
@@ -127,49 +136,11 @@ export default function Post({route}) {
     );
   };
 
-  const Comment = ({nickname, date, comment}) => {
-    const Header = styled.View`
-      flex-direction: row;
-      align-items: center;
-      gap: 8px;
-    `;
-    // NOTE: 임시
-    const ProfileImage = styled.View`
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background-color: ${GlobalColor.GRAY[20]};
-    `;
-    const Nickname = styled(Text6SemiBold)`
-      color: ${GlobalColor.GRAY[110]};
-      font-size: 14px;
-    `;
-    const Date = styled(Text5Medium)`
-      color: #949494;
-      font-size: 11px;
-    `;
-    const Content = styled(Text4Regular)`
-      color: ${GlobalColor.GRAY[110]};
-      font-size: 15px;
-    `;
-    return (
-      <View style={{gap: 4}}>
-        <Header>
-          <ProfileImage />
-          <Nickname>{nickname}</Nickname>
-          <Date>{date}</Date>
-        </Header>
-        <Content>{comment}</Content>
-      </View>
-    );
-  };
-
   return (
     <>
       {postData ? (
         <Container>
           <Title title={'게시물 피드'} />
-
           <ScrollView>
             <PostItem
               title={postData.title}
@@ -177,22 +148,20 @@ export default function Post({route}) {
               createdAt={postData.createAt}
               contents={<PostContent />}
               route={postData.route}
+              commentCount={comments.length}
             />
-
             <CommentsContainer>
               <Text7Bold style={{color: GlobalColor.GRAY[130], fontSize: 15}}>
                 댓글
               </Text7Bold>
-              <Comment
-                nickname="에이든"
-                date="05/06 12:20"
-                comment="초보자라면 절대로 가지말아야 하는 곳"
-              />
-              <Comment
-                nickname="에이든"
-                date="05/06 12:20"
-                comment="초보자라면 절대로 가지말아야 하는 곳"
-              />
+              {comments.map(comment => (
+                <Comment
+                  key={comment.commentId}
+                  nickname={comment.authorName}
+                  date={comment.createAt}
+                  comment={comment.content}
+                />
+              ))}
             </CommentsContainer>
           </ScrollView>
 

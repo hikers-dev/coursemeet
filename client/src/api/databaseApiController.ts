@@ -81,7 +81,7 @@ export const postActivitiyWithPost = (payload: {
   );
 
 // endregion
-// region 댓글 api ------------------------------------
+// region 코스 댓글 api ------------------------------------
 
 // NOTE: id가 뭔지 잘 모르겠음
 /**
@@ -110,6 +110,40 @@ export const postCourseComment = (
   );
 
 // endregion
+// region 게시글 댓글 api
+/**
+ * 게시글 ID에 따른 게시글 댓글 조회
+ */
+export const getPostComments = (postId: number) =>
+  axios.get(`${TOKEN_URL}/comments/posts/${postId}`, {
+    headers: x_www_form_header,
+  });
+
+/**
+ * 게시글 ID에 따른 게시글 댓글 작성
+ */
+export const postPostComment = (
+  postId: number,
+  content: string, // 댓글 내용
+) =>
+  axios.post(
+    `${TOKEN_URL}/comments/posts/${postId}`,
+    {content},
+    {
+      headers: jwt_header(),
+    },
+  );
+
+/**
+ * 게시글 댓글 삭제
+ */
+export const delPostComment = (commentId: number) =>
+  axios.delete(`${TOKEN_URL}/comments/${commentId}`, {
+    headers: jwt_header(),
+  });
+
+// endregion
+
 // region 사용자 정보 api ------------------------------------
 
 /**
