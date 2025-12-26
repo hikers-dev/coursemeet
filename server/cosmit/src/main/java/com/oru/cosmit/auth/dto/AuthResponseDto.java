@@ -10,4 +10,5 @@ public class AuthResponseDto {
     private String refreshToken;
     private String email;
     private String nickname;
+    private Long userId;
 }

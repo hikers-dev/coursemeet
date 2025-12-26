@@ -103,6 +103,7 @@ public class AuthService {
         response.setRefreshToken(refreshToken);
         response.setEmail(user.getEmail());
         response.setNickname(user.getName());
+        response.setUserId(user.getId());
 
         return response;
     }
@@ -110,6 +111,7 @@ public class AuthService {
     // 탈퇴 api
     @CacheEvict(value = "users", allEntries = true)
     public void withdrawUser(UserEntity user) {
+        refreshTokenRepository.deleteByUser(user);
         user.setIsDeleted(true);
         userRepository.save(user);
     }
@@ -138,6 +140,7 @@ public class AuthService {
         response.setAccessToken(accessToken);
         response.setRefreshToken(refreshTokenValue);
         response.setNickname(user.getName());
+        response.setUserId(user.getId());
 
         return response;
     }
@@ -174,6 +177,7 @@ public class AuthService {
         response.setRefreshToken(newRefreshTokenValue);
         response.setEmail(user.getEmail());
         response.setNickname(user.getName());
+        response.setUserId(user.getId());
 
         return response;
     }
