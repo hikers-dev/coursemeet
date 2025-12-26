@@ -1,36 +1,28 @@
 import {useState, useEffect} from 'react';
 import styled from 'styled-components/native';
 
-import {getCourseById} from '../../api/databaseApiController';
+import {lineStringFormatter} from '@src/utils/courseTextFomatter';
 import {MapImage, Title} from '@src/components/GlobalComponents';
+import {getCourseById} from '../../api/databaseApiController';
 
 import CourseInfo from '../../components/Course/CourseInfo';
 
-// TODO: 세부적인 디자인 수정필요
-function parseWKTLineString(wkt) {
-  if (typeof wkt !== 'string') return null;
+// TODO: 세부적인 디자인 수정필요 ?
 
-  const matches = wkt.match(/^LINESTRING\s*\((.*)\)$/);
-  if (!matches) return null;
-
-  const coords = matches[1]
-    .split(',')
-    .map(pair => pair.trim().split(' ').map(Number));
-
-  return {
-    type: 'LineString',
-    coordinates: coords,
-  };
-}
 export default function CourseDetail({route}) {
   const {courseId} = route.params;
   const [course, setCourse] = useState(null);
+  const [geoJsonRoute, setGeoJsonRoute] = useState(null);
 
   useEffect(() => {
     const fetch = async () => {
       try {
         const response = await getCourseById(courseId);
         setCourse(response.data.data);
+        setGeoJsonRoute({
+          type: 'LineString',
+          coordinates: lineStringFormatter(response.data.data.route),
+        });
       } catch (error) {
         console.error('CourseDetail error:', error);
       }
@@ -42,7 +34,6 @@ export default function CourseDetail({route}) {
       console.log('Course detail:', course.route);
     }
   }, [course]);
-  const geoJsonRoute = parseWKTLineString(course?.route);
 
   return (
     <Container>
@@ -68,8 +59,10 @@ const Container = styled.View`
   background-color: #ffffff;
   flex: 1;
 `;
-const StyledScrollView = styled.ScrollView`
-  padding: 10px;
+const StyledScrollView = styled.ScrollView.attrs({
+  contentContainerStyle: {padding: 10},
+})`
+  /* padding: 10px; */
 `;
 const MapImageContainer = styled.View`
   height: 300px;

@@ -28,6 +28,7 @@ export default function Nickname() {
 
   const [nickName, setNickName] = useState('');
   const [isDuplicated, setIsDuplicated] = useState(false);
+  const [isInvalid, setIsInvalid] = useState(false);
   const isFocus = useSharedValue(false);
 
   // 현재 화면에서 뒤로가기 막기
@@ -50,6 +51,13 @@ export default function Nickname() {
 
   // 다음 버튼 핸들러
   const handleContinue = async () => {
+    // 닉네임 유효성 검사
+    const regex = /^[a-zA-Z0-9가-힣]{2,10}$/;
+    if (!regex.test(nickName)) {
+      setIsInvalid(true);
+      return;
+    }
+
     // nickname 중복 체크
     const nicknameRes = await postNicknameDuplicate(nickName);
     if (!nicknameRes.data.success) {
@@ -90,21 +98,23 @@ export default function Nickname() {
           style={[
             animatedBorder,
             {
-              borderColor: isDuplicated
-                ? '#EE434E' // RED
-                : nickName
-                ? GlobalColor.ORANGE[1]
-                : GlobalColor.GRAY[45],
+              borderColor:
+                isDuplicated || isInvalid
+                  ? '#EE434E' // RED
+                  : nickName
+                  ? GlobalColor.ORANGE[1]
+                  : GlobalColor.GRAY[45],
             },
           ]}>
           <InputNickname
-            placeholder="최대 10글자"
+            placeholder="2~10글자 입력 가능해요"
             placeholderTextColor={GlobalColor.GRAY[45]}
             maxLength={10}
             value={nickName}
             onChangeText={text => {
               setNickName(text.replace(' ', ''));
               setIsDuplicated(false);
+              setIsInvalid(false);
             }}
             onFocus={() => (isFocus.value = true)}
             onBlur={() => (isFocus.value = false)}
@@ -116,9 +126,10 @@ export default function Nickname() {
           )}
         </InputContainer>
         {isDuplicated && (
-          <DuplicatedText>
-            중복된 닉네임이에요. 다시 입력해 주세요.
-          </DuplicatedText>
+          <WarningText>중복된 닉네임이에요. 다시 입력해 주세요.</WarningText>
+        )}
+        {isInvalid && (
+          <WarningText>닉네임은 한글, 영문, 숫자만 사용 가능해요.</WarningText>
         )}
       </ContentContainer>
 
@@ -127,11 +138,11 @@ export default function Nickname() {
           onPress={handleContinue}
           style={{
             backgroundColor:
-              nickName && !isDuplicated
+              nickName.length >= 2 && !isDuplicated && !isInvalid
                 ? GlobalColor.ORANGE[1]
                 : GlobalColor.GRAY[50],
           }}
-          disabled={!nickName || isDuplicated}>
+          disabled={nickName.length < 2 || isDuplicated || isInvalid}>
           <ButtonText>계속하기</ButtonText>
         </ContinueButton>
       </Bottom>
@@ -179,7 +190,7 @@ const InputNickname = styled.TextInput`
   font-weight: 500;
 `;
 
-const DuplicatedText = styled(Text4Regular)`
+const WarningText = styled(Text4Regular)`
   font-size: 12px;
   color: ${GlobalColor.RED};
 `;

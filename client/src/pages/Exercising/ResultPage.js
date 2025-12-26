@@ -24,8 +24,6 @@ import ContentInput from '../../components/Exercising/ResultPage/ContentInput';
 import ValuesContainer from '../../components/Exercising/ResultPage/ValuesContainer';
 import ButtonsContainer from '../../components/Exercising/ResultPage/ButtonsContainer';
 
-// TODO: 뒤로가기 핸들링
-
 export default function ResultPage() {
   const navigation = useNavigation();
   const navigationParent = navigation.getParent();

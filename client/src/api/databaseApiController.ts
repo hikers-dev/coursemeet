@@ -15,155 +15,7 @@ const jwt_header = () => {
   };
 };
 
-// region 회원 관리 api
-
-export const getUserById = (id: number) =>
-  axios.get(`${TOKEN_URL}/users/${id}`, {
-    headers: jwt_header(),
-  });
-
-// endregion
-
-// region 토큰 관리 api
-
-/**
- * 토큰 갱신,
- * 자동 로그인
- */
-export const updateToken = (refreshToken: string) =>
-  axios.post(
-    `${TOKEN_URL}/auth/refresh`,
-    {
-      refreshToken,
-    },
-    {
-      headers: json_header,
-    },
-  );
-
-// endregion
-
-// region 카카오 로그인 api
-
-/**
- * 이메일로 로그인
- */
-export const postLogin = (email: string) =>
-  axios.post(
-    `${TOKEN_URL}/auth/kakao/login`,
-    {
-      email,
-    },
-    {
-      headers: json_header,
-    },
-  );
-
-/**
- * 1차 이메일 회원가입
- */
-export const postKakaoLogin = (email: string) =>
-  axios.post(
-    `${TOKEN_URL}/auth/kakao`,
-    {
-      email,
-    },
-    {
-      headers: json_header,
-    },
-  );
-
-/**
- * 닉네임 중복 확인
- */
-export const postNicknameDuplicate = (nickname: string) =>
-  axios.post(
-    `${TOKEN_URL}/auth/check-nickname`,
-    {
-      nickname,
-    },
-    {
-      headers: json_header,
-    },
-  );
-
-/*
- * 2차 추가정보 회원가입
- */
-export const postSignUp = (
-  email: string,
-  name: string,
-  phoneNumber: string = '010-0000-0000',
-  birth: string = '1999-01-01',
-  age: number = 25,
-  height: number = 175.0,
-  weight: number = 70.2,
-  gender: '남성' | '여성' = '남성',
-) =>
-  axios.post(
-    `${TOKEN_URL}/auth/kakao/signup`,
-    {
-      email,
-      name,
-      phoneNumber,
-      birth,
-      age,
-      height,
-      weight,
-      gender,
-    },
-    {
-      headers: json_header,
-    },
-  );
-
-/**
- * 로그아웃
- */
-export const postLogout = () =>
-  axios.post(
-    `${TOKEN_URL}/auth/logout`,
-    {},
-    {
-      headers: jwt_header(),
-    },
-  );
-
-/**
- * 회원 탈퇴
- */
-export const delWithdraw = () =>
-  axios.delete(`${TOKEN_URL}/auth/withdraw`, {
-    headers: jwt_header(),
-  });
-
-// endregion
-
-// region 코스 api
-
-/**
- * 코스 타입에 따른 코스 리스트 조회
- */
-export const getCourses = (type: ExerciseType) =>
-  type == EXERCISE_MODE.ALL
-    ? axios.get(`${TOKEN_URL}/courses`, {
-        headers: x_www_form_header,
-      })
-    : axios.get(`${TOKEN_URL}/courses`, {
-        params: {type},
-        headers: x_www_form_header,
-      });
-
-/**
- * 코스 ID에 따른 코스 조회
- */
-export const getCourseById = (id: number) =>
-  axios.get(`${TOKEN_URL}/courses/${id}`, {
-    headers: x_www_form_header,
-  });
-
-// endregion
-// region 게시글 api
+// region 게시글 api ------------------------------------
 
 /**
  * 게시글 삭제
@@ -174,22 +26,59 @@ export const delPost = (postId: number) =>
 /**
  * 전체 게시글 목록 조회
  */
-export const getAllPosts = (page: number = 0) =>
+export const getPosts = (page: number = 0) =>
   axios.get(`${TOKEN_URL}/posts`, {
     params: {page},
+    headers: x_www_form_header,
   });
 
 /**
- * 사용자별 게시글 목록 조회
+ * 사용자 ID에 따른 게시글 목록 조회
  */
-export const getPost = (userId: number, page: number = 0) =>
+export const getPostByUserId = (userId: number, page: number = 0) =>
   axios.get(`${TOKEN_URL}/posts/user/${userId}`, {
-    // params: {page},
+    params: {page},
     headers: jwt_header(),
   });
 
+/**
+ * 운동 기록 + 게시글 작성
+ */
+// react-query 이용시 하나의 객체로 받기 위함
+export const postActivitiyWithPost = (payload: {
+  title: string;
+  content: string;
+  // https://github.com/HyunJong00/CourseMeet/blob/5dfaeda46cc049b2a872b7cfb93f75c728ef7985/server/cosmit/src/main/java/com/oru/cosmit/post/dto/CreateActivityWithPostRequestDto.java#L25
+  activityType: 'WALKING' | 'RUNNING' | 'CYCLING';
+  time: string;
+  duration: number;
+  averageSpeed: number;
+  distance: number;
+  calorie: number;
+  routeWKT: string;
+  altitude: number;
+}) =>
+  axios.post(
+    `${TOKEN_URL}/posts/with-activityPost`,
+    {
+      title: payload.title,
+      content: payload.content,
+      activityType: payload.activityType,
+      startedAt: payload.time,
+      duration: payload.duration,
+      averageSpeed: payload.averageSpeed,
+      distance: payload.distance,
+      calorie: payload.calorie,
+      routeWKT: payload.routeWKT,
+      altitude: payload.altitude,
+    },
+    {
+      headers: jwt_header(),
+    },
+  );
+
 // endregion
-// region 댓글 api
+// region 댓글 api ------------------------------------
 
 // NOTE: id가 뭔지 잘 모르겠음
 /**
@@ -218,8 +107,26 @@ export const postCourseComment = (
   );
 
 // endregion
+// region 사용자 정보 api ------------------------------------
 
-// region 운동 기록 api
+/**
+ * 사용자 목록 조회 ( 관리자용 )
+ */
+const getUsers = () =>
+  axios.get(`${TOKEN_URL}/users`, {
+    headers: jwt_header(),
+  });
+
+/**
+ * 사용자 ID에 따른 사용자 정보 조회
+ */
+export const getUserById = (id: number) =>
+  axios.get(`${TOKEN_URL}/users/${id}`, {
+    headers: jwt_header(),
+  });
+
+// endregion
+// region 운동 기록 api ------------------------------------
 
 /**
  * 운동 기록 저장
@@ -280,55 +187,138 @@ export const getWeeklyReport = () =>
   });
 
 // endregion
+// region 인증 api ------------------------------------
 
-// region 게시글 api
-
-// react-query 이용시 하나의 객체로 받기 위함
-export const postActivitiyWithPost = (payload: {
-  title: string;
-  content: string;
-  // https://github.com/HyunJong00/CourseMeet/blob/5dfaeda46cc049b2a872b7cfb93f75c728ef7985/server/cosmit/src/main/java/com/oru/cosmit/post/dto/CreateActivityWithPostRequestDto.java#L25
-  activityType: 'WALKING' | 'RUNNING' | 'CYCLING';
-  time: string;
-  duration: number;
-  averageSpeed: number;
-  distance: number;
-  calorie: number;
-  routeWKT: string;
-  altitude: number;
-}) =>
+/**
+ * 토큰 갱신,
+ * 자동 로그인
+ */
+export const updateToken = (refreshToken: string) =>
   axios.post(
-    `${TOKEN_URL}/posts/with-activityPost`,
+    `${TOKEN_URL}/auth/refresh`,
     {
-      title: payload.title,
-      content: payload.content,
-      activityType: payload.activityType,
-      startedAt: payload.time,
-      duration: payload.duration,
-      averageSpeed: payload.averageSpeed,
-      distance: payload.distance,
-      calorie: payload.calorie,
-      routeWKT: payload.routeWKT,
-      altitude: payload.altitude,
+      refreshToken,
     },
+    {
+      headers: json_header,
+    },
+  );
+
+/**
+ * 이메일로 로그인
+ */
+export const postLogin = (email: string) =>
+  axios.post(
+    `${TOKEN_URL}/auth/kakao/login`,
+    {
+      email,
+    },
+    {
+      headers: json_header,
+    },
+  );
+
+/**
+ * 1차 이메일 회원가입
+ */
+export const postKakaoLogin = (email: string) =>
+  axios.post(
+    `${TOKEN_URL}/auth/kakao`,
+    {
+      email,
+    },
+    {
+      headers: json_header,
+    },
+  );
+
+/**
+ * 닉네임 중복 확인
+ */
+export const postNicknameDuplicate = (nickname: string) =>
+  axios.post(
+    `${TOKEN_URL}/auth/check-nickname`,
+    {
+      nickname,
+    },
+    {
+      headers: json_header,
+    },
+  );
+
+/**
+ * 2차 추가정보 회원가입
+ */
+// TODO: 추후에 형식 지정 해주기 ( birth, height, weight )
+export const postSignUp = (
+  email: string,
+  name: string,
+  // phoneNumber: string = '010-0000-0000',
+  birth: string = '1999-01-01', // (YYYY-MM-DD)
+  // age: number = 25,
+  height: number = 175.0, // (50.0~250.0)
+  weight: number = 70.2, // (20.0~300.0)
+  gender: '남성' | '여성' = '남성',
+) =>
+  axios.post(
+    `${TOKEN_URL}/auth/kakao/signup`,
+    {
+      email,
+      name,
+      // phoneNumber,
+      birth,
+      // age,
+      height,
+      weight,
+      gender,
+    },
+    {
+      headers: json_header,
+    },
+  );
+
+/**
+ * 로그아웃
+ */
+export const postLogout = () =>
+  axios.post(
+    `${TOKEN_URL}/auth/logout`,
+    {},
     {
       headers: jwt_header(),
     },
   );
 
-export const getPosts = (page: number) =>
-  page
-    ? axios.get(`${TOKEN_URL}/posts`, {
-        params: {page},
+/**
+ * 회원 탈퇴
+ */
+export const delWithdraw = () =>
+  axios.delete(`${TOKEN_URL}/auth/withdraw`, {
+    headers: jwt_header(),
+  });
+
+// endregion
+// region 코스 api ------------------------------------
+
+/**
+ * 코스 타입에 따른 코스 리스트 조회
+ */
+export const getCourses = (type: ExerciseType) =>
+  type == EXERCISE_MODE.ALL
+    ? axios.get(`${TOKEN_URL}/courses`, {
         headers: x_www_form_header,
       })
-    : axios.get(`${TOKEN_URL}/posts`, {
+    : axios.get(`${TOKEN_URL}/courses`, {
+        params: {type},
         headers: x_www_form_header,
       });
 
-export const getPostByUserId = (userId: number) =>
-  axios.get(`${TOKEN_URL}/posts/user/${userId}`, {
-    headers: jwt_header(),
+/**
+ * 코스 ID에 따른 코스 조회
+ */
+export const getCourseById = (id: number) =>
+  axios.get(`${TOKEN_URL}/courses/${id}`, {
+    headers: x_www_form_header,
   });
 
 // endregion

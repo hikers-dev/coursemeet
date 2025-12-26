@@ -34,6 +34,7 @@ export const requestPermission = async permission => {
       case RESULTS.DENIED:
         return isGranted[await request(permission)];
       case RESULTS.BLOCKED:
+        // TODO: Linking하기 전 알림 팝업 띄우기
         Linking.openSettings();
         return false;
       case RESULTS.UNAVAILABLE:

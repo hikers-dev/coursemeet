@@ -3,15 +3,24 @@ import {View} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import styled from 'styled-components/native';
 
-import {Text5Medium, Text6SemiBold} from '../GlobalComponents/FontText';
-import {homeScreen} from '../../constants/screenNames';
-import GlobalColor from '../../constants/globalColor';
+import {GLOBAL_COLOR, homeScreen} from '@constants';
 import Icons from '../../../assets/svg';
+import {
+  MapImage,
+  Text5Medium,
+  Text6SemiBold,
+} from '@components/GlobalComponents';
+import {lineStringFormatter} from '@src/utils/courseTextFomatter';
 
-import MapImage from '../GlobalComponents/MapImage';
-// TODO: 좋아요, 댓글 갯수 api
-
-export default function PostItem({nickname, date, title, contents = false}) {
+export default function PostItem({
+  postId,
+  title,
+  nickname,
+  createdAt,
+  route,
+  commentCount,
+  contents = false,
+}) {
   // const [isGreat, setIsGreat] = useState(false);
   const navigation = useNavigation();
 
@@ -39,15 +48,15 @@ export default function PostItem({nickname, date, title, contents = false}) {
               width: 40,
               height: 40,
               borderRadius: 20,
-              backgroundColor: GlobalColor.GRAY[20],
+              backgroundColor: GLOBAL_COLOR.GRAY[20],
               alignItems: 'center',
               justifyContent: 'center',
             }}>
-            <Icons.SingleUserIcon size={36} color={GlobalColor.GRAY[50]} />
+            <Icons.SingleUserIcon size={36} color={GLOBAL_COLOR.GRAY[50]} />
           </View>
           <View>
             <Nickname>{nickname}</Nickname>
-            <Date>{date}</Date>
+            <Date>{createdAt}</Date>
           </View>
         </View>
         <Icons.PostMoreIcon />
@@ -55,11 +64,20 @@ export default function PostItem({nickname, date, title, contents = false}) {
 
       <Title>{title}</Title>
 
-      {/* {contents} */}
-
       <ImageContent>
+        {/* TODO
+          {
+            type: 'LineString',
+            coordinates: lineStringFormatter(route),
+          }
+          이 코드 반복됨. [ PostItem.js, MapView.js, CourseDetail.js ]
+          courseTextFomatter.js에서 함수로 만들어 사용해야하나?
+        */}
         <MapImage
-          geometry={contents.geometry}
+          geometry={{
+            type: 'LineString',
+            coordinates: lineStringFormatter(route),
+          }}
           scrollEnabled={false}
           showEndpoints={false}
         />
@@ -67,12 +85,12 @@ export default function PostItem({nickname, date, title, contents = false}) {
 
       <Footer>
         {/* <FooterItem onPress={handleGreatPress}>
-          <Icons.PostGreatIcon fill={isGreat} color={GlobalColor.Orange[2]} />
+          <Icons.PostGreatIcon fill={isGreat} color={GLOBAL_COLOR.Orange[2]} />
           <FooterText>2</FooterText>
         </FooterItem> */}
         <FooterItem onPress={handleCommentPress}>
           <Icons.PostCommentIcon />
-          <FooterText>2</FooterText>
+          <FooterText>{commentCount}</FooterText>
         </FooterItem>
       </Footer>
     </Container>
@@ -94,19 +112,19 @@ const ProfileImage = styled.View`
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background-color: ${GlobalColor.GRAY[20]};
+  background-color: ${GLOBAL_COLOR.GRAY[20]};
 `;
 const Nickname = styled(Text5Medium)`
-  color: ${GlobalColor.GRAY[130]};
+  color: ${GLOBAL_COLOR.GRAY[130]};
   font-size: 14px;
 `;
 const Date = styled(Text5Medium)`
-  color: ${GlobalColor.GRAY[130]};
+  color: ${GLOBAL_COLOR.GRAY[130]};
   font-size: 11px;
 `;
 
 const Title = styled(Text6SemiBold)`
-  color: ${GlobalColor.GRAY[130]};
+  color: ${GLOBAL_COLOR.GRAY[130]};
   font-size: 20px;
   margin-bottom: 10px;
 `;
@@ -115,7 +133,7 @@ const ImageContent = styled.View`
   width: 100%;
   height: 200px;
   border-radius: 8px;
-  background-color: ${GlobalColor.GRAY[20]};
+  background-color: ${GLOBAL_COLOR.GRAY[20]};
   margin-bottom: 16px;
   overflow: hidden;
 `;
@@ -131,6 +149,6 @@ const FooterItem = styled.Pressable`
   gap: 4px;
 `;
 const FooterText = styled(Text6SemiBold)`
-  color: ${GlobalColor.GRAY[130]};
+  color: ${GLOBAL_COLOR.GRAY[130]};
   font-size: 20px;
 `;
