@@ -36,7 +36,8 @@ export const secondSignUp = async () => {
     const res = await postSignUp(email, nickname);
     console.log(`[AuthService] postSignUp SUCCESS`);
 
-    const {accessToken, refreshToken} = res.data.data;
+    const {userId, accessToken, refreshToken} = res.data.data;
+    userInfoStore.getState().setUserId(userId);
     userInfoStore.getState().setTokens(accessToken, refreshToken);
     await setItemByString(STORAGE_KEYS.JWT_REFRESH_TOKEN, refreshToken);
   } catch (error) {
@@ -53,17 +54,17 @@ export const login = async () => {
 
   try {
     const res = await postLogin(email);
-    const {nickname, accessToken, refreshToken} = res.data.data;
+    const {userId, nickname, accessToken, refreshToken} = res.data.data;
     // NOTE: response email은 null이 들어옴
     console.log(`[AuthService] postLogin SUCCESS: \n \
               { \n \
-                user: ${nickname} \n \
+                user: ${nickname}(id: ${userId}) \n \
                 email: ${email} \n \
               }`);
 
     userInfoStore
       .getState()
-      .setUserInfo(nickname, email, accessToken, refreshToken);
+      .setUserInfo(userId, nickname, email, accessToken, refreshToken);
     await setItemByString(STORAGE_KEYS.JWT_REFRESH_TOKEN, refreshToken);
 
     // 홈으로 이동
@@ -89,10 +90,10 @@ export const loginCheck = async () => {
   try {
     // 토큰 갱신
     const res = await updateToken(oldRefreshToken);
-    const {nickname, email, accessToken, refreshToken} = res.data.data;
+    const {userId, nickname, email, accessToken, refreshToken} = res.data.data;
     console.log(
       `[AuthService] response: ${res.data.message}\n \
-            user: ${nickname}\n \
+            user: ${nickname}(id: ${userId})\n \
             email: ${email} \n `,
       // accessToken: ${accessToken}\n \
       // refreshToken: ${refreshToken}`,
@@ -101,7 +102,7 @@ export const loginCheck = async () => {
     await setItemByString(STORAGE_KEYS.JWT_REFRESH_TOKEN, refreshToken);
     userInfoStore
       .getState()
-      .setUserInfo(nickname, email, accessToken, refreshToken);
+      .setUserInfo(userId, nickname, email, accessToken, refreshToken);
 
     // 로그인 상태를 true로 설정
     isLoginStore.getState().setIsLogin(true);
