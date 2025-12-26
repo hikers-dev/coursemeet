@@ -103,6 +103,7 @@ public class AuthService {
         response.setRefreshToken(refreshToken);
         response.setEmail(user.getEmail());
         response.setNickname(user.getName());
+        response.setUserId(user.getId());
 
         return response;
     }
@@ -139,6 +140,7 @@ public class AuthService {
         response.setAccessToken(accessToken);
         response.setRefreshToken(refreshTokenValue);
         response.setNickname(user.getName());
+        response.setUserId(user.getId());
 
         return response;
     }
@@ -175,6 +177,7 @@ public class AuthService {
         response.setRefreshToken(newRefreshTokenValue);
         response.setEmail(user.getEmail());
         response.setNickname(user.getName());
+        response.setUserId(user.getId());
 
         return response;
     }
