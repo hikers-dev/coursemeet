@@ -1,8 +1,9 @@
-import {useState} from 'react';
 import {View} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import styled from 'styled-components/native';
 
+import {profileScreen} from '../../constants/screenNames';
+import {bottomTabs} from '../../constants/screenNames';
 import {GLOBAL_COLOR, homeScreen} from '@constants';
 import Icons from '../../../assets/svg';
 import {
@@ -29,6 +30,21 @@ export default function PostItem({
     setIsGreat(!isGreat);
   };
 
+  // 타 유저 프로필 이동(유저id 필요)
+  const handleProfilePress = userId => {
+    try {
+      navigation.navigate(bottomTabs.PROFILE);
+      setTimeout(() => {
+        navigation.navigate(bottomTabs.PROFILE, {
+          screen: profileScreen.PROFILE_OTHER,
+          params: {userId},
+        });
+      }, 10);
+    } catch (error) {
+      console.error('[PostItem] Navigation error:', error);
+    }
+  };
+
   const handleCommentPress = () => {
     console.log('[PostItem] comment');
   };
@@ -42,7 +58,7 @@ export default function PostItem({
   return (
     <Container onPress={handlePostPress}>
       <Header>
-        <View style={{flexDirection: 'row', alignItems: 'center', gap: 10}}>
+        <Profile onPress={() => handleProfilePress(61)}>
           <View // NOTE: 프로필 이미지 임시
             style={{
               width: 40,
@@ -58,7 +74,7 @@ export default function PostItem({
             <Nickname>{nickname}</Nickname>
             <DateText>{formattedDate}</DateText>
           </View>
-        </View>
+        </Profile>
         <Icons.PostMoreIcon />
       </Header>
 
@@ -109,6 +125,11 @@ const Header = styled.View`
   margin-bottom: 24px;
 `;
 
+const Profile = styled.Pressable`
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+`;
 // FIXME: 임시
 const ProfileImage = styled.View`
   width: 40px;

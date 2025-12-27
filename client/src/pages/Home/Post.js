@@ -15,6 +15,7 @@ import {getTime} from '@src/utils/getTime';
 
 import PostItem from '../../components/Home/PostItem';
 import {Comment} from '../../components/Home/Comment';
+import CommentInputContainer from '@components/Home/CommentInput';
 
 const formatAmPm = isoString => {
   if (!isoString) return '';
@@ -41,7 +42,6 @@ const EtoH = exercise_type => {
 
 export default function Post({route}) {
   const {postId} = route.params;
-  const commentInputRef = useRef(null);
   const [postData, setPostData] = useState(null);
   const [comments, setComments] = useState([]);
   const fetchComments = async () => {
@@ -100,7 +100,6 @@ export default function Post({route}) {
               <ModeBadge type={postData.exerciseType.toLowerCase()} />
               <ValueText>
                 {EtoH(postData.exerciseType)}({postData.exerciseDateFormatted})
-                {console.log(comments)}
               </ValueText>
             </TypeNTime>
             <View style={{flex: 1}} />
@@ -165,13 +164,7 @@ export default function Post({route}) {
             </CommentsContainer>
           </ScrollView>
 
-          <CommentInputContainer
-            onPress={() => commentInputRef.current.focus()}>
-            <CommentInput
-              ref={commentInputRef}
-              style={{paddingVertical: 8, paddingHorizontal: 16}}
-            />
-          </CommentInputContainer>
+          <CommentInputContainer postId={postId} onComment={fetchComments} />
         </Container>
       ) : null}
     </>
@@ -219,23 +212,4 @@ const CommentsContainer = styled.View`
   border-top-width: 1px;
   border-color: ${GlobalColor.GRAY.BORDER};
   gap: 20px;
-`;
-
-const CommentInputContainer = styled.Pressable`
-  padding: 16px 24px;
-  border-radius: 8px 8px 0 0;
-  border-width: 1px;
-  border-color: ${GlobalColor.GRAY.BORDER};
-`;
-
-const CommentInput = styled.TextInput.attrs({
-  placeholder: '댓글 입력...',
-  placeholderTextColor: GlobalColor.GRAY[70],
-})`
-  border-radius: 4px;
-  background-color: #f6f6f8;
-  font-family: 'Pretendard-Regular';
-  font-size: 13px;
-  font-weight: 400;
-  color: ${GlobalColor.GRAY[125]};
 `;

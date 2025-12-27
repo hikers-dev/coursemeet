@@ -9,7 +9,7 @@ import {
 import GlobalColor from '../../constants/globalColor';
 import {formatDate} from '@src/utils/formatDate';
 
-export const Comment = ({nickname, date, comment}) => {
+export function Comment({nickname, date, comment}) {
   const formattedDate = formatDate(date);
   return (
     <View style={{gap: 4}}>
@@ -21,7 +21,7 @@ export const Comment = ({nickname, date, comment}) => {
       <Content>{comment}</Content>
     </View>
   );
-};
+}
 const Header = styled.View`
   flex-direction: row;
   align-items: center;

@@ -1,4 +1,3 @@
-import {useNavigation} from '@react-navigation/native';
 import styled from 'styled-components/native';
 import {useState, useEffect} from 'react';
 
@@ -8,7 +7,6 @@ import {getUserById} from '@src/api/databaseApiController';
 
 import Histories from '../../components/Profile/Histories';
 import UserInformationOther from '@src/components/Profile/UserInformationOther';
-import {StatusBar} from 'react-native';
 
 // 다른 유저의 프로필 페이지
 export default function Profile({route}) {
