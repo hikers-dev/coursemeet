@@ -1,5 +1,5 @@
-import {useEffect, useState} from 'react';
-import {Image, Pressable, View} from 'react-native';
+import {useRef, useState} from 'react';
+import {Image, InteractionManager, Pressable, View} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import styled from 'styled-components/native';
 import Animated, {
@@ -9,37 +9,47 @@ import Animated, {
   withSpring,
 } from 'react-native-reanimated';
 
-import {bottomTabs} from '../../constants/screenNames';
 import {Text7Bold, Title} from '../GlobalComponents';
-import GlobalColor from '../../constants/globalColor';
+import {bottomTabs, GLOBAL_COLOR} from '@constants';
 import Icons from '../../../assets/svg';
 
 import FilterModal from './FilterModal';
 
 export default function HomeTitle() {
   const navigation = useNavigation();
+  const filterButtonRef = useRef(null);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
-  const isOpenAnim = useSharedValue(false);
-
-  useEffect(() => {
-    if (!isFilterOpen) isOpenAnim.value = false;
-  }, [isFilterOpen]);
+  const [filterStartPosition, setFilterStartPosition] = useState({x: 0, y: 0});
+  const isOpenAnim = useSharedValue(0);
 
   const animRotate = useAnimatedStyle(() => {
-    const rotateValue = interpolate(isOpenAnim.value, [false, true], [0, 180]);
-    const rotate = withSpring(`${rotateValue}deg`, {
-      stiffness: 300,
-      damping: 17,
-    });
-
     return {
-      transform: [{rotate}],
+      transform: [
+        {rotate: `${interpolate(isOpenAnim.value, [0, 1], [0, 180])}deg`},
+      ],
     };
   });
 
   const handleFilterPress = () => {
-    isOpenAnim.value = true;
+    isOpenAnim.value = withSpring(1, {
+      stiffness: 300,
+      damping: 20,
+    });
+    filterButtonRef.current.measure((x, y, width, height, screenX, screenY) => {
+      setFilterStartPosition({
+        x: screenX + width / 2,
+        y: screenY + height,
+      });
+    });
     setIsFilterOpen(true);
+  };
+
+  const onFilterDismiss = () => {
+    setIsFilterOpen(false);
+    isOpenAnim.value = withSpring(0, {
+      stiffness: 300,
+      damping: 20,
+    });
   };
 
   const handleNotificationPress = () => {
@@ -60,28 +70,28 @@ export default function HomeTitle() {
         onPress={handleFilterPress}
         style={{flexDirection: 'row', alignItems: 'center', gap: 4}}>
         <TitleText>코스밋</TitleText>
-        <Animated.View style={animRotate}>
-          <Icons.ArrowIcon size={24} color={GlobalColor.GRAY[130]} />
+        <Animated.View ref={filterButtonRef} style={animRotate}>
+          <Icons.ArrowIcon size={24} color={GLOBAL_COLOR.GRAY[130]} />
         </Animated.View>
       </Pressable>
     </>
   );
 
   const titleButtons = [
-    <Pressable onPress={handleNotificationPress}>
-      <Icons.NotificationIcon size={24} color={GlobalColor.GRAY[130]} redDot />
-    </Pressable>,
+    // <Pressable onPress={handleNotificationPress}>
+    //   <Icons.NotificationIcon size={24} color={GLOBAL_COLOR.GRAY[130]} redDot />
+    // </Pressable>,
     <Pressable onPress={handleProfilePress}>
       <View
         style={{
           width: 24,
           height: 24,
           borderRadius: 12,
-          backgroundColor: GlobalColor.GRAY[30],
+          backgroundColor: GLOBAL_COLOR.GRAY[30],
           alignItems: 'center',
           justifyContent: 'center',
         }}>
-        <Icons.SingleUserIcon size={20} color={GlobalColor.GRAY[50]} />
+        <Icons.SingleUserIcon size={20} color={GLOBAL_COLOR.GRAY[50]} />
       </View>
     </Pressable>,
   ];
@@ -91,13 +101,14 @@ export default function HomeTitle() {
       <Title goBack={false} title={titleComponent} buttons={titleButtons} />
       <FilterModal
         isFilterOpen={isFilterOpen}
-        setIsFilterOpen={setIsFilterOpen}
+        position={filterStartPosition}
+        onDismiss={onFilterDismiss}
       />
     </>
   );
 }
 
 const TitleText = styled(Text7Bold)`
-  color: ${GlobalColor.ORANGE[1]};
+  color: ${GLOBAL_COLOR.ORANGE[1]};
   font-size: 24px;
 `;
