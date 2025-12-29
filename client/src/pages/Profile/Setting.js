@@ -5,6 +5,7 @@ import useConfirmModal from '../../hooks/useConfirmModal';
 import {Title} from '@src/components/GlobalComponents';
 import {logout, withdraw} from '@src/auth/authService';
 import GlobalColor from '../../constants/globalColor';
+import {profileScreen} from '../../constants/screenNames';
 
 import SettingSection from '../../components/Profile/SettingSection';
 
@@ -14,11 +15,11 @@ export default function Setting() {
 
   const viewTerms = () => {
     console.log('이용약관 확인');
-    navigation.navigate(ProfileScreen.TERMS_OF_SERVICE);
+    navigation.navigate(profileScreen.TERMS_OF_SERVICE);
   };
   const viewPrivacyPolicy = () => {
     console.log('개인정보방침 확인');
-    navigation.navigate(ProfileScreen.PRIVACY_POLICY);
+    navigation.navigate(profileScreen.PRIVACY_POLICY);
   };
   const viewAbout = () => {
     console.log('About us 확인');

@@ -18,6 +18,7 @@ export default function PostItem({
   postId,
   title,
   nickname,
+  userId,
   createdAt,
   route,
   commentCount,
@@ -58,7 +59,7 @@ export default function PostItem({
   return (
     <Container onPress={handlePostPress}>
       <Header>
-        <Profile onPress={() => handleProfilePress(61)}>
+        <Profile onPress={() => handleProfilePress(userId)}>
           <View // NOTE: 프로필 이미지 임시
             style={{
               width: 40,
