@@ -41,7 +41,7 @@ export default function Profile() {
         />
       </Header>
 
-      <SearchBar>
+      {/* <SearchBar>
         <Input
           placeholder="타 유저 검색( Id )"
           value={userId}
@@ -53,7 +53,7 @@ export default function Profile() {
             console.log('Submit editing:', text);
             goToOtherProfile(text);
           }}></Input>
-      </SearchBar>
+      </SearchBar> */}
       <ContentContainer contentContainerStyle={{gap: 10}}>
         <UserInformation />
         <Histories />
