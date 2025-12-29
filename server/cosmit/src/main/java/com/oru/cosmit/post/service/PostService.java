@@ -169,7 +169,7 @@ public class PostService {
         int commentCount = postRepository.countComments(postId);
 
         return PostDetailResponseDto.builder()
-                .id(post.getId())
+                .postId(post.getId())
                 .title(post.getTitle())
                 .nickname(post.getUser().getName())
                 .userId(post.getUser().getId())

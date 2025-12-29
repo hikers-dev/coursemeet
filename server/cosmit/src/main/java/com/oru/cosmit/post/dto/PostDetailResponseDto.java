@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @Builder
 public class PostDetailResponseDto {
 
-    private Long id;
+    private Long postId;
     private String title;
     private String nickname;
     private Long userId;
@@ -40,7 +40,7 @@ public class PostDetailResponseDto {
                 : null;
 
         return PostDetailResponseDto.builder()
-                .id(post.getId())
+                .postId(post.getId())
                 .title(post.getTitle())
                 .nickname(post.getUser().getName())
                 .userId(post.getUser().getId())
