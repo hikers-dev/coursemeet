@@ -1,8 +1,10 @@
-import React, {useEffect, useRef, useState} from 'react';
 import {RefreshControl, ScrollView, View} from 'react-native';
+import React, {useEffect, useRef, useState} from 'react';
 import styled from 'styled-components/native';
 
+import {getPostByPostId, getPostComments} from '@src/api/databaseApiController';
 import GlobalColor from '../../constants/globalColor';
+import {getTime} from '@src/utils/getTime';
 import {
   ModeBadge,
   Text4Regular,
@@ -10,13 +12,11 @@ import {
   Text7Bold,
   Title,
 } from '@src/components/GlobalComponents';
-import {getPostByPostId, getPostComments} from '@src/api/databaseApiController';
-import {getTime} from '@src/utils/getTime';
 
-import PostItem from '../../components/Home/PostItem';
-import {Comment} from '../../components/Home/Comment';
 import CommentInputContainer from '@components/Home/CommentInput';
 import {PostBottomModal} from '@components/Home/PostBottomModal';
+import PostItem from '../../components/Home/PostItem';
+import {Comment} from '../../components/Home/Comment';
 
 const formatAmPm = isoString => {
   if (!isoString) return '';
@@ -185,6 +185,7 @@ export default function Post({route}) {
                 </Text7Bold>
                 {comments.map(comment => (
                   <Comment
+                    userId={comment.userId}
                     key={comment.commentId}
                     commentId={comment.commentId}
                     nickname={comment.authorName}

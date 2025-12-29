@@ -1,22 +1,20 @@
-import {Alert, Pressable, View} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import styled from 'styled-components/native';
+import {Pressable, View} from 'react-native';
+import {useStore} from 'zustand';
 
-import {bottomTabs} from '../../constants/screenNames';
+import {useProfileNavigation} from '@src/hooks/useProfileNavigation';
+import {lineStringFormatter} from '@src/utils/courseTextFomatter';
+import {userInfoStore} from '@src/store/userInfoStore';
+import {useHomeStore} from '@src/store/useHomeStore';
 import {GLOBAL_COLOR, homeScreen} from '@constants';
+import {formatDate} from '@src/utils/formatDate';
 import Icons from '../../../assets/svg';
 import {
   MapImage,
   Text5Medium,
   Text6SemiBold,
 } from '@components/GlobalComponents';
-import {lineStringFormatter} from '@src/utils/courseTextFomatter';
-import {formatDate} from '@src/utils/formatDate';
-import {userInfoStore} from '@src/store/userInfoStore';
-import {useStore} from 'zustand';
-import {delPost} from '@src/api/databaseApiController';
-import {useHomeStore} from '@src/store/useHomeStore';
-import {useRef} from 'react';
 
 export default function PostItem({
   postId,
@@ -38,17 +36,7 @@ export default function PostItem({
   const currentUserId = useStore(userInfoStore, state => state.userId);
   const updateFeedData = useHomeStore(state => state.updateFeedData);
 
-  // 타 유저 프로필 이동(유저id 필요)
-  const handleProfilePress = userId => {
-    try {
-      navigation.navigate(bottomTabs.HOME, {
-        screen: homeScreen.PROFILE_OTHER,
-        params: {userId: userId},
-      });
-    } catch (error) {
-      console.error('[PostItem] Navigation error:', error);
-    }
-  };
+  const {goToOtherProfile} = useProfileNavigation();
 
   const handleCommentPress = () => {
     console.log('[PostItem] comment');
@@ -66,7 +54,7 @@ export default function PostItem({
   return (
     <Container onPress={handlePostPress}>
       <Header>
-        <Profile onPress={() => handleProfilePress(userId)}>
+        <Profile onPress={() => goToOtherProfile(userId)}>
           <View // NOTE: 프로필 이미지 임시
             style={{
               width: 40,

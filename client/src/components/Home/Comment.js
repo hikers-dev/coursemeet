@@ -13,13 +13,21 @@ import Icons from '../../../assets/svg';
 import {userInfoStore} from '@src/store/userInfoStore';
 import {delPostComment} from '@src/api/databaseApiController';
 import {useStore} from 'zustand';
+import {useProfileNavigation} from '@src/hooks/useProfileNavigation';
 
-export function Comment({commentId, nickname, date, comment, onDelete}) {
+export function Comment({
+  commentId,
+  nickname,
+  date,
+  comment,
+  onDelete,
+  userId,
+}) {
   const formattedDate = formatDate(date);
-  const currentUserNickname = useStore(userInfoStore, state => state.nickname);
+  const currentUserId = useStore(userInfoStore, state => state.userId);
   const handleCommentDelete = async () => {
     // 내 댓글일 경우 수정/삭제 옵션 표시
-    if (nickname == currentUserNickname) {
+    if (userId == currentUserId) {
       console.log('댓글 삭제 시도:', commentId);
       // TODO: 여기에 수정/삭제 모달 로직 추가
       try {
@@ -34,10 +42,15 @@ export function Comment({commentId, nickname, date, comment, onDelete}) {
       }
     }
   };
+  const {goToOtherProfile} = useProfileNavigation();
   return (
     <View style={{gap: 4}}>
       <Header>
-        <Leftside>
+        <Leftside
+          onPress={() => {
+            console.log('clicked');
+            goToOtherProfile(userId);
+          }}>
           <ProfileImage />
           <Nickname>{nickname}</Nickname>
           <Date>{formattedDate}</Date>
@@ -57,7 +70,7 @@ const Header = styled.View`
   gap: 8px;
 `;
 
-const Leftside = styled.View`
+const Leftside = styled.Pressable`
   flex-direction: row;
   align-items: center;
   gap: 8px;
