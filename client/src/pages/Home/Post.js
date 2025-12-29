@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {RefreshControl, ScrollView, View} from 'react-native';
 import styled from 'styled-components/native';
 
@@ -16,6 +16,7 @@ import {getTime} from '@src/utils/getTime';
 import PostItem from '../../components/Home/PostItem';
 import {Comment} from '../../components/Home/Comment';
 import CommentInputContainer from '@components/Home/CommentInput';
+import {PostBottomModal} from '@components/Home/PostBottomModal';
 
 const formatAmPm = isoString => {
   if (!isoString) return '';
@@ -44,6 +45,8 @@ export default function Post({route}) {
   const {postId, userId} = route.params;
   const [postData, setPostData] = useState(null);
   const [comments, setComments] = useState([]);
+  const postBottomModalRef = useRef(null);
+  const [selectedPostProps, setSelectedPostProps] = useState({});
 
   const fetchComments = async () => {
     try {
@@ -73,6 +76,11 @@ export default function Post({route}) {
     setIsDataLoading(true);
     fetchComments();
     setIsDataLoading(false);
+  };
+
+  const handleOptionPress = async ({isMyPost, postId}) => {
+    setSelectedPostProps({isMyPost, postId});
+    postBottomModalRef.current?.present();
   };
 
   useEffect(() => {
@@ -151,43 +159,47 @@ export default function Post({route}) {
   return (
     <>
       {postData ? (
-        <Container>
-          <Title title={'게시물 피드'} />
-          <ScrollView
-            refreshControl={
-              <RefreshControl
-                refreshing={isDataLoading}
-                onRefresh={onRefresh}
-              />
-            }>
-            <PostItem
-              title={postData.title}
-              nickname={postData.nickname}
-              userId={userId}
-              createdAt={postData.createAt}
-              contents={<PostContent />}
-              route={postData.route}
-              commentCount={comments.length}
-            />
-            <CommentsContainer>
-              <Text7Bold style={{color: GlobalColor.GRAY[130], fontSize: 15}}>
-                댓글
-              </Text7Bold>
-              {comments.map(comment => (
-                <Comment
-                  key={comment.commentId}
-                  commentId={comment.commentId}
-                  nickname={comment.authorName}
-                  date={comment.createAt}
-                  comment={comment.content}
-                  onDelete={fetchComments}
+        <>
+          <Container>
+            <Title title={'게시물 피드'} />
+            <ScrollView
+              refreshControl={
+                <RefreshControl
+                  refreshing={isDataLoading}
+                  onRefresh={onRefresh}
                 />
-              ))}
-            </CommentsContainer>
-          </ScrollView>
+              }>
+              <PostItem
+                title={postData.title}
+                nickname={postData.nickname}
+                userId={userId}
+                createdAt={postData.createAt}
+                contents={<PostContent />}
+                route={postData.route}
+                commentCount={comments.length}
+                onOptionPress={handleOptionPress}
+              />
+              <CommentsContainer>
+                <Text7Bold style={{color: GlobalColor.GRAY[130], fontSize: 15}}>
+                  댓글
+                </Text7Bold>
+                {comments.map(comment => (
+                  <Comment
+                    key={comment.commentId}
+                    commentId={comment.commentId}
+                    nickname={comment.authorName}
+                    date={comment.createAt}
+                    comment={comment.content}
+                    onDelete={fetchComments}
+                  />
+                ))}
+              </CommentsContainer>
+            </ScrollView>
 
-          <CommentInputContainer postId={postId} onComment={fetchComments} />
-        </Container>
+            <CommentInputContainer postId={postId} onComment={fetchComments} />
+          </Container>
+          <PostBottomModal ref={postBottomModalRef} props={selectedPostProps} />
+        </>
       ) : null}
     </>
   );

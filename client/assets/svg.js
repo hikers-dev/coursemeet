@@ -583,6 +583,7 @@ const Icons = {
       />
     </Svg>
   ),
+
   SendIcon: props => (
     <Svg
       xmlns="http://www.w3.org/2000/svg"
@@ -597,6 +598,42 @@ const Icons = {
       className="lucide lucide-arrow-up-icon lucide-arrow-up"
       {...props}>
       <Path d="m5 12 7-7 7 7m-7 7V5" />
+    </Svg>
+  ),
+
+  CircleUserIcon: props => (
+    <Svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={props.size || 24}
+      height={props.size || 24}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke={props.color || 'currentColor'}
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="lucide lucide-circle-user-icon lucide-circle-user"
+      {...props}>
+      <Circle cx={12} cy={12} r={10} />
+      <Circle cx={12} cy={10} r={3} />
+      <Path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662" />
+    </Svg>
+  ),
+
+  TrashIcon: props => (
+    <Svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={props.size || 24}
+      height={props.size || 24}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke={props.color || 'currentColor'}
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="lucide lucide-trash2-icon lucide-trash-2"
+      {...props}>
+      <Path d="M10 11v6m4-6v6m5-11v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
     </Svg>
   ),
 };

@@ -16,6 +16,7 @@ import {userInfoStore} from '@src/store/userInfoStore';
 import {useStore} from 'zustand';
 import {delPost} from '@src/api/databaseApiController';
 import {useHomeStore} from '@src/store/useHomeStore';
+import {useRef} from 'react';
 
 export default function PostItem({
   postId,
@@ -26,6 +27,7 @@ export default function PostItem({
   route,
   commentCount,
   contents = false,
+  onOptionPress,
 }) {
   // const [isGreat, setIsGreat] = useState(false);
   const navigation = useNavigation();
@@ -82,24 +84,9 @@ export default function PostItem({
           </View>
         </Profile>
         <Pressable
-          onPress={async () => {
-            // 내 게시물일 경우 수정/삭제 옵션 표시
-            if (userId == currentUserId) {
-              // TODO: 여기에 수정/삭제 모달 로직 추가
-              try {
-                await delPost(postId);
-                Alert.alert('알림', '게시물이 성공적으로 삭제되었습니다.', [
-                  {text: '확인', style: 'default'},
-                ]);
-                updateFeedData();
-              } catch (error) {
-                console.error('게시물 삭제 중 오류:', error);
-                Alert.alert('오류', '게시물 삭제에 실패했습니다.', [
-                  {text: '확인'},
-                ]);
-              }
-            }
-          }}>
+          onPress={() =>
+            onOptionPress({isMyPost: userId === currentUserId, postId: postId})
+          }>
           <Icons.PostMoreIcon />
         </Pressable>
       </Header>
