@@ -41,7 +41,7 @@ const EtoH = exercise_type => {
 };
 
 export default function Post({route}) {
-  const {postId} = route.params;
+  const {postId, userId} = route.params;
   const [postData, setPostData] = useState(null);
   const [comments, setComments] = useState([]);
   const fetchComments = async () => {
@@ -121,6 +121,11 @@ export default function Post({route}) {
             <RowContainer>
               <RowItem
                 value={postData.exerciseCalories + 'kcal'}
+                value={
+                  postData.exerciseCalories
+                    ? postData.exerciseCalories + 'kcal'
+                    : '0kcal'
+                }
                 text="칼로리"
               />
               <RowItem
@@ -144,6 +149,7 @@ export default function Post({route}) {
             <PostItem
               title={postData.title}
               nickname={postData.nickname}
+              userId={userId}
               createdAt={postData.createAt}
               contents={<PostContent />}
               route={postData.route}

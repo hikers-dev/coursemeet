@@ -2,7 +2,6 @@ import {View} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import styled from 'styled-components/native';
 
-import {profileScreen} from '../../constants/screenNames';
 import {bottomTabs} from '../../constants/screenNames';
 import {GLOBAL_COLOR, homeScreen} from '@constants';
 import Icons from '../../../assets/svg';
@@ -34,13 +33,10 @@ export default function PostItem({
   // 타 유저 프로필 이동(유저id 필요)
   const handleProfilePress = userId => {
     try {
-      navigation.navigate(bottomTabs.PROFILE);
-      setTimeout(() => {
-        navigation.navigate(bottomTabs.PROFILE, {
-          screen: profileScreen.PROFILE_OTHER,
-          params: {userId},
-        });
-      }, 10);
+      navigation.navigate(bottomTabs.HOME, {
+        screen: homeScreen.PROFILE_OTHER,
+        params: {userId: userId},
+      });
     } catch (error) {
       console.error('[PostItem] Navigation error:', error);
     }
@@ -50,9 +46,11 @@ export default function PostItem({
     console.log('[PostItem] comment');
   };
 
+  //TODO : params 전달 -> api 수정해 직접 받기
   const handlePostPress = () => {
     navigation.navigate(homeScreen.POST, {
       postId: postId,
+      userId: userId,
     });
   };
 

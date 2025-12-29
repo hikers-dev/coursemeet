@@ -19,6 +19,7 @@ export const bottomTabs = {
 export const homeScreen = {
   HOME: 'Home',
   POST: 'Post',
+  PROFILE_OTHER: 'ProfileOther',
 };
 
 export const mapScreen = {
@@ -37,5 +38,4 @@ export const profileScreen = {
   SETTING: 'Setting',
   TERMS_OF_SERVICE: 'TermsOfService',
   PRIVACY_POLICY: 'PrivacyPolicy',
-  PROFILE_OTHER: 'ProfileOther',
 };

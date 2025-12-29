@@ -2,6 +2,7 @@ interface PostDataType {
   //   postId: number;
   title: string;
   nickname: string;
+  userId: number;
   createdAt: string;
   route: string;
   commentCount: number;
