@@ -1,4 +1,4 @@
-import axios from 'axios';
+import axios, {AxiosRequestConfig, AxiosResponse} from 'axios';
 
 import {userInfoStore} from '@src/store/userInfoStore';
 import {EXERCISE_MODE, ExerciseType} from '@src/constants/constants';
@@ -15,6 +15,20 @@ const jwt_header = () => {
   };
 };
 
+type ServerResponse<T> = {
+  success: boolean;
+  data: T;
+  message: string;
+  timestamp: string;
+  errorCode: string;
+};
+
+const api = {
+  // post: <T>(url: string, data: T) => axios.post(url, data, {headers: jwt_header()}),
+  get: <T>(url: string, config?: AxiosRequestConfig) =>
+    axios.get<ServerResponse<T>>(url, config),
+};
+
 // region 게시글 api ------------------------------------
 
 /**
@@ -27,19 +41,24 @@ export const delPost = (postId: number) =>
  * 전체 게시글 목록 조회
  */
 export const getPosts = (page: number = 0) =>
-  axios.get(`${TOKEN_URL}/posts`, {
+  api.get<FeedResponseType>(`${TOKEN_URL}/posts`, {
     params: {page},
     headers: x_www_form_header,
   });
+
+/**
+ * 단일 게시글 상세 조회
+ */
 export const getPostByPostId = (postId: number) =>
-  axios.get(`${TOKEN_URL}/posts/${postId}`, {
+  api.get<SinglePostResponseType>(`${TOKEN_URL}/posts/${postId}`, {
     headers: x_www_form_header,
   });
+
 /**
  * 사용자 ID에 따른 게시글 목록 조회
  */
 export const getPostByUserId = (userId: number, page: number = 0) =>
-  axios.get(`${TOKEN_URL}/posts/user/${userId}`, {
+  api.get<FeedResponseType>(`${TOKEN_URL}/posts/user/${userId}`, {
     params: {page},
     headers: jwt_header(),
   });
@@ -110,7 +129,8 @@ export const postCourseComment = (
   );
 
 // endregion
-// region 게시글 댓글 api
+// region 게시글 댓글 api ------------------------------------
+
 /**
  * 게시글 ID에 따른 게시글 댓글 조회
  */
@@ -143,7 +163,6 @@ export const delPostComment = (commentId: number) =>
   });
 
 // endregion
-
 // region 사용자 정보 api ------------------------------------
 
 /**

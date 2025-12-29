@@ -12,7 +12,8 @@ export const lineStringFormatter = (lineString: string) => {
     );
 
   const matches = lineString.match(/^LINESTRING\s*\((.*)\)$/);
-  if (!matches) throw new Error('Invalid WKT format');
+  if (!matches)
+    throw new Error(`[lineStringFormatter] Invalid WKT format ${lineString}`);
 
   const coordinates = matches[1]
     .split(', ')
@@ -32,7 +33,8 @@ export const bboxFormatter = (polygon: string) => {
     throw new Error(`[bboxFormatter] ${polygon} is not typeof 'string'`);
 
   const matches = polygon.match(/^POLYGON\s*\(\((.*)\)\)$/);
-  if (!matches) throw new Error('Invalid WKT format');
+  if (!matches)
+    throw new Error(`[bboxFormatter] Invalid WKT format ${polygon}`);
 
   const coordinates = matches[1]
     .split(', ')
