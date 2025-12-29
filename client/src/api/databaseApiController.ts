@@ -35,7 +35,7 @@ const api = {
  * 게시글 삭제
  */
 export const delPost = (postId: number) =>
-  axios.delete(`${TOKEN_URL}/posts`, {params: {postId}, headers: jwt_header()});
+  axios.delete(`${TOKEN_URL}/posts/${postId}`, {headers: jwt_header()});
 
 /**
  * 전체 게시글 목록 조회
