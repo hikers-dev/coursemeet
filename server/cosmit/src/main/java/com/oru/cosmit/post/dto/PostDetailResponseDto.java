@@ -14,9 +14,11 @@ public class PostDetailResponseDto {
     private Long id;
     private String title;
     private String nickname;
+    private Long userId;
     private LocalDateTime createAt;
     private String route;
     private String content;
+
 
 
 
@@ -41,6 +43,7 @@ public class PostDetailResponseDto {
                 .id(post.getId())
                 .title(post.getTitle())
                 .nickname(post.getUser().getName())
+                .userId(post.getUser().getId())
                 .createAt(post.getCreatedAt())
                 .route(routeGeoJson)
                 .content(post.getContent())
