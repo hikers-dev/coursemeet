@@ -26,7 +26,7 @@ public interface PostRepository extends JpaRepository<Post, Long> {
     /**
      * 개별 게시글 댓글 개수 조회
      */
-    @Query("SELECT COUNT(c.id) FROM Comment c WHERE c.post.id = :postId")
+    @Query("SELECT COUNT(c.id) FROM Comment c WHERE c.post.id = :postId And c.deletedAt is NULL")
     int countComments(@Param("postId") Long postId);
     /**
      * 댓글 개수 조회 (게시글 여러 개)
@@ -36,6 +36,7 @@ public interface PostRepository extends JpaRepository<Post, Long> {
     FROM Post p
     LEFT JOIN Comment c ON c.post.id = p.id
     WHERE p.id IN :postIds
+    AND c.deletedAt IS NULL
     GROUP BY p.id
 """)
     List<CommentCountProjection> getCommentCounts(@Param("postIds") List<Long> postIds);
