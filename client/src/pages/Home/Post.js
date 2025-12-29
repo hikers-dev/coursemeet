@@ -1,5 +1,5 @@
-import {useEffect, useRef, useState} from 'react';
-import {ScrollView, View} from 'react-native';
+import React, {useEffect, useState} from 'react';
+import {RefreshControl, ScrollView, View} from 'react-native';
 import styled from 'styled-components/native';
 
 import GlobalColor from '../../constants/globalColor';
@@ -44,6 +44,7 @@ export default function Post({route}) {
   const {postId, userId} = route.params;
   const [postData, setPostData] = useState(null);
   const [comments, setComments] = useState([]);
+
   const fetchComments = async () => {
     try {
       const response = await getPostComments(postId);
@@ -66,6 +67,14 @@ export default function Post({route}) {
       console.error('Error fetching post data:', error.message);
     }
   };
+  const [isDataLoading, setIsDataLoading] = useState(false);
+
+  const onRefresh = async () => {
+    setIsDataLoading(true);
+    fetchComments();
+    setIsDataLoading(false);
+  };
+
   useEffect(() => {
     fetchPosts();
     fetchComments();
@@ -144,7 +153,13 @@ export default function Post({route}) {
       {postData ? (
         <Container>
           <Title title={'게시물 피드'} />
-          <ScrollView>
+          <ScrollView
+            refreshControl={
+              <RefreshControl
+                refreshing={isDataLoading}
+                onRefresh={onRefresh}
+              />
+            }>
             <PostItem
               title={postData.title}
               nickname={postData.nickname}
@@ -161,9 +176,11 @@ export default function Post({route}) {
               {comments.map(comment => (
                 <Comment
                   key={comment.commentId}
+                  commentId={comment.commentId}
                   nickname={comment.authorName}
                   date={comment.createAt}
                   comment={comment.content}
+                  onDelete={fetchComments}
                 />
               ))}
             </CommentsContainer>
