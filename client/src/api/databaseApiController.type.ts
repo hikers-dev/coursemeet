@@ -1,5 +1,5 @@
 interface PostDataType {
-  //   postId: number;
+  postId: number;
   title: string;
   nickname: string;
   userId: number;
@@ -9,7 +9,6 @@ interface PostDataType {
 }
 
 interface SinglePostResponseType extends PostDataType {
-  id: number;
   content: string;
   exerciseType: string;
   exerciseDate: string;
@@ -24,7 +23,7 @@ interface FeedResponseType {
   totalElements: number;
   totalPages: number;
   size: number;
-  content: (PostDataType & {postId: number})[];
+  content: PostDataType[];
   number: number;
   sort: {
     empty: boolean;
