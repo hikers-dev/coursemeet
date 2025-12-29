@@ -73,7 +73,11 @@ export default function PostItem({
         </Profile>
         <Pressable
           onPress={() =>
-            onOptionPress({isMyPost: userId === currentUserId, postId: postId})
+            onOptionPress({
+              option: {isOwn: userId === currentUserId, type: '게시글'},
+              id: postId,
+              userId: userId,
+            })
           }>
           <Icons.PostMoreIcon />
         </Pressable>

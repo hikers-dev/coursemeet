@@ -20,29 +20,13 @@ export function Comment({
   nickname,
   date,
   comment,
-  onDelete,
   userId,
+  onOptionPress,
 }) {
   const formattedDate = formatDate(date);
   const currentUserId = useStore(userInfoStore, state => state.userId);
-  const handleCommentDelete = async () => {
-    // 내 댓글일 경우 수정/삭제 옵션 표시
-    if (userId == currentUserId) {
-      console.log('댓글 삭제 시도:', commentId);
-      // TODO: 여기에 수정/삭제 모달 로직 추가
-      try {
-        await delPostComment(commentId);
-        Alert.alert('알림', '댓글이 성공적으로 삭제되었습니다.', [
-          {text: '확인', style: 'default'},
-        ]);
-        onDelete();
-      } catch (error) {
-        console.error('댓글 삭제 중 오류:', error);
-        Alert.alert('오류', '댓글 삭제에 실패했습니다.', [{text: '확인'}]);
-      }
-    }
-  };
   const {goToOtherProfile} = useProfileNavigation();
+
   return (
     <View style={{gap: 4}}>
       <Header>
@@ -55,7 +39,14 @@ export function Comment({
           <Nickname>{nickname}</Nickname>
           <Date>{formattedDate}</Date>
         </Leftside>
-        <Pressable onPress={handleCommentDelete}>
+        <Pressable
+          onPress={() =>
+            onOptionPress({
+              option: {isOwn: userId === currentUserId, type: '댓글'},
+              id: commentId,
+              userId: userId,
+            })
+          }>
           <Icons.PostMoreIcon />
         </Pressable>
       </Header>

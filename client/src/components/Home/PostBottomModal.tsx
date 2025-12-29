@@ -16,22 +16,37 @@ import {
 import {Text5Medium} from '@components/GlobalComponents';
 import {GLOBAL_COLOR} from '@constants';
 import Icons from '@assets/svg';
-import {delPost} from '@src/api/databaseApiController';
+import {delPost, delPostComment} from '@src/api/databaseApiController';
 import {useHomeStore} from '@src/store/useHomeStore';
 import useConfirmModal from '@src/hooks/useConfirmModal';
+import {useNavigation} from '@react-navigation/native';
+import {useProfileNavigation} from '@src/hooks/useProfileNavigation';
+
+// TODO: commentdelcallback 사용하지 않게 바꾸기
 
 export const PostBottomModal = forwardRef(
   (
-    {props}: {props: {isMyPost: boolean; postId: number}},
+    {
+      props,
+    }: {
+      props: {
+        option: {isOwn: boolean; type: '게시글' | '댓글'};
+        id: number;
+        userId: number;
+        commentdelcallback?: () => void;
+      };
+    },
     ref: React.ForwardedRef<BottomSheetModal>,
   ) => {
     const bottomSheetRef = ref as React.RefObject<BottomSheetModal>;
     const isModalOpen = useSharedValue(0);
     const updateFeedData = useHomeStore(state => state.updateFeedData);
+    const navigation = useNavigation();
+    const {goToOtherProfile} = useProfileNavigation();
     // TODO: 커스텀 모달 적용
     const {openModal, modalComponent} = useConfirmModal();
 
-    const {isMyPost, postId} = props;
+    const {option, id, userId} = props;
 
     const backgroundAnimColor = useAnimatedStyle(() => {
       const colorValue = interpolateColor(
@@ -53,14 +68,15 @@ export const PostBottomModal = forwardRef(
 
     const handleProfileView = () => {
       console.log('유저 프로필 보기');
+      goToOtherProfile(userId);
       onDismiss();
     };
 
     const handlePostDelete = async () => {
-      console.log('게시물 삭제');
+      console.log('게시물 삭제 id: ', id);
 
       try {
-        await delPost(postId);
+        await delPost(id);
         Alert.alert('알림', '게시물이 성공적으로 삭제되었습니다.', [
           {text: '확인'},
         ]);
@@ -72,6 +88,10 @@ export const PostBottomModal = forwardRef(
         //     onConfirm: () => {},
         //   },
         // });
+
+        // is it ok??
+        if (navigation.canGoBack()) navigation.goBack();
+
         updateFeedData();
       } catch (error) {
         console.error('게시물 삭제 중 오류:', error);
@@ -83,6 +103,24 @@ export const PostBottomModal = forwardRef(
 
     const handlePostEdit = () => {
       console.log('게시물 수정');
+      onDismiss();
+    };
+
+    const handleCommentDelete = async () => {
+      console.log('댓글 삭제');
+
+      try {
+        await delPostComment(id);
+        Alert.alert('알림', '댓글이 성공적으로 삭제되었습니다.', [
+          {text: '확인'},
+        ]);
+
+        props.commentdelcallback?.();
+      } catch (error) {
+        console.error('댓글 삭제 중 오류:', error);
+        Alert.alert('오류', '댓글 삭제에 실패했습니다.', [{text: '확인'}]);
+      }
+
       onDismiss();
     };
 
@@ -161,13 +199,25 @@ export const PostBottomModal = forwardRef(
               />
             </ContentView>
 
-            {isMyPost && (
+            {option?.isOwn && (
               <ContentView>
                 <ContentItem
-                  text="게시물 삭제"
+                  text={`${option.type} 삭제`}
                   textColor={GLOBAL_COLOR.RED}
                   icon={<Icons.TrashIcon color={GLOBAL_COLOR.RED} />}
-                  onPress={handlePostDelete}
+                  onPress={() => {
+                    switch (option.type) {
+                      case '게시글':
+                        handlePostDelete();
+                        return;
+                      case '댓글':
+                        handleCommentDelete();
+                        return;
+                      default:
+                        console.log('unknown type', option.type);
+                        return;
+                    }
+                  }}
                 />
                 {/* <ContentItem text="게시물 수정" onPress={handlePostEdit} /> */}
               </ContentView>

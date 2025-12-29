@@ -47,16 +47,21 @@ export default function Post({route}) {
   const [comments, setComments] = useState([]);
   const postBottomModalRef = useRef(null);
   const [selectedPostProps, setSelectedPostProps] = useState({});
+  const [isDataLoading, setIsDataLoading] = useState(false);
 
   const fetchComments = async () => {
+    setIsDataLoading(true);
     try {
       const response = await getPostComments(postId);
       const rawComments = response.data.data;
       setComments(rawComments);
+      setIsDataLoading(false);
     } catch (error) {
       console.error('Error fetching comments:', error.message);
+      setIsDataLoading(false);
     }
   };
+
   const fetchPosts = async () => {
     try {
       const response = await getPostByPostId(postId);
@@ -70,16 +75,19 @@ export default function Post({route}) {
       console.error('Error fetching post data:', error.message);
     }
   };
-  const [isDataLoading, setIsDataLoading] = useState(false);
 
-  const onRefresh = async () => {
-    setIsDataLoading(true);
-    fetchComments();
-    setIsDataLoading(false);
+  const handlePostOptionPress = async ({option, id, userId}) => {
+    setSelectedPostProps({option, id, userId});
+    postBottomModalRef.current?.present();
   };
 
-  const handleOptionPress = async ({isMyPost, postId}) => {
-    setSelectedPostProps({isMyPost, postId});
+  const handleCommentOptionPress = async ({option, id, userId}) => {
+    setSelectedPostProps({
+      option,
+      id,
+      userId,
+      commentdelcallback: fetchComments,
+    });
     postBottomModalRef.current?.present();
   };
 
@@ -166,18 +174,19 @@ export default function Post({route}) {
               refreshControl={
                 <RefreshControl
                   refreshing={isDataLoading}
-                  onRefresh={onRefresh}
+                  onRefresh={fetchComments}
                 />
               }>
               <PostItem
+                postId={postData.postId}
                 title={postData.title}
                 nickname={postData.nickname}
                 userId={userId}
                 createdAt={postData.createAt}
-                contents={<PostContent />}
                 route={postData.route}
                 commentCount={comments.length}
-                onOptionPress={handleOptionPress}
+                contents={<PostContent />}
+                onOptionPress={handlePostOptionPress}
               />
               <CommentsContainer>
                 <Text7Bold style={{color: GlobalColor.GRAY[130], fontSize: 15}}>
@@ -191,7 +200,7 @@ export default function Post({route}) {
                     nickname={comment.authorName}
                     date={comment.createAt}
                     comment={comment.content}
-                    onDelete={fetchComments}
+                    onOptionPress={handleCommentOptionPress}
                   />
                 ))}
               </CommentsContainer>

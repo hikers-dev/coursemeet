@@ -25,8 +25,8 @@ export default function HomeContent() {
     fetchData();
   }, []);
 
-  const handleOptionPress = async ({isMyPost, postId}) => {
-    setSelectedPostProps({isMyPost, postId});
+  const handleOptionPress = async ({option, id, userId}) => {
+    setSelectedPostProps({option, id, userId});
     postBottomModalRef.current?.present();
   };
 
