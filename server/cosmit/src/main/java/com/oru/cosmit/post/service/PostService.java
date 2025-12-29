@@ -172,6 +172,7 @@ public class PostService {
                 .id(post.getId())
                 .title(post.getTitle())
                 .nickname(post.getUser().getName())
+                .userId(post.getUser().getId())
                 .createAt(post.getCreatedAt())
                 .route(GeoJsonUtils.toGeoJson(post.getActivityLog().getRoute()))
                 .content(post.getContent())

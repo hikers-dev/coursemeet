@@ -19,7 +19,7 @@ public interface PostRepository extends JpaRepository<Post, Long> {
     @Query("""
     SELECT p FROM Post p
     JOIN FETCH p.user
-    JOIN FETCH p.activityLog
+    LEFT JOIN FETCH p.activityLog
     WHERE p.id = :postId AND p.deletedAt IS NULL
 """)
     Optional<Post> findDetailById(@Param("postId") Long postId);
@@ -47,7 +47,7 @@ public interface PostRepository extends JpaRepository<Post, Long> {
      */
     @Query("SELECT p FROM Post p " +
            "JOIN FETCH p.user " +
-           "JOIN FETCH p.activityLog " +
+           "LEFT JOIN FETCH p.activityLog " +
            "WHERE p.deletedAt IS NULL " +
            "ORDER BY p.createdAt DESC")
     List<Post> findAllWithUserAndActivityLog();
