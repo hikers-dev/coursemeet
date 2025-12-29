@@ -157,7 +157,7 @@ export default function useConfirmModal() {
     confirm,
     cancel,
     style,
-  }: ConfirmModalProps) => {
+  }: Omit<ConfirmModalProps, 'visible'>) => {
     setVisible(true);
 
     setDescription(description);
