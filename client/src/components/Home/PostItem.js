@@ -1,4 +1,4 @@
-import {View} from 'react-native';
+import {Alert, Pressable, View} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import styled from 'styled-components/native';
 
@@ -12,6 +12,10 @@ import {
 } from '@components/GlobalComponents';
 import {lineStringFormatter} from '@src/utils/courseTextFomatter';
 import {formatDate} from '@src/utils/formatDate';
+import {userInfoStore} from '@src/store/userInfoStore';
+import {useStore} from 'zustand';
+import {delPost} from '@src/api/databaseApiController';
+import {useHomeStore} from '@src/store/useHomeStore';
 
 export default function PostItem({
   postId,
@@ -29,6 +33,8 @@ export default function PostItem({
   const handleGreatPress = () => {
     setIsGreat(!isGreat);
   };
+  const currentUserId = useStore(userInfoStore, state => state.userId);
+  const updateFeedData = useHomeStore(state => state.updateFeedData);
 
   // 타 유저 프로필 이동(유저id 필요)
   const handleProfilePress = userId => {
@@ -48,6 +54,7 @@ export default function PostItem({
 
   //TODO : params 전달 -> api 수정해 직접 받기
   const handlePostPress = () => {
+    if (contents) return;
     navigation.navigate(homeScreen.POST, {
       postId: postId,
       userId: userId,
@@ -74,7 +81,27 @@ export default function PostItem({
             <DateText>{formattedDate}</DateText>
           </View>
         </Profile>
-        <Icons.PostMoreIcon />
+        <Pressable
+          onPress={async () => {
+            // 내 게시물일 경우 수정/삭제 옵션 표시
+            if (userId == currentUserId) {
+              // TODO: 여기에 수정/삭제 모달 로직 추가
+              try {
+                await delPost(postId);
+                Alert.alert('알림', '게시물이 성공적으로 삭제되었습니다.', [
+                  {text: '확인', style: 'default'},
+                ]);
+                updateFeedData();
+              } catch (error) {
+                console.error('게시물 삭제 중 오류:', error);
+                Alert.alert('오류', '게시물 삭제에 실패했습니다.', [
+                  {text: '확인'},
+                ]);
+              }
+            }
+          }}>
+          <Icons.PostMoreIcon />
+        </Pressable>
       </Header>
 
       <Title>{title}</Title>

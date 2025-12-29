@@ -120,7 +120,6 @@ export default function Post({route}) {
             </RowContainer>
             <RowContainer>
               <RowItem
-                value={postData.exerciseCalories + 'kcal'}
                 value={
                   postData.exerciseCalories
                     ? postData.exerciseCalories + 'kcal'
