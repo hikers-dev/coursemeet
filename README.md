@@ -64,9 +64,11 @@ footer
 - `style`: 코드 스타일 수정
 - `refactor`: 코드 리팩터링
 - `test`: 테스트 추가/수정
+- `build`: 빌드 수정
 - `chore`: 기타 수정
 
 ---
 
 **더 자세한 정보는 [PROJECT_GUIDE.md](./PROJECT_GUIDE.md)를 확인하세요!** 🚀
+
 
